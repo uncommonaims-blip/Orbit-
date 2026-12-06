@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "image": "Orbit_Horizons.png",
+    "size": {
+      "w": 2048,
+      "h": 1280
+    },
+    "format": "RGBA8888",
+    "grid": {
+      "columns": 2,
+      "rows": 5,
+      "cellWidth": 1024,
+      "cellHeight": 256
+    },
+    "count": 10,
+    "origin": "top-left",
+    "anchorOrigin": "top-left"
+  },
+  "frames": {
+    "grand_arch_range": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 65,
+        "y": 70,
+        "w": 893,
+        "h": 170
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "mesa_spires": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 73,
+        "y": 68,
+        "w": 878,
+        "h": 172
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "crystal_range": {
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 65,
+        "y": 69,
+        "w": 893,
+        "h": 171
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "double_arch_range": {
+      "frame": {
+        "x": 1024,
+        "y": 256,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 72,
+        "y": 59,
+        "w": 879,
+        "h": 181
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "porous_karst": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 68,
+        "y": 75,
+        "w": 887,
+        "h": 165
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "mushroom_buttes": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 73,
+        "y": 66,
+        "w": 878,
+        "h": 174
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "tilted_fins": {
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 68,
+        "y": 95,
+        "w": 888,
+        "h": 145
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "ring_formations": {
+      "frame": {
+        "x": 1024,
+        "y": 768,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 74,
+        "y": 93,
+        "w": 876,
+        "h": 147
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        80,
+        500
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "volcanic_range": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 66,
+        "y": 41,
+        "w": 891,
+        "h": 199
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        150,
+        900
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    },
+    "floating_islands": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 1024,
+        "h": 256
+      },
+      "contentBounds": {
+        "x": 72,
+        "y": 32,
+        "w": 879,
+        "h": 208
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "horizon",
+      "suggestedHeightMeters": [
+        150,
+        900
+      ],
+      "suggestedDistanceMeters": [
+        350,
+        3500
+      ],
+      "mirrorAllowed": true,
+      "collision": false
+    }
+  }
+}
