@@ -1,0 +1,790 @@
+{
+  "meta": {
+    "image": "Orbit_Flora.png",
+    "size": {
+      "w": 3072,
+      "h": 2048
+    },
+    "format": "RGBA8888",
+    "grid": {
+      "columns": 6,
+      "rows": 4,
+      "cellWidth": 512,
+      "cellHeight": 512
+    },
+    "count": 24,
+    "origin": "top-left",
+    "anchorOrigin": "top-left",
+    "populationNotes": "Sample height per instance within suggestedHeightMeters; preserve aspect ratio, vary spacing and cluster density; use seeded random placement."
+  },
+  "frames": {
+    "azure_agave": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 121,
+        "w": 480,
+        "h": 359
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.3,
+        2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.77,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "ember_trumpets": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 82,
+        "w": 480,
+        "h": 398
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        3
+      ],
+      "population": {
+        "typicalHeightMeters": 1.22,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "coral_canopy": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 96,
+        "w": 480,
+        "h": 384
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        2,
+        12
+      ],
+      "population": {
+        "typicalHeightMeters": 4.9,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          1,
+          4
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "porous_spires": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 51,
+        "w": 480,
+        "h": 429
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        1,
+        5
+      ],
+      "population": {
+        "typicalHeightMeters": 2.24,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "cyan_blades": {
+      "frame": {
+        "x": 2048,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 63,
+        "w": 480,
+        "h": 417
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2.5
+      ],
+      "population": {
+        "typicalHeightMeters": 1.0,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "violet_orbs": {
+      "frame": {
+        "x": 2560,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 54,
+        "y": 16,
+        "w": 403,
+        "h": 464
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        3
+      ],
+      "population": {
+        "typicalHeightMeters": 1.22,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "amber_shelves": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 158,
+        "w": 480,
+        "h": 322
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2.5
+      ],
+      "population": {
+        "typicalHeightMeters": 1.0,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "thorn_cactus": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 54,
+        "w": 480,
+        "h": 426
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        4
+      ],
+      "population": {
+        "typicalHeightMeters": 1.41,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "alien_fern": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 123,
+        "w": 480,
+        "h": 357
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.3,
+        2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.77,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "ember_lattice": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 102,
+        "w": 480,
+        "h": 378
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.89,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "fan_coral": {
+      "frame": {
+        "x": 2048,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 138,
+        "w": 480,
+        "h": 342
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        3
+      ],
+      "population": {
+        "typicalHeightMeters": 1.22,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "azure_mushrooms": {
+      "frame": {
+        "x": 2560,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 96,
+        "w": 480,
+        "h": 384
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        4
+      ],
+      "population": {
+        "typicalHeightMeters": 1.41,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "stone_rosette": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 187,
+        "w": 480,
+        "h": 293
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.2,
+        1
+      ],
+      "population": {
+        "typicalHeightMeters": 0.45,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "luminous_orbs": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 35,
+        "w": 480,
+        "h": 445
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        3
+      ],
+      "population": {
+        "typicalHeightMeters": 1.22,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "cyan_crystals": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 42,
+        "w": 480,
+        "h": 438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "mineral",
+      "suggestedHeightMeters": [
+        0.3,
+        3
+      ],
+      "population": {
+        "typicalHeightMeters": 0.95,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "layered_fungi": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 136,
+        "w": 480,
+        "h": 344
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.5,
+        4
+      ],
+      "population": {
+        "typicalHeightMeters": 1.41,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "crimson_agave": {
+      "frame": {
+        "x": 2048,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 123,
+        "w": 480,
+        "h": 357
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.89,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "cyan_domes": {
+      "frame": {
+        "x": 2560,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 189,
+        "w": 480,
+        "h": 291
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.3,
+        2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.77,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "lantern_tendrils": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 46,
+        "w": 480,
+        "h": 434
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        3
+      ],
+      "population": {
+        "typicalHeightMeters": 1.1,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "crimson_grass": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 116,
+        "w": 480,
+        "h": 364
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.15,
+        1.2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.42,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "tube_coral": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 18,
+        "w": 480,
+        "h": 462
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2.5
+      ],
+      "population": {
+        "typicalHeightMeters": 1.0,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "broadleaf": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 134,
+        "w": 480,
+        "h": 346
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2.5
+      ],
+      "population": {
+        "typicalHeightMeters": 1.0,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "amber_pods": {
+      "frame": {
+        "x": 2048,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 65,
+        "w": 480,
+        "h": 415
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.4,
+        2.5
+      ],
+      "population": {
+        "typicalHeightMeters": 1.0,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    },
+    "violet_blades": {
+      "frame": {
+        "x": 2560,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 121,
+        "w": 480,
+        "h": 359
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "category": "flora",
+      "suggestedHeightMeters": [
+        0.3,
+        2
+      ],
+      "population": {
+        "typicalHeightMeters": 0.77,
+        "heightDistribution": "lognormal_clamped",
+        "clusterSize": [
+          2,
+          8
+        ],
+        "mirrorAllowed": true
+      }
+    }
+  }
+}
