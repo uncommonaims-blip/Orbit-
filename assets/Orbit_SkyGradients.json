@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "image": "Orbit_SkyGradients.png",
+    "size": {
+      "w": 1280,
+      "h": 512
+    },
+    "format": "RGB888",
+    "grid": {
+      "columns": 5,
+      "rows": 2,
+      "cellWidth": 256,
+      "cellHeight": 256
+    },
+    "count": 10,
+    "origin": "top-left",
+    "colorSpace": "sRGB",
+    "sampling": "extract frame before filtering; clamp vertical; repeat horizontal"
+  },
+  "frames": {
+    "azure": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#021b3d"
+        },
+        {
+          "t": 0.25,
+          "color": "#072e58"
+        },
+        {
+          "t": 0.5,
+          "color": "#114678"
+        },
+        {
+          "t": 0.75,
+          "color": "#2568a1"
+        },
+        {
+          "t": 1.0,
+          "color": "#58a2d3"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "violet": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#201954"
+        },
+        {
+          "t": 0.25,
+          "color": "#302365"
+        },
+        {
+          "t": 0.5,
+          "color": "#4b3282"
+        },
+        {
+          "t": 0.75,
+          "color": "#7748a1"
+        },
+        {
+          "t": 1.0,
+          "color": "#c06bc9"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "teal": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#03233c"
+        },
+        {
+          "t": 0.25,
+          "color": "#04394f"
+        },
+        {
+          "t": 0.5,
+          "color": "#0b5969"
+        },
+        {
+          "t": 0.75,
+          "color": "#1c898c"
+        },
+        {
+          "t": 1.0,
+          "color": "#52ceba"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "coral": {
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#582747"
+        },
+        {
+          "t": 0.25,
+          "color": "#7a3757"
+        },
+        {
+          "t": 0.5,
+          "color": "#aa5067"
+        },
+        {
+          "t": 0.75,
+          "color": "#dd6f78"
+        },
+        {
+          "t": 1.0,
+          "color": "#faa585"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "deep_blue": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#01122b"
+        },
+        {
+          "t": 0.25,
+          "color": "#032347"
+        },
+        {
+          "t": 0.5,
+          "color": "#093b6f"
+        },
+        {
+          "t": 0.75,
+          "color": "#135195"
+        },
+        {
+          "t": 1.0,
+          "color": "#0557b3"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "amber": {
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#241941"
+        },
+        {
+          "t": 0.25,
+          "color": "#3f2752"
+        },
+        {
+          "t": 0.5,
+          "color": "#653859"
+        },
+        {
+          "t": 0.75,
+          "color": "#9b505a"
+        },
+        {
+          "t": 1.0,
+          "color": "#e57355"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "ice_blue": {
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#144577"
+        },
+        {
+          "t": 0.25,
+          "color": "#265f96"
+        },
+        {
+          "t": 0.5,
+          "color": "#4783b8"
+        },
+        {
+          "t": 0.75,
+          "color": "#7ab0da"
+        },
+        {
+          "t": 1.0,
+          "color": "#c9e6f6"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "lavender": {
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#212464"
+        },
+        {
+          "t": 0.25,
+          "color": "#34347f"
+        },
+        {
+          "t": 0.5,
+          "color": "#5649a3"
+        },
+        {
+          "t": 0.75,
+          "color": "#8665cc"
+        },
+        {
+          "t": 1.0,
+          "color": "#ce96f3"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "emerald": {
+      "frame": {
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#03324e"
+        },
+        {
+          "t": 0.25,
+          "color": "#084e61"
+        },
+        {
+          "t": 0.5,
+          "color": "#207978"
+        },
+        {
+          "t": 0.75,
+          "color": "#5bae8a"
+        },
+        {
+          "t": 1.0,
+          "color": "#cce296"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    },
+    "magenta": {
+      "frame": {
+        "x": 1024,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "category": "skyGradient",
+      "colorStops": [
+        {
+          "t": 0.0,
+          "color": "#251958"
+        },
+        {
+          "t": 0.25,
+          "color": "#39256b"
+        },
+        {
+          "t": 0.5,
+          "color": "#593681"
+        },
+        {
+          "t": 0.75,
+          "color": "#874d96"
+        },
+        {
+          "t": 1.0,
+          "color": "#d176a6"
+        }
+      ],
+      "verticalMapping": "zenith-to-horizon",
+      "horizontalWrap": true
+    }
+  }
+}
