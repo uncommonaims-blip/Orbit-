@@ -33,7 +33,10 @@ jobs:
           test -s _site/surface3d.js
           cp README.md _site/README.md
           mkdir -p _site/assets
-          cp -R assets/music _site/assets/music
+          cp -R assets/. _site/assets/
+          for file in 'Orbit_Planets(2).png' 'Orbit_Stars(2).png' Orbit_Planets.json Orbit_Stars.json Orbit_PlanetStates.png Orbit_PlanetStates.json Orbit_SmallBodies.png Orbit_SmallBodies.json Orbit_Phenomena.png Orbit_Phenomena.json; do
+            test -s "_site/assets/$file"
+          done
           test "$(find _site/assets/music -name '*.mp3' | wc -l)" -ge 5
           touch _site/.nojekyll
       - name: Upload Pages artifact
