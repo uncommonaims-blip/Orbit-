@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "image": "R77_cockpit_sprites.png",
+    "size": {
+      "w": 1774,
+      "h": 887
+    },
+    "format": "RGBA8888",
+    "version": 2,
+    "source": "latest generated sprite sheet, unmodified"
+  },
+  "frames": {
+    "steering_yoke": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 955,
+        "h": 605
+      },
+      "kind": "steering",
+      "pivot": {
+        "x": 0.51,
+        "y": 0.45
+      }
+    },
+    "manual": {
+      "frame": {
+        "x": 959,
+        "y": 51,
+        "w": 257,
+        "h": 179
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "cruise": {
+      "frame": {
+        "x": 1217,
+        "y": 51,
+        "w": 251,
+        "h": 179
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tactical": {
+      "frame": {
+        "x": 1469,
+        "y": 51,
+        "w": 261,
+        "h": 179
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "winch": {
+      "frame": {
+        "x": 955,
+        "y": 250,
+        "w": 201,
+        "h": 161
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "target_lock": {
+      "frame": {
+        "x": 1157,
+        "y": 250,
+        "w": 196,
+        "h": 161
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "cannon_fire": {
+      "frame": {
+        "x": 1354,
+        "y": 250,
+        "w": 198,
+        "h": 161
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "missile_launch": {
+      "frame": {
+        "x": 1553,
+        "y": 250,
+        "w": 221,
+        "h": 161
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "boost": {
+      "frame": {
+        "x": 959,
+        "y": 447,
+        "w": 181,
+        "h": 166
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "speed_selector": {
+      "frame": {
+        "x": 1141,
+        "y": 422,
+        "w": 157,
+        "h": 297
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "touchZones": {
+        "increase": {
+          "x": 0.16,
+          "y": 0.23,
+          "w": 0.68,
+          "h": 0.23
+        },
+        "decrease": {
+          "x": 0.16,
+          "y": 0.67,
+          "w": 0.68,
+          "h": 0.23
+        }
+      }
+    },
+    "auto_lock": {
+      "frame": {
+        "x": 1299,
+        "y": 447,
+        "w": 169,
+        "h": 163
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "expand": {
+      "frame": {
+        "x": 1469,
+        "y": 454,
+        "w": 149,
+        "h": 147
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "collapse": {
+      "frame": {
+        "x": 1619,
+        "y": 454,
+        "w": 155,
+        "h": 147
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "winch_in": {
+      "frame": {
+        "x": 1299,
+        "y": 611,
+        "w": 156,
+        "h": 138
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "winch_out": {
+      "frame": {
+        "x": 1456,
+        "y": 611,
+        "w": 150,
+        "h": 138
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "winch_release": {
+      "frame": {
+        "x": 1607,
+        "y": 611,
+        "w": 167,
+        "h": 138
+      },
+      "kind": "button",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "steering": {
+    "maxRotationDegrees": 25
+  },
+  "dynamicInstruments": [
+    "radar",
+    "compass",
+    "speedometer",
+    "gear",
+    "health",
+    "cargo",
+    "ammunition",
+    "turret_camera",
+    "targeting_brackets"
+  ],
+  "notes": "Unused decorative sprites omitted. Frame rectangles use original image pixels; do not resize the PNG."
+}
