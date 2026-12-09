@@ -1,0 +1,158 @@
+{
+  "frames": {
+    "Port": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 30,
+        "y": 115,
+        "w": 739,
+        "h": 170
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Starboard": {
+      "frame": {
+        "x": 800,
+        "y": 0,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 41,
+        "y": 120,
+        "w": 718,
+        "h": 159
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Bow": {
+      "frame": {
+        "x": 0,
+        "y": 400,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 289,
+        "y": 129,
+        "w": 222,
+        "h": 142
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Stern": {
+      "frame": {
+        "x": 800,
+        "y": 400,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 290,
+        "y": 127,
+        "w": 220,
+        "h": 145
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Top": {
+      "frame": {
+        "x": 0,
+        "y": 800,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 41,
+        "y": 127,
+        "w": 717,
+        "h": 146
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Bottom": {
+      "frame": {
+        "x": 800,
+        "y": 800,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 42,
+        "y": 126,
+        "w": 716,
+        "h": 147
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Hero": {
+      "frame": {
+        "x": 0,
+        "y": 1200,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 162,
+        "y": 123,
+        "w": 475,
+        "h": 153
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Atmospheric": {
+      "frame": {
+        "x": 800,
+        "y": 1200,
+        "w": 800,
+        "h": 400
+      },
+      "contentBounds": {
+        "x": 171,
+        "y": 156,
+        "w": 457,
+        "h": 87
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "image": "OSV7_reference.png",
+    "size": {
+      "w": 1600,
+      "h": 1600
+    },
+    "format": "RGBA8888",
+    "scale": 1,
+    "notes": "Approximate artwork-derived views; independent scale per frame; stern artwork shows three engines, unlike canonical twin-engine concept. Camera alignment requires calibration."
+  }
+}
