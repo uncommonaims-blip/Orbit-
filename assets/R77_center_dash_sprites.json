@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "image": "R77_center_dash_sprites.png",
+    "size": {
+      "w": 1774,
+      "h": 887
+    },
+    "columns": 5,
+    "rows": 2,
+    "activeScale": 1.2,
+    "prototype": true
+  },
+  "sprites": [
+    {
+      "id": "swap_controls_inactive",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 350,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "swap_controls"
+    },
+    {
+      "id": "winch_inactive",
+      "frame": {
+        "x": 350,
+        "y": 0,
+        "w": 335,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "winch"
+    },
+    {
+      "id": "radar_inactive",
+      "frame": {
+        "x": 685,
+        "y": 0,
+        "w": 385,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "radar"
+    },
+    {
+      "id": "auto_inactive",
+      "frame": {
+        "x": 1070,
+        "y": 0,
+        "w": 340,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "auto"
+    },
+    {
+      "id": "thrust_inactive",
+      "frame": {
+        "x": 1410,
+        "y": 0,
+        "w": 364,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "thrust"
+    },
+    {
+      "id": "swap_controls_active",
+      "frame": {
+        "x": 0,
+        "y": 425,
+        "w": 350,
+        "h": 462
+      },
+      "state": "active",
+      "control": "swap_controls"
+    },
+    {
+      "id": "winch_active",
+      "frame": {
+        "x": 350,
+        "y": 425,
+        "w": 335,
+        "h": 462
+      },
+      "state": "active",
+      "control": "winch"
+    },
+    {
+      "id": "radar_active",
+      "frame": {
+        "x": 685,
+        "y": 425,
+        "w": 385,
+        "h": 462
+      },
+      "state": "active",
+      "control": "radar"
+    },
+    {
+      "id": "auto_active",
+      "frame": {
+        "x": 1070,
+        "y": 425,
+        "w": 340,
+        "h": 462
+      },
+      "state": "active",
+      "control": "auto"
+    },
+    {
+      "id": "thrust_active",
+      "frame": {
+        "x": 1410,
+        "y": 425,
+        "w": 364,
+        "h": 462
+      },
+      "state": "active",
+      "control": "thrust"
+    }
+  ],
+  "frames": {
+    "swap_controls_inactive": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 350,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "swap_controls"
+    },
+    "winch_inactive": {
+      "frame": {
+        "x": 350,
+        "y": 0,
+        "w": 335,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "winch"
+    },
+    "radar_inactive": {
+      "frame": {
+        "x": 685,
+        "y": 0,
+        "w": 385,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "radar"
+    },
+    "auto_inactive": {
+      "frame": {
+        "x": 1070,
+        "y": 0,
+        "w": 340,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "auto"
+    },
+    "thrust_inactive": {
+      "frame": {
+        "x": 1410,
+        "y": 0,
+        "w": 364,
+        "h": 425
+      },
+      "state": "inactive",
+      "control": "thrust"
+    },
+    "swap_controls_active": {
+      "frame": {
+        "x": 0,
+        "y": 425,
+        "w": 350,
+        "h": 462
+      },
+      "state": "active",
+      "control": "swap_controls"
+    },
+    "winch_active": {
+      "frame": {
+        "x": 350,
+        "y": 425,
+        "w": 335,
+        "h": 462
+      },
+      "state": "active",
+      "control": "winch"
+    },
+    "radar_active": {
+      "frame": {
+        "x": 685,
+        "y": 425,
+        "w": 385,
+        "h": 462
+      },
+      "state": "active",
+      "control": "radar"
+    },
+    "auto_active": {
+      "frame": {
+        "x": 1070,
+        "y": 425,
+        "w": 340,
+        "h": 462
+      },
+      "state": "active",
+      "control": "auto"
+    },
+    "thrust_active": {
+      "frame": {
+        "x": 1410,
+        "y": 425,
+        "w": 364,
+        "h": 462
+      },
+      "state": "active",
+      "control": "thrust"
+    }
+  }
+}
