@@ -1,0 +1,127 @@
+{
+  "frames": {
+    "front": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "front_three_quarter": {
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "side": {
+      "frame": {
+        "x": 896,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "rear_three_quarter": {
+      "frame": {
+        "x": 1344,
+        "y": 0,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "rear": {
+      "frame": {
+        "x": 0,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "rear_three_quarter_opposite": {
+      "frame": {
+        "x": 448,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "top": {
+      "frame": {
+        "x": 896,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    },
+    "bottom": {
+      "frame": {
+        "x": 1344,
+        "y": 448,
+        "w": 448,
+        "h": 448
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 448,
+        "h": 448
+      }
+    }
+  },
+  "meta": {
+    "image": "R77_console_sprites.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1792,
+      "h": 896
+    },
+    "scale": "1",
+    "columns": 4,
+    "rows": 2
+  }
+}
