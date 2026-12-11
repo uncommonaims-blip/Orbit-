@@ -62,6 +62,7 @@ export function initialize(orbitContext) {
     )
       return;
     if (!confirm("Leave this system and start a new one?")) return;
+    orbitContext.persistence.repository.allowNewCampaign();
     orbitContext.simulation.engineeringReset();
     orbitContext.campaign.tacticalOrders.length = 0;
     orbitContext.session.paused = false;

@@ -248,6 +248,7 @@ async function settleRover(){
   await probe.locator('.missionTransit button').click();assert.equal(await probe.evaluate(()=>gamePaused),false);
   await probe.close();
  });
+ await check('legacy save compatibility, backup recovery and protected autosave',async()=>{await require('./persistence-browser.cjs')({browser,base,mobile,out});});
  await check('browser runtime has no unexpected uncaught errors',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);});
 })().catch(async e=>{
  console.error(e);process.exitCode=1;

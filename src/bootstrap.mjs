@@ -52,7 +52,7 @@ try {
   initialize12(app);
   initialize13(app);
   initialize14(app);
-  app.ready = true;
+  app.finalize();
   import("../surface3d.js?v=0.58.99").catch((error) => {
     console.error("Legacy surface module unavailable", error);
   });

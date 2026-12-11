@@ -1,73 +1,100 @@
-// Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
-export function install(orbitContext) {
-  orbitContext.persistence.saveOrbit = function saveOrbit() {
+import { createCampaignRepository } from "../core/campaign-persistence.mjs";
+
+/** Explicit projection/rehydration of the legacy wire format onto the campaign owner. */
+export function install(app) {
+  let lastWarning = "";
+  const defaults = () => ({
+    chronoCharges: app.campaign.chronoCharges ?? 5,
+    crystalState: app.campaign.crystalState,
+  });
+  app.persistence.repository = createCampaignRepository({
+    storage: () => window.localStorage,
+    onStatus(status) {
+      app.persistence.status = status;
+      if (
+        [
+          "unrecoverable",
+          "unavailable",
+          "write-failed",
+          "archive-failed",
+          "invalid-snapshot",
+        ].includes(status.state) &&
+        status.state !== lastWarning
+      ) {
+        lastWarning = status.state;
+        console.warn("Campaign persistence", status.state, status.reason || "");
+      }
+      if (
+        status.state === "saved" ||
+        status.state === "loaded" ||
+        status.state === "recovered"
+      )
+        lastWarning = "";
+    },
+  });
+  app.persistence.saveOrbit = function saveOrbit() {
     if (
-      orbitContext.terrestrial.surfacePlanet ||
-      orbitContext.orbital.warpRun ||
-      orbitContext.campaign.chronoRun ||
-      orbitContext.orbital.horizonFlight ||
-      orbitContext.campaign.gameOver
+      app.terrestrial.surfacePlanet ||
+      app.orbital.warpRun ||
+      app.campaign.chronoRun ||
+      app.orbital.horizonFlight ||
+      app.campaign.gameOver
     )
       return;
-    try {
-      localStorage.setItem(
-        "orbit.campaign.v1",
-        JSON.stringify({
-          quantumCharges: orbitContext.campaign.quantumCharges,
-          systemNumber: orbitContext.campaign.systemNumber,
-          inverseUniverse: orbitContext.campaign.inverseUniverse,
-          planets: orbitContext.campaign.planets,
-          elapsed: orbitContext.campaign.elapsed,
-          sunAbsorbed: orbitContext.campaign.sunAbsorbed,
-          crystalState: orbitContext.campaign.crystalState,
-          chronoCharges: orbitContext.campaign.chronoCharges,
-          conquestCount: orbitContext.campaign.conquestCount,
-          systemsConquered: orbitContext.campaign.systemsConquered,
-          beacons: [...orbitContext.campaign.beaconRecords],
-          beaconSerial: orbitContext.campaign.beaconSerial,
-          cameraZoom: orbitContext.render.cameraZoom,
-          cameraX: orbitContext.render.cameraX,
-          cameraY: orbitContext.render.cameraY,
-        }),
-      );
-    } catch (e) {
-      console.warn("Save unavailable", e);
-    }
+    return app.persistence.repository.save(
+      {
+        quantumCharges: app.campaign.quantumCharges,
+        systemNumber: app.campaign.systemNumber,
+        inverseUniverse: app.campaign.inverseUniverse,
+        planets: app.campaign.planets,
+        elapsed: app.campaign.elapsed,
+        sunAbsorbed: app.campaign.sunAbsorbed,
+        crystalState: app.campaign.crystalState,
+        chronoCharges: app.campaign.chronoCharges,
+        conquestCount: app.campaign.conquestCount,
+        systemsConquered: app.campaign.systemsConquered,
+        beacons: [...app.campaign.beaconRecords],
+        beaconSerial: app.campaign.beaconSerial,
+        cameraZoom: app.render.cameraZoom,
+        cameraX: app.render.cameraX,
+        cameraY: app.render.cameraY,
+      },
+      defaults(),
+    );
   };
-
-  orbitContext.persistence.restoreOrbit = function restoreOrbit() {
-    try {
-      const q = JSON.parse(localStorage.getItem("orbit.campaign.v1") || "null");
-      if (!q || !Array.isArray(q.planets) || !q.planets.length) return;
-      orbitContext.campaign.systemNumber = q.systemNumber;
-      orbitContext.campaign.inverseUniverse = !!q.inverseUniverse;
-      orbitContext.simulation.init();
-      orbitContext.campaign.planets = q.planets;
-      orbitContext.campaign.quantumCharges = q.quantumCharges ?? 5;
-      orbitContext.campaign.elapsed = q.elapsed;
-      orbitContext.campaign.sunAbsorbed = q.sunAbsorbed;
-      orbitContext.campaign.crystalState = q.crystalState;
-      orbitContext.campaign.chronoCharges = q.chronoCharges;
-      orbitContext.campaign.conquestCount = q.conquestCount;
-      orbitContext.campaign.systemsConquered = q.systemsConquered;
-      orbitContext.campaign.beaconRecords.clear();
-      for (const [k, v] of q.beacons || [])
-        orbitContext.campaign.beaconRecords.set(k, v);
-      orbitContext.campaign.beaconSerial = q.beaconSerial || 0;
-      orbitContext.render.cameraZoom = 1;
-      orbitContext.render.cameraX = 0;
-      orbitContext.render.cameraY = 0;
-      orbitContext.session.selectedPlanet = orbitContext.campaign.planets.find(
-        (p) => p.owner === "player",
-      );
-      orbitContext.audio.scoreOwners = new Map(
-        orbitContext.campaign.planets.map((p) => [p.id, p.owner]),
-      );
-      orbitContext.orbital.position();
-      orbitContext.interface.updateHUD();
-      orbitContext.interface.showEquipment();
-    } catch (e) {
-      console.warn("Save restore unavailable", e);
-    }
+  app.persistence.restoreOrbit = function restoreOrbit() {
+    const restored = app.persistence.repository.load(defaults());
+    if (!restored.ok) return restored;
+    const q = restored.value;
+    app.campaign.systemNumber = q.systemNumber;
+    app.campaign.inverseUniverse = q.inverseUniverse;
+    app.simulation.init();
+    app.campaignStore.replace({
+      planets: q.planets,
+      quantumCharges: q.quantumCharges,
+      elapsed: q.elapsed,
+      sunAbsorbed: q.sunAbsorbed,
+      crystalState: q.crystalState,
+      chronoCharges: q.chronoCharges,
+      conquestCount: q.conquestCount,
+      systemsConquered: q.systemsConquered,
+      beaconSerial: q.beaconSerial,
+    });
+    app.campaign.beaconRecords.clear();
+    for (const [key, value] of q.beacons)
+      app.campaign.beaconRecords.set(key, value);
+    app.render.cameraZoom = 1;
+    app.render.cameraX = 0;
+    app.render.cameraY = 0;
+    app.session.selectedPlanet = app.campaign.planets.find(
+      (p) => p.owner === "player",
+    );
+    app.audio.scoreOwners = new Map(
+      app.campaign.planets.map((p) => [p.id, p.owner]),
+    );
+    app.orbital.position();
+    app.interface.updateHUD();
+    app.interface.showEquipment();
+    return restored;
   };
 }

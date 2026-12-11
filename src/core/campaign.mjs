@@ -9,8 +9,18 @@ export function createCampaign(fields) {
         if (!allowed.has(key))
           throw new TypeError("Unknown campaign field: " + key);
       }
-      // Retain the root identity held by simulation, views and compatibility ports.
-      for (const [key, value] of Object.entries(values)) state[key] = value;
+      for (const [key, value] of Object.entries(values)) {
+        const descriptor = Object.getOwnPropertyDescriptor(state, key);
+        if (
+          descriptor?.writable === false &&
+          !descriptor.set &&
+          !Object.is(state[key], value)
+        )
+          throw new TypeError("Read-only campaign field: " + key);
+      }
+      // Preflight all fields before mutating; retain the authoritative root identity.
+      for (const [key, value] of Object.entries(values))
+        if (!Object.is(state[key], value)) state[key] = value;
       return state;
     },
     capture(keys) {

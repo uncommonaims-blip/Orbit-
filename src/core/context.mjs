@@ -65,5 +65,18 @@ export function createContext(manifest) {
     }
     compatibility.delete(target);
   };
+  app.finalize = () => {
+    for (const binding of bindings.values()) {
+      if (binding.kind !== "function" && !initialized.has(binding.name))
+        throw new TypeError("Uninitialized binding: " + binding.name);
+      if (
+        binding.kind === "function" &&
+        typeof app[binding.owner][binding.key] !== "function"
+      )
+        throw new TypeError("Missing module function: " + binding.name);
+    }
+    Object.seal(app.campaign);
+    app.ready = true;
+  };
   return app;
 }

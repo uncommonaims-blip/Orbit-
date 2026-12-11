@@ -17,6 +17,6 @@ for(const file of sourceFiles('src').filter(p=>/\.(mjs|js)$/.test(p))){
  const result=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});
  if(result.status!==0)throw Error(file+' '+result.stderr);
 }
-const architecture=spawnSync(process.execPath,['--test','tests/architecture.test.mjs'],{encoding:'utf8'});
+const architecture=spawnSync(process.execPath,['--test',...fs.readdirSync('tests').filter(f=>f.startsWith('architecture')&&f.endsWith('.test.mjs')).sort().map(f=>'tests/'+f)],{encoding:'utf8'});
 process.stdout.write(architecture.stdout||'');if(architecture.status!==0)throw Error(architecture.stderr||'Architectural contract tests failed');
 console.log('Source module syntax and architectural contracts passed');

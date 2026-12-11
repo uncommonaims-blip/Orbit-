@@ -787,6 +787,7 @@ export function install(orbitContext) {
 
   orbitContext.orbital.nextSystem = function nextSystem() {
     if (orbitContext.campaign.chronoRun || orbitContext.orbital.warpRun) return;
+    orbitContext.persistence.repository.allowNewCampaign();
     if (
       (orbitContext.campaign.gameOver && orbitContext.campaign.campaignWon) ||
       !orbitContext.campaign.gameOver

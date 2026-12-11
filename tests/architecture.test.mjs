@@ -50,3 +50,13 @@ test('every extracted binding has exactly one declared owner and one property', 
   assert.equal(bindings.find(v=>v.name==='draw').owner,'render');
   assert.equal(bindings.find(v=>v.name==='gamePress').owner,'input');
 });
+
+test('campaign replacement preflights read-only fields before any mutable field changes',()=>{
+ const app=make();app.initializeBinding('planets',[{id:1}]);app.initializeBinding('elapsed',3);app.initializeBinding('livingSystems',new Map());
+ assert.throws(()=>app.campaignStore.replace({elapsed:100,livingSystems:new Map()}),/Read-only campaign field/);
+ assert.equal(app.campaign.elapsed,3);assert.equal(app.campaign.planets[0].id,1);
+});
+test('finalized ownership forbids undeclared campaign fields while preserving normal updates',()=>{
+ const app=make();app.initializeBinding('planets',[]);app.initializeBinding('elapsed',0);app.initializeBinding('cameraZoom',1);app.initializeBinding('livingSystems',new Map());app.simulation.step=()=>{};app.finalize();
+ assert.equal(app.ready,true);assert.equal(Object.isSealed(app.campaign),true);assert.throws(()=>{app.campaign.shadowProgress=1;},TypeError);app.campaign.elapsed=1;assert.equal(app.campaign.elapsed,1);
+});
