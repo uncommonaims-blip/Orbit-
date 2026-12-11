@@ -65,6 +65,7 @@ jobs:
           path: |
             index.html
             surface3d.js
+            src/
             assets/
           if-no-files-found: error
           retention-days: 7

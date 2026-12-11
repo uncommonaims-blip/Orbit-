@@ -40,13 +40,8 @@ jobs:
           node --input-type=module --check < surface3d.js
       - name: Prepare Pages site
         run: |
-          mkdir -p _site
-          cp index.html _site/index.html
-          cp surface3d.js _site/surface3d.js
+          node scripts/prepare-production.mjs
           test -s _site/surface3d.js
-          cp README.md _site/README.md
-          mkdir -p _site/assets
-          cp -R assets/. _site/assets/
           for file in 'Orbit_Planets(2).png' 'Orbit_Stars(2).png' Orbit_Planets.json Orbit_Stars.json Orbit_PlanetStates.png Orbit_PlanetStates.json Orbit_SmallBodies.png Orbit_SmallBodies.json Orbit_Phenomena.png Orbit_Phenomena.json; do
             test -s "_site/assets/$file"
           done

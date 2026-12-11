@@ -55,6 +55,7 @@ async function settleRover(){
   await page.locator('#integratedMission iframe').waitFor({state:'attached'});
   assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
  });
+ await check('architectural ownership and module boundaries',async()=>{await require('./architecture-browser.cjs')(page);});
  await check('campaign autosave and warm restoration preserve progress',async()=>{
   await reset();await page.locator('#pausePlay').click();
   const expected=await page.evaluate(()=>{
@@ -233,7 +234,7 @@ async function settleRover(){
   const probe=await context.newPage();const injectedErrors=[];
   probe.on('pageerror',e=>injectedErrors.push(e.message));
   await probe.route('**/R77_rapier_lab.html?*',async route=>{
-   const response=await route.fetch();const html=(await response.text()).replace('let RAPIER;',"throw new Error('Injected physics startup failure');let RAPIER;");
+   const response=await route.fetch();const html=(await response.text()).replace('const roverContext = await bootRover();',"throw new Error('Injected physics startup failure');const roverContext = await bootRover();");
    await route.fulfill({response,body:html});
   },{times:1});
   await probe.goto(base,{waitUntil:'domcontentloaded'});await probe.locator('#orbitStart').click();
@@ -247,6 +248,9 @@ async function settleRover(){
   await probe.locator('.missionTransit button').click();assert.equal(await probe.evaluate(()=>gamePaused),false);
   await probe.close();
  });
+ await check('session protocol, audio ownership and module disposal',async()=>{await require('./module-contracts-browser.cjs')({context,base});});
+ await check('existing standalone cinematic trailer retains complete playback',async()=>{await require('./cinematic-browser.cjs')({browser,base,mobile});});
+ await check('legacy save compatibility, backup recovery and protected autosave',async()=>{await require('./persistence-browser.cjs')({browser,base,mobile,out});});
  await check('browser runtime has no unexpected uncaught errors',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);});
 })().catch(async e=>{
  console.error(e);process.exitCode=1;

@@ -18,7 +18,12 @@ const out=process.env.ORBIT_RESULTS||'test-results';
   if(!location.pathname.endsWith('R77_rapier_lab.html')){
    window.startupMessages=[];window.startupGaps=[];let last=performance.now();
    window.startupHeartbeat=setInterval(()=>{const now=performance.now();startupGaps.push(now-last);last=now;},100);
-   addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='orbit-boot-progress')startupMessages.push(e.data);});
+   addEventListener('message',e=>{
+    const host=window.OrbitApp?.services?.rover;
+    if(host&&e.origin===location.origin&&e.source===host.frame?.contentWindow&&
+      window.OrbitProtocol.validEnvelope(e.data,host.session,window.OrbitApp.buildRevision)&&
+      e.data.type==='orbit-boot-progress')startupMessages.push({type:e.data.type,...e.data.payload});
+   });
    return;
   }
   // Model background timer throttling. Real module work and assets remain intact.

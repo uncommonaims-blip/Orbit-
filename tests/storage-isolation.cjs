@@ -6,8 +6,9 @@ const assert=require('node:assert/strict');
  try{
   const context=await browser.newContext();
   const html=fs.readFileSync('_site/index.html','utf8');
-  const start=html.indexOf('<script>'),end=html.indexOf('</script>',start)+9;
-  const shim=html.slice(start,end);
+  const match=html.match(/<script data-orbit-preview-storage>([\s\S]*?)<\/script>/);
+  assert.ok(match,'prepared Preview storage bootstrap is marked');
+  const shim='<script>'+match[1]+'</script>';
   assert.ok(shim.includes('installPreviewStorage'));
   await context.route('https://orbit.test/**',r=>r.fulfill({contentType:'text/html',body:r.request().url().includes('/preview/')?'<html><head>'+shim+'</head><body></body></html>':'<html><body>production storage probe</body></html>'}));
   const page=await context.newPage();await page.goto('https://orbit.test/production/');
