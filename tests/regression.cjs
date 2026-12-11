@@ -167,9 +167,26 @@ async function settleRover(){
   await f.waitForFunction(()=>__roverTest.state().active&&__roverTest.state().exploration&&__roverTest.state().missionKey);
   assert.equal(await page.evaluate(()=>gamePaused),true);
   const before=(await f.evaluate(()=>__roverTest.state())).position;
-  await f.locator('body').click({position:{x:30,y:200}});await page.keyboard.down('ArrowUp');
-  await f.waitForFunction(p=>Math.hypot(__roverTest.state().position[0]-p[0],__roverTest.state().position[2]-p[2])>1,before,{timeout:20000});
-  await page.keyboard.up('ArrowUp');
+  if(mobile){
+   const input=await context.newCDPSession(page);
+   const size=await f.evaluate(()=>({w:innerWidth,h:innerHeight}));
+   await input.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:size.w*.22,y:size.h*.86,id:51}]});
+   await f.waitForTimeout(200);
+   await input.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:size.w*.22,y:size.h*.86-55,id:51}]});
+   await f.waitForFunction(()=>__roverTest.state().drive[1]>.5);
+   await f.waitForFunction(p=>Math.hypot(__roverTest.state().position[0]-p[0],__roverTest.state().position[2]-p[2])>1,before,{timeout:20000});
+   await input.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   assert.deepEqual(await f.evaluate(()=>__roverTest.state().drive),[0,0]);
+   await input.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:size.w*.8,y:size.h*.86,id:52}]});
+   await f.waitForFunction(()=>__roverTest.state().firing&&__roverTest.state().shots>0);
+   await input.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   assert.equal(await f.evaluate(()=>__roverTest.state().firing),false);
+   await input.detach();
+  }else{
+   await f.locator('body').click({position:{x:30,y:200}});await page.keyboard.down('ArrowUp');
+   await f.waitForFunction(p=>Math.hypot(__roverTest.state().position[0]-p[0],__roverTest.state().position[2]-p[2])>1,before,{timeout:20000});
+   await page.keyboard.up('ArrowUp');
+  }
   assert.equal((await f.evaluate(()=>__roverTest.state())).soundtrackPlaying,0,'parent owns soundtrack');
   await page.waitForFunction(()=>musicEnabled&&audio?.state==='running'&&scoreDecks.some(d=>!d.el.paused&&d.el.currentTime>0),{},{timeout:30000});
   const playingAt=await page.evaluate(()=>scoreDecks.map(d=>d.el.currentTime));

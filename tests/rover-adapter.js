@@ -6,7 +6,7 @@ window.__roverTest = {
     position:[car.position.x,car.position.y,car.position.z], hp:playerHP,
     rivalHP, missionKey, liberation, exploration, missionComplete,
     colonies:colonies.map(c=>c.hp), soundtrackPlaying:playlist.filter(a=>!a.paused).length,
-    audioState:ac?.state, wheels:wheels.length}),
+    audioState:ac?.state, wheels:wheels.length, drive:[driveX,driveY], firing, shots:shots.filter(q=>q.life>0).length}),
   fight: () => {
     const wasActive=window.orbitModuleActive;
     window.orbitModuleActive=false;
