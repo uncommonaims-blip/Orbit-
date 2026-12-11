@@ -1,11 +1,8 @@
+import { createScheduling } from "../core/scheduling.js";
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.cinematic.demoStop = function demoStop(){roverContext.cinematic.demoActive=false;roverContext.combat.playerHP=Math.max(25,roverContext.combat.playerHP);document.body.classList.remove('demo','demoExterior');roverContext.cinematic.demoUI.style.display='none';roverContext.input.driveX=roverContext.input.driveY=0;roverContext.input.firing=false;roverContext.cockpit.cpLocked=false;roverContext.cockpit.cpAuto=0;roverContext.winch.winchClear();roverContext.vehicle.boostTime=0;roverContext.input.gear=roverContext.cinematic.demoOldGear;roverContext.input.mode=2;if(roverContext.terrain.rocksEnabled!==roverContext.cinematic.demoOldRocks)roverContext.interface.rockToggle.click();};
 roverContext.cinematic.demoSiteFind = function demoSiteFind(kind){let best=-Infinity,result={x:0,z:0,ang:0};for(let x=-160;x<=160;x+=16)for(let z=-160;z<=160;z+=16)for(let ang=0;ang<6.28;ang+=.7854){let dx=-Math.sin(ang),dz=-Math.cos(ang),y=roverContext.terrain.h(x,z),a=roverContext.terrain.h(x+dx*8,z+dz*8),b=roverContext.terrain.h(x+dx*18,z+dz*18),c=roverContext.terrain.h(x+dx*30,z+dz*30),rough=Math.abs(roverContext.terrain.h(x+3,z)-roverContext.terrain.h(x-3,z))+Math.abs(roverContext.terrain.h(x,z+3)-roverContext.terrain.h(x,z-3));let score=kind==='jump'?Math.min(y,c)-Math.min(a,b)-Math.abs(y-c)*.5-rough:kind==='climb'?b-y-Math.abs(a-y)*.3-rough: -Math.abs(a-y)-Math.abs(b-a)-Math.abs(c-b)-rough*2;if(score>best){best=score;result={x,z,ang};}}return result;};

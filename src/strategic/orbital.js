@@ -1,5 +1,7 @@
+import { createScheduling } from "../core/scheduling.js";
 // Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
 export function install(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.orbital.galaxyRandom = function galaxyRandom(i) {
     const x = Math.sin(i * 127.1 + 78.233) * 43758.5453;
     return x - Math.floor(x);
@@ -329,7 +331,7 @@ export function install(orbitContext) {
         laserBeams: orbitContext.campaign.laserBeams,
         laserImpacts: orbitContext.campaign.laserImpacts,
         atomicProbes: orbitContext.campaign.atomicProbes,
-        captureWaves: orbitContext.campaign.captureWaves,
+        captureWaves: orbitContext.render.captureWaves,
         dramatic: orbitContext.campaign.dramatic,
         elapsed: orbitContext.campaign.elapsed,
         seed: orbitContext.campaign.seed,
@@ -372,7 +374,7 @@ export function install(orbitContext) {
       laserBeams: orbitContext.campaign.laserBeams,
       laserImpacts: orbitContext.campaign.laserImpacts,
       atomicProbes: orbitContext.campaign.atomicProbes,
-      captureWaves: orbitContext.campaign.captureWaves,
+      captureWaves: orbitContext.render.captureWaves,
       dramatic: orbitContext.campaign.dramatic,
       elapsed: orbitContext.campaign.elapsed,
       seed: orbitContext.campaign.seed,
@@ -1035,4 +1037,38 @@ export function install(orbitContext) {
     }
     orbitContext.interface.setRadar(false);
   };
+  orbitContext.orbital.horizonFrame = function horizonFrame(t) {
+    const f = orbitContext.orbital.horizonFlight,
+      u = Math.min(1, (t - f.start) / 10000),
+      enter = u < 0.5,
+      v = enter ? u * 2 : (1 - u) * 2;
+    if (!enter && !f.changed) {
+      f.changed = true;
+      orbitContext.orbital.saveLivingSystem();
+      orbitContext.campaign.inverseUniverse =
+        !orbitContext.campaign.inverseUniverse;
+      try {
+        localStorage.setItem(
+          "orbit.inverse",
+          orbitContext.campaign.inverseUniverse ? "1" : "0",
+        );
+      } catch {}
+      orbitContext.campaign.claimedStars =
+        orbitContext.orbital.loadUniverseClaims();
+      orbitContext.campaign.systemNumber = 1;
+      orbitContext.simulation.init();
+      orbitContext.render.cameraZoom = 0.06;
+    }
+    orbitContext.render.horizonScene({f,u,enter,v});
+    if (u >= 1) orbitContext.orbital.horizonFlight = null;
+  };
+
+  orbitContext.orbital.validateWarpSelection = function() {
+      if (
+        orbitContext.orbital.warpArmed &&
+        orbitContext.orbital.warpArmed.owner !== "player"
+      )
+        orbitContext.orbital.warpArmed = null;
+  };
+
 }

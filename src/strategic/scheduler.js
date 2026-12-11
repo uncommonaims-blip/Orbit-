@@ -1,5 +1,7 @@
+import { createScheduling } from "../core/scheduling.js";
 // Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
 export function install(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.scheduler.frame = function frame(t) {
     if (orbitContext.scheduler.orbitBench) {
       const dt = orbitContext.scheduler.last
@@ -61,26 +63,7 @@ export function install(orbitContext) {
           orbitContext.render.reportOrbitRenderError(err);
         }
       }
-      if (t - orbitContext.scheduler.benchStart >= 1000) {
-        orbitContext.interface.perfLabel.textContent =
-          "Benchmark " +
-          [
-            "Game",
-            "Blank canvas",
-            "No draw",
-            "Render only",
-            "Physics only",
-            "Combined",
-            "Split clock",
-          ][orbitContext.scheduler.orbitBench] +
-          " | FPS " +
-          Math.round(
-            (orbitContext.scheduler.benchCount * 1000) /
-              (t - orbitContext.scheduler.benchStart),
-          );
-        orbitContext.scheduler.benchStart = t;
-        orbitContext.scheduler.benchCount = 0;
-      }
+      orbitContext.interface.refreshBenchmarkStatistics(t);
       requestAnimationFrame(orbitContext.scheduler.frame);
       return;
     }
@@ -131,7 +114,7 @@ export function install(orbitContext) {
       );
     if (orbitContext.orbital.horizonFlight) {
       orbitContext.scheduler.last = t;
-      orbitContext.render.horizonFrame(t);
+      orbitContext.orbital.horizonFrame(t);
       requestAnimationFrame(orbitContext.scheduler.frame);
       return;
     }
@@ -145,105 +128,7 @@ export function install(orbitContext) {
       if (u >= 1) orbitContext.orbital.galaxyFlight = null;
     }
     if (orbitContext.terrestrial.surfacePlanet) {
-      const dt = orbitContext.scheduler.last
-        ? Math.min(0.05, Math.max(0, (t - orbitContext.scheduler.last) / 1000))
-        : 0;
-      orbitContext.scheduler.acc +=
-        dt *
-        (orbitContext.terrestrial.rover.invasion ? 0.5 : 1) *
-        orbitContext.campaign.gameSpeed;
-      while (orbitContext.scheduler.acc >= 1 / 60) {
-        if (!orbitContext.campaign.gameOver && !orbitContext.session.paused)
-          orbitContext.simulation.step(1 / 60);
-        orbitContext.scheduler.acc -= 1 / 60;
-      }
-      if (
-        (orbitContext.terrestrial.surfacePlanet.owner !== "player" &&
-          !orbitContext.terrestrial.rover.invasion) ||
-        orbitContext.campaign.gameOver ||
-        !orbitContext.campaign.planets.includes(
-          orbitContext.terrestrial.surfacePlanet,
-        )
-      ) {
-        orbitContext.input.stopSteer();
-        orbitContext.input.stopGun();
-        orbitContext.terrestrial.rover.cargo = [];
-        if (orbitContext.terrestrial.surfaceFlight) {
-          orbitContext.render.cameraZoom =
-            orbitContext.terrestrial.surfaceFlight.z;
-          orbitContext.render.cameraX =
-            orbitContext.terrestrial.surfaceFlight.x;
-          orbitContext.render.cameraY =
-            orbitContext.terrestrial.surfaceFlight.y;
-        }
-        orbitContext.terrestrial.surfacePlanet = null;
-        orbitContext.terrestrial.surfaceFlight = null;
-        orbitContext.terrestrial.surfaceView.hidden = true;
-        document.getElementById("baseArrow").hidden = true;
-        orbitContext.scheduler.last = t;
-        orbitContext.render.draw();
-        orbitContext.render.drawBeaconOverlay();
-        requestAnimationFrame(orbitContext.scheduler.frame);
-        return;
-      }
-      const f = orbitContext.terrestrial.surfaceFlight;
-      if ((f && !f.done) || f?.out) {
-        const u = Math.max(0, Math.min(1, (t - f.start) / 2400)),
-          v = f.out ? 1 - u : u,
-          e = v * v * (3 - 2 * v),
-          p = orbitContext.terrestrial.surfacePlanet,
-          z =
-            f.z *
-            Math.pow(
-              Math.max(
-                1,
-                Math.max(
-                  orbitContext.render.width,
-                  orbitContext.render.height,
-                ) /
-                  (Math.max(1, orbitContext.simulation.radius(p)) * 1.5 * f.z),
-              ),
-              e,
-            );
-        orbitContext.render.cameraZoom = z;
-        orbitContext.render.cameraX =
-          f.x * (1 - e) - (p.x - orbitContext.render.center.x) * z * e;
-        orbitContext.render.cameraY =
-          f.y * (1 - e) - (p.y - orbitContext.render.center.y) * z * e;
-        orbitContext.render.draw();
-        const blend = Math.max(0, Math.min(1, (v - 0.58) / 0.42));
-        orbitContext.terrestrial.surfaceView.style.opacity = String(
-          blend * blend * (3 - 2 * blend),
-        );
-        if (!f.out && u >= 0.58 && !f.landing) {
-          f.landing = true;
-          orbitContext.terrestrial.surfaceArrival = t;
-        }
-        if (f.out || u >= 0.58) orbitContext.render.drawSurface(t);
-        if (u >= 1) {
-          if (f.out) {
-            orbitContext.render.cameraZoom = f.z;
-            orbitContext.render.cameraX = f.x;
-            orbitContext.render.cameraY = f.y;
-            orbitContext.terrestrial.surfacePlanet = null;
-            orbitContext.terrestrial.surfaceMining = 0;
-            orbitContext.terrestrial.surfaceView.hidden = true;
-            document.getElementById("baseArrow").hidden = true;
-            orbitContext.terrestrial.surfaceFlight = null;
-          } else {
-            orbitContext.terrestrial.surfaceView.style.opacity = "1";
-            orbitContext.terrestrial.surfaceView.style.pointerEvents = "auto";
-            f.start = t - 2400;
-            f.done = true;
-          }
-        }
-        if (f.done && !f.out) {
-          orbitContext.terrestrial.surfaceView.style.opacity = "1";
-          orbitContext.terrestrial.surfaceView.style.pointerEvents = "auto";
-        }
-      } else orbitContext.render.drawSurface(t);
-      orbitContext.scheduler.last = t;
-      requestAnimationFrame(orbitContext.scheduler.frame);
+      orbitContext.terrestrial.frameSurface(t);
       return;
     }
     for (const touch of orbitContext.input.touches.values()) {
@@ -392,121 +277,10 @@ export function install(orbitContext) {
       }
     }
     const renderEnd = performance.now();
-    orbitContext.render.drawVictoryScene(t);
-    if (orbitContext.campaign.inverseUniverse) {
-      orbitContext.render.context.save();
-      orbitContext.render.context.fillStyle = "#d0efff";
-      orbitContext.render.context.font = "bold 11px system-ui";
-      orbitContext.render.context.textAlign = "center";
-      orbitContext.render.context.fillText(
-        "INVERSION · Local time " +
-          Math.round(orbitContext.orbital.localTimeRate() * 100) +
-          "%",
-        orbitContext.render.width / 2,
-        78,
-      );
-      orbitContext.render.context.restore();
-    }
-    if (t - orbitContext.scheduler.lastOrbitHud >= 125) {
-      orbitContext.scheduler.lastOrbitHud = t;
-      const wb = document.getElementById("warp");
-      if (
-        orbitContext.orbital.warpArmed &&
-        orbitContext.orbital.warpArmed.owner !== "player"
-      )
-        orbitContext.orbital.warpArmed = null;
-      wb.textContent = orbitContext.orbital.warpRun
-        ? "✧ In transit"
-        : orbitContext.orbital.warpArmed
-          ? "✧ Choose star"
-          : "✧ Warp";
-      wb.style.boxShadow = orbitContext.orbital.warpArmed
-        ? "0 0 " + (10 + 8 * Math.sin(performance.now() / 130)) + "px #50cfff"
-        : "";
-      wb.disabled =
-        !!orbitContext.orbital.warpRun ||
-        !!orbitContext.campaign.chronoRun ||
-        orbitContext.campaign.gameOver ||
-        orbitContext.session.ideationActive ||
-        orbitContext.session.soundLabActive;
-      orbitContext.interface.chronoUI();
-      orbitContext.interface.crystalUI();
-      const cp = document.getElementById("crystalPanel");
-      cp.style.bottom = "auto";
-      cp.style.top =
-        Math.max(
-          82,
-          orbitContext.interface.equip.offsetTop - cp.offsetHeight - 4,
-        ) + "px";
-    }
-    if (orbitContext.campaign.chronoRun) {
-      orbitContext.render.context.save();
-      orbitContext.render.context.fillStyle = "rgba(132,65,230,.12)";
-      orbitContext.render.context.fillRect(
-        0,
-        0,
-        orbitContext.render.width,
-        orbitContext.render.height,
-      );
-      orbitContext.render.context.strokeStyle = "#d9aaff";
-      orbitContext.render.context.lineWidth = 3;
-      orbitContext.render.context.beginPath();
-      orbitContext.render.context.arc(
-        orbitContext.render.center.x,
-        orbitContext.render.center.y,
-        Math.max(
-          1,
-          ((1 - orbitContext.campaign.chronoRun.age / 5) *
-            Math.hypot(orbitContext.render.width, orbitContext.render.height)) /
-            2,
-        ),
-        0,
-        orbitContext.config.TAU,
-      );
-      orbitContext.render.context.stroke();
-      orbitContext.render.context.fillStyle = "#e6caff";
-      orbitContext.render.context.textAlign = "center";
-      orbitContext.render.context.font = "bold 18px system-ui";
-      orbitContext.render.context.fillText(
-        "CHRONO DRIVE · REVERSING",
-        orbitContext.render.width / 2,
-        orbitContext.render.height * 0.25,
-      );
-      orbitContext.render.context.restore();
-    }
-    if (orbitContext.session.ideationActive) {
-      const preview = document.getElementById("visualPreview");
-      if (preview) {
-        const pc = preview.getContext("2d");
-        if (pc) {
-          pc.clearRect(0, 0, preview.width, preview.height);
-          const aspect = orbitContext.render.width / orbitContext.render.height,
-            targetAspect = preview.width / preview.height;
-          let dw = preview.width,
-            dh = preview.height,
-            dx = 0,
-            dy = 0;
-          if (aspect > targetAspect) {
-            dh = dw / aspect;
-            dy = (preview.height - dh) / 2;
-          } else {
-            dw = dh * aspect;
-            dx = (preview.width - dw) / 2;
-          }
-          pc.drawImage(
-            orbitContext.render.canvas,
-            0,
-            0,
-            orbitContext.render.canvas.width,
-            orbitContext.render.canvas.height,
-            dx,
-            dy,
-            dw,
-            dh,
-          );
-        }
-      }
-    }
+    orbitContext.render.drawFrameTitles(t);
+    orbitContext.interface.refreshFlightControls(t);
+    orbitContext.render.drawChronoOverlay();
+    orbitContext.interface.refreshVisualPreview();
     const pf = orbitContext.scheduler.perfOrbit;
     pf.count++;
     pf.interval += frameGap;
@@ -516,23 +290,7 @@ export function install(orbitContext) {
     pf.max = Math.max(pf.max, frameGap);
     if (frameGap > 50) pf.stalls++;
     if (pf.interval >= 1000) {
-      orbitContext.interface.perfLabel.textContent =
-        "FPS " +
-        Math.round((pf.count * 1000) / pf.interval) +
-        " | P " +
-        (pf.physics / pf.count).toFixed(1) +
-        " R " +
-        (pf.render / pf.count).toFixed(1) +
-        " O " +
-        (pf.other / pf.count).toFixed(1) +
-        " ms\nMax " +
-        Math.round(pf.max) +
-        "ms | stalls " +
-        pf.stalls +
-        " | debris " +
-        orbitContext.campaign.resources.length +
-        " ships " +
-        orbitContext.campaign.ships.length;
+      orbitContext.interface.showFrameStatistics(pf);
       pf.count =
         pf.interval =
         pf.physics =

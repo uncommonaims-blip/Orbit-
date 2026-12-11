@@ -1,5 +1,7 @@
+import { createScheduling } from "../core/scheduling.js";
 // Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
 export function install(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.simulation.init = function init() {
     orbitContext.input.quantumDrag = null;
     orbitContext.campaign.quantumExchange = null;
@@ -14,7 +16,7 @@ export function install(orbitContext) {
     orbitContext.render.visualTimeOffset = 0;
     orbitContext.orbital.warpArmed = null;
     orbitContext.orbital.warpDestination = null;
-    document.getElementById("warp").textContent = "✧ Warp";
+    orbitContext.interface.setControlText("warp", "✧ Warp");
     orbitContext.render.cameraZoom = 1;
     orbitContext.render.cameraX = 0;
     orbitContext.render.cameraY = 0;
@@ -29,7 +31,7 @@ export function install(orbitContext) {
     orbitContext.campaign.seed =
       45219 + orbitContext.campaign.systemNumber * 7919;
     orbitContext.campaign.elapsed = 0;
-    orbitContext.campaign.captureWaves = [];
+    orbitContext.render.captureWaves = [];
     orbitContext.campaign.resources = [];
     orbitContext.campaign.comets = [];
     orbitContext.campaign.cometNext = 45;
@@ -537,9 +539,8 @@ export function install(orbitContext) {
         };
       },
     );
-    orbitContext.interface.banner.textContent =
-      "SUPERNOVA · Solar system destroyed";
-    orbitContext.interface.banner.classList.add("visible");
+    orbitContext.interface.setControlText("banner", "SUPERNOVA · Solar system destroyed");
+    orbitContext.interface.showBanner();
     orbitContext.interface.updateSystemButton();
   };
 
@@ -717,8 +718,7 @@ export function install(orbitContext) {
       age: 0,
     });
     orbitContext.session.pulseArmed = false;
-    document.getElementById("gravityPulse").textContent =
-      "◉ Gravity pulse · 1 crystal";
+    orbitContext.interface.setControlText("gravityPulse", "◉ Gravity pulse · 1 crystal");
     orbitContext.interface.crystalUI();
   };
 
@@ -1059,7 +1059,7 @@ export function install(orbitContext) {
           p.moonSpeed =
             (p.speed >= 0 ? 1 : -1) *
             Math.max(0.3, Math.min(1.6, 1.1 * Math.sqrt(best / 3)));
-          orbitContext.campaign.captureWaves.push({
+          orbitContext.render.captureWaves.push({
             x: p.x,
             y: p.y,
             at: orbitContext.campaign.elapsed,
@@ -1324,14 +1324,14 @@ export function install(orbitContext) {
             at: orbitContext.campaign.elapsed,
             level: orbitContext.campaign.conquestCount,
           };
-          orbitContext.campaign.captureWaves.push({
+          orbitContext.render.captureWaves.push({
             x: p.x,
             y: p.y,
             at: orbitContext.campaign.elapsed,
             hue: (orbitContext.campaign.conquestCount * 53) % 360,
           });
-          if (orbitContext.campaign.captureWaves.length > 16)
-            orbitContext.campaign.captureWaves.shift();
+          if (orbitContext.render.captureWaves.length > 16)
+            orbitContext.render.captureWaves.shift();
           orbitContext.audio.playCapture();
         }
       }
@@ -1748,7 +1748,7 @@ export function install(orbitContext) {
                       at: orbitContext.campaign.elapsed,
                       level: orbitContext.campaign.conquestCount,
                     };
-                    orbitContext.campaign.captureWaves.push({
+                    orbitContext.render.captureWaves.push({
                       x: p.x,
                       y: p.y,
                       at: orbitContext.campaign.elapsed,
@@ -1860,11 +1860,10 @@ export function install(orbitContext) {
           reported: false,
         };
         orbitContext.input.touches.clear();
-        orbitContext.interface.banner.textContent = "";
+        orbitContext.interface.setControlText("banner", "");
       } else
-        orbitContext.interface.banner.textContent =
-          "System lost · Retry this system";
-      orbitContext.interface.banner.classList.add("visible");
+        orbitContext.interface.setControlText("banner", "System lost · Retry this system");
+      orbitContext.interface.showBanner();
       orbitContext.interface.updateSystemButton();
     }
     if (
@@ -1892,8 +1891,7 @@ export function install(orbitContext) {
 
   orbitContext.simulation.queueOrder = function queueOrder(fn) {
     orbitContext.campaign.tacticalOrders.push(fn);
-    orbitContext.interface.pauseButton.textContent =
-      "▶ Play (" + orbitContext.campaign.tacticalOrders.length + ")";
+    orbitContext.interface.setControlText("pauseButton", "▶ Play (" + orbitContext.campaign.tacticalOrders.length + ")");
   };
 
   orbitContext.simulation.runOrders = function runOrders() {
@@ -2137,7 +2135,7 @@ export function install(orbitContext) {
             at: orbitContext.campaign.elapsed,
             level: orbitContext.campaign.conquestCount,
           };
-          orbitContext.campaign.captureWaves.push({
+          orbitContext.render.captureWaves.push({
             x: hit.x,
             y: hit.y,
             at: orbitContext.campaign.elapsed,
@@ -2153,7 +2151,7 @@ export function install(orbitContext) {
     orbitContext.session.engineeringMode = 0;
     orbitContext.session.engineeringHost = null;
     orbitContext.session.engineeringDonors = [];
-    orbitContext.interface.engineeringButton.textContent = "Engineering: off";
+    orbitContext.interface.setControlText("engineeringButton", "Engineering: off");
   };
 
   orbitContext.simulation.engineeringTap = function engineeringTap(q) {
@@ -2217,10 +2215,9 @@ export function install(orbitContext) {
       else if (orbitContext.session.engineeringDonors.length < 4)
         orbitContext.session.engineeringDonors.push(p);
     }
-    orbitContext.interface.engineeringButton.textContent =
-      "Fuse " +
+    orbitContext.interface.setControlText("engineeringButton", "Fuse " +
       (1 + orbitContext.session.engineeringDonors.length) +
-      " · tap to confirm";
+      " · tap to confirm");
     return true;
   };
 }

@@ -1,11 +1,8 @@
+import { createScheduling } from "../core/scheduling.js";
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.mission.clearGoo = function clearGoo(){for(const c of roverContext.mission.colonies)for(const m of c.parts)m.removeFromParent();roverContext.mission.colonies=[];};
 roverContext.mission.seedGoo = function seedGoo(){roverContext.mission.clearGoo();for(let i=0;i<roverContext.mission.cubesLeft;i++){let a=roverContext.vehicle.yaw+i*2.399,x=roverContext.vehicle.car.position.x-Math.sin(a)*(12+i*8),z=roverContext.vehicle.car.position.z-Math.cos(a)*(12+i*8);let c={x,z,hp:100,r:8,parts:[]};for(let j=0;j<13;j++){let m=new roverContext.dependencies.T.Mesh(roverContext.mission.gooGeo,roverContext.mission.gooMat);roverContext.mission.infestation.add(m);c.parts.push(m);}roverContext.mission.colonies.push(c);}};

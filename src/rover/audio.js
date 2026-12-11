@@ -1,11 +1,8 @@
+import { createScheduling } from "../core/scheduling.js";
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.audio.loadSamples = function loadSamples(){if(roverContext.audio.samplesStarted)return;roverContext.audio.samplesStarted=true;(async()=>{for(const [key,file] of Object.entries(roverContext.audio.sampleFiles)){try{let b=await(roverContext.startup.prefetchedSfx.get(file)||Promise.resolve(null));if(!b)b=await fetch("./sfx/"+encodeURIComponent(file)).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()});roverContext.audio.samples[key]=await roverContext.audio.ac.decodeAudioData(b);roverContext.startup.prefetchedSfx.delete(file);if(roverContext.config.mobileSafe)await new Promise(resolve=>setTimeout(resolve,100));}catch(e){console.warn("SFX",file,e)}}})()};
 roverContext.audio.playSample = function playSample(key,volume,rate=1){if(!roverContext.audio.ac||roverContext.audio.muted||roverContext.audio.ac.state!=='running'||!roverContext.audio.samples[key])return false;let n=roverContext.audio.ac.createBufferSource(),g=roverContext.audio.ac.createGain();n.buffer=roverContext.audio.samples[key];n.playbackRate.value=rate;g.gain.value=volume;n.connect(g);g.connect(roverContext.audio.master);n.start();return true};

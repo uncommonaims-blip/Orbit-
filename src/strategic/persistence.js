@@ -1,8 +1,11 @@
+import { createPersistenceNotice } from "./persistence-notice.js";
 import { createCampaignRepository } from "../core/campaign-persistence.js";
 
 /** Explicit projection/rehydration of the legacy wire format onto the campaign owner. */
 export function install(app) {
   let lastWarning = "";
+  const notice = createPersistenceNotice(app);
+  app.persistence.presentStatus = notice.present;
   const defaults = () => ({
     chronoCharges: app.campaign.chronoCharges ?? 5,
     crystalState: app.campaign.crystalState,
@@ -11,6 +14,7 @@ export function install(app) {
     storage: () => window.localStorage,
     onStatus(status) {
       app.persistence.status = status;
+      notice.update(status);
       if (
         [
           "unrecoverable",

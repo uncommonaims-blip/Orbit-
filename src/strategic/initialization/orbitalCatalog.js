@@ -1,5 +1,7 @@
+import { createScheduling } from "../../core/scheduling.js";
 // Ordered baseline initialization; invoked once by bootstrap.
 export function initialize(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.initializeBinding("galaxyStars", [
     { id: 1, dx: 7.8, dy: 3.1, name: "Sol" },
   ]);

@@ -1,11 +1,8 @@
+import { createScheduling } from "../core/scheduling.js";
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.environment.atlas = async function atlas(name){let {j,img}=await window.sceneryDownloads.get(name);const result=[];for(const v of (j.sprites||Object.entries(j.frames).map(([id,v])=>({id,...v})))){await roverContext.environment.bootYield();let q=v.frame,b=v.contentBounds||v.content||{x:0,y:0,w:q.w,h:q.h};let c=document.createElement('canvas');c.width=b.w;c.height=b.h;c.getContext('2d').drawImage(img,q.x+b.x,q.y+b.y,b.w,b.h,0,0,b.w,b.h);if(name==='Horizons'){let ctx=c.getContext('2d'),im=ctx.getImageData(0,0,c.width,c.height),d=im.data;const smooth=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};for(let y=0;y<c.height;y++){if(y%32===0)await roverContext.environment.bootYield();for(let x=0;x<c.width;x++){let edge=smooth(Math.min(x,c.width-1-x)/(c.width*.12)),base=smooth((c.height-1-y)/(c.height*.19)),top=smooth(y/(c.height*.045));d[(y*c.width+x)*4+3]*=edge*base*top;}}ctx.putImageData(im,0,0);}let t=new roverContext.dependencies.T.CanvasTexture(c);t.colorSpace=roverContext.dependencies.T.SRGBColorSpace;result.push({...v,t,ratio:b.w/b.h});}return result;};
 roverContext.environment.scenery = function scenery(a,x,z,height,ground){let m=new roverContext.dependencies.T.SpriteMaterial({map:a.t,transparent:true,alphaTest:a.category==='horizon'?.015:.12,depthWrite:a.category!=='horizon'});let o=new roverContext.dependencies.T.Mesh(new roverContext.dependencies.T.PlaneGeometry(height*a.ratio,height),new roverContext.dependencies.T.MeshBasicMaterial({map:a.t,transparent:true,depthWrite:false,side:roverContext.dependencies.T.DoubleSide}));o.position.set(x,ground+height/2,z);o.rotation.y=Math.atan2(-x,-z);roverContext.render.scene.add(o);m.dispose();};

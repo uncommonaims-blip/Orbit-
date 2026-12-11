@@ -58,4 +58,23 @@ module.exports=async function persistenceBrowser({browser,base,mobile,out}){
   assert.equal(await page.evaluate(D=>localStorage.getItem(D),D),'{unrecoverable','existing Restart command archives before permitting a new save');
   assert.equal(await page.evaluate(()=>OrbitApp.persistence.status.state),'saved');
  });
+ await scenario('write-failure-visible',{[K]:raw},async page=>{
+  await page.evaluate(()=>{
+   const original=Storage.prototype.setItem;
+   window.restoreWrites=()=>{Storage.prototype.setItem=original;};
+   Storage.prototype.setItem=function(key,value){
+    if(key==="orbit.campaign.v1")throw new DOMException("Injected storage quota","QuotaExceededError");
+    return original.call(this,key,value);
+   };
+  });
+  await page.locator('#orbitStart').click();
+  await page.waitForFunction(()=>OrbitApp.persistence.status.state==='write-failed',{},{timeout:15000});
+  assert.equal(await page.evaluate(K=>localStorage.getItem(K),K),raw);
+  assert.match(await page.locator('#landingNotice').textContent(),/Campaign save failed.*previous save retained/);
+  assert.equal(await page.locator('#landingNotice').evaluate(e=>e.style.display),'block');
+  await page.evaluate(()=>window.restoreWrites());
+  await page.waitForFunction(()=>OrbitApp.persistence.status.state==='saved',{},{timeout:15000});
+  assert.equal(await page.locator('#landingNotice').evaluate(e=>e.style.display),'none');
+ });
+
 };

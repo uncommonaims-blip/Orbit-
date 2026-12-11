@@ -1,10 +1,7 @@
+import { createScheduling } from "../../core/scheduling.js";
 export async function initialize(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.initializeBinding("density", {value:.85});
 document.querySelector('#haze').oninput=e=>roverContext.vehicle.density.value=+e.target.value;

@@ -1,5 +1,8 @@
+import { disposeThreeResources } from "../../core/three-resources.js";
+import { createScheduling } from "../../core/scheduling.js";
 // Ordered baseline initialization; invoked once by bootstrap.
 export function initialize(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.initializeBinding("cosmosCache", null);
   orbitContext.initializeBinding("cosmosKey", "");
   orbitContext.initializeBinding("cosmosAt", -Infinity);
@@ -10,6 +13,7 @@ export function initialize(orbitContext) {
 
   import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js")
     .then((T) => {
+      if (orbitContext.services.scope.disposed) return;
       try {
         const renderer = new T.WebGLRenderer({
           alpha: true,
@@ -30,6 +34,9 @@ export function initialize(orbitContext) {
         scene.add(light, new T.AmbientLight(0xffffff, 2.4));
         const textures = new Map(),
           cache = new Map();
+        orbitContext.services.scope.own(() => {
+          disposeThreeResources(scene,renderer,[...textures.values()]);textures.clear();cache.clear();orbitContext.render.sphere3D = null;
+        });
         function texture(key, owner) {
           const k = key + ":" + owner;
           if (textures.has(k)) return textures.get(k);

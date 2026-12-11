@@ -230,7 +230,7 @@ export const bindings = [
   },
   {
     name: "captureWaves",
-    owner: "campaign",
+    owner: "render",
     key: "captureWaves",
     kind: "let",
   },
@@ -536,7 +536,7 @@ export const bindings = [
   },
   {
     name: "horizonFrame",
-    owner: "render",
+    owner: "orbital",
     key: "horizonFrame",
     kind: "function",
   },

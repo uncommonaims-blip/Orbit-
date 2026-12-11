@@ -1,5 +1,7 @@
+import { createScheduling } from "../../core/scheduling.js";
 // Ordered baseline initialization; invoked once by bootstrap.
 export function initialize(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.initializeBinding("labEl", document.getElementById("soundLab"));
   orbitContext.initializeBinding(
     "labMessage",
@@ -309,12 +311,12 @@ export function initialize(orbitContext) {
     orbitContext.audio.toggleMusic,
   );
 
-  document.addEventListener("visibilitychange", () => {
+  orbitContext.services.scope.listen(document,"visibilitychange", () => {
     if (!document.hidden && orbitContext.audio.musicEnabled)
       orbitContext.audio.recoverMusic();
   });
 
-  window.addEventListener("focus", () => {
+  orbitContext.services.scope.listen(window,"focus", () => {
     if (orbitContext.audio.musicEnabled) orbitContext.audio.recoverMusic();
   });
 }

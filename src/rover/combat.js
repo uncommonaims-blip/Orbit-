@@ -1,11 +1,8 @@
+import { createScheduling } from "../core/scheduling.js";
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.combat.starGeometry = function starGeometry(){let shape=new roverContext.dependencies.T.Shape();for(let i=0;i<24;i++){let a=i*Math.PI/12,r=i%2?.18:(i%6===0?1:.62),x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}shape.closePath();return new roverContext.dependencies.T.ShapeGeometry(shape)};
 roverContext.combat.weapon = function weapon(dt){let lockedPoint=roverContext.input.targetPoint();if(lockedPoint){let local=roverContext.vehicle.car.worldToLocal(lockedPoint.clone());roverContext.input.aimYaw=Math.atan2(-local.x,-local.z)}roverContext.combat.flashLife-=dt;roverContext.combat.recoil*=Math.exp(-dt*23);if(roverContext.input.turret){roverContext.input.turret.rotation.y=roverContext.input.turretBase+roverContext.input.aimYaw;roverContext.input.turret.position.copy(roverContext.combat.turretPos);if(!roverContext.combat.barrelPivot)roverContext.input.turret.position.add(new roverContext.dependencies.T.Vector3(0,0,roverContext.combat.recoil*.65).applyQuaternion(roverContext.input.turret.quaternion));roverContext.input.turret.updateWorldMatrix(true,true)}if(roverContext.combat.barrelPivot){roverContext.combat.barrelPivot.position.copy(roverContext.combat.barrelBase);roverContext.combat.barrelPivot.rotation.copy(roverContext.combat.barrelRot);roverContext.combat.barrelPivot.position.add(new roverContext.dependencies.T.Vector3(0,0,roverContext.combat.recoil).applyQuaternion(roverContext.combat.barrelPivot.quaternion));roverContext.combat.barrelPivot.updateWorldMatrix(true,true)}

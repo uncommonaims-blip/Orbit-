@@ -37,6 +37,24 @@ module.exports=async function({context,base}){
   assert.deepEqual(disposed,{state:"disposed",callbacks:0,closed:true,active:false});
   await page.evaluate(()=>{const host=OrbitApp.services.rover;host.dispose();host.dispose();});
   assert.equal(await page.locator("#integratedMission").count(),0);
+
+  // Workshop uses its own strict session, never the former wildcard/string close command.
+  await page.evaluate(()=>openWorkshop());
+  await page.locator("#workshopFrame").waitFor({state:"attached"});
+  const workshop=page.frames().find(f=>f.parentFrame()===page.mainFrame()&&f.url()==="about:srcdoc");
+  assert.ok(workshop);await workshop.waitForFunction(()=>typeof window.orbitWorkshopClose==="function");
+  await page.evaluate(()=>window.postMessage("orbit-workshop-close",location.origin));
+  await page.waitForTimeout(100);assert.equal(await page.locator("#workshopFrame").count(),1);
+  await workshop.getByText("Return to Orbit",{exact:true}).click();
+  await page.locator("#workshopFrame").waitFor({state:"detached"});
+  assert.equal(await page.evaluate(()=>OrbitApp.services.workshops.size),0);
+  await page.waitForFunction(()=>OrbitApp.services.legacySurface?.state==="ready");
+  await page.evaluate(()=>{OrbitApp.services.legacySurface.dispose();OrbitApp.services.legacySurface.dispose();});
+  assert.equal(await page.evaluate(()=>OrbitApp.services.legacySurface.state),"disposed");
+  await page.evaluate(()=>{OrbitApp.dispose();OrbitApp.dispose();});
+  await page.waitForFunction(()=>OrbitApp.services.audio.resourceCount===0);
+  assert.equal(await page.evaluate(()=>OrbitApp.lifecycle.state),"disposed");
+  assert.equal(await page.evaluate(()=>OrbitApp.services.scope.size),0);
   assert.deepEqual(errors,[]);
  } finally {await page.close();}
 };

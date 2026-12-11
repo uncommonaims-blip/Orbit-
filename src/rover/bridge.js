@@ -29,5 +29,5 @@
     close() {disposed = true; channel?.close();},
     get accepted() {return channel?.accepted || 0;},
   });
-  addEventListener("pagehide",()=>{window.OrbitRover?.lifecycle?.dispose(); window.OrbitModule.close();});
+  addEventListener("pagehide",event=>{if (!event.persisted) {window.OrbitRover?.lifecycle?.dispose(); window.OrbitModule.close();}});
 })();

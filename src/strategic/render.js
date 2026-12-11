@@ -1,5 +1,7 @@
+import { createScheduling } from "../core/scheduling.js";
 // Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
 export function install(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.render.galaxyTexture = function galaxyTexture() {
     if (orbitContext.render.galaxyBackdrop)
       return orbitContext.render.galaxyBackdrop;
@@ -50,28 +52,7 @@ export function install(orbitContext) {
     return c;
   };
 
-  orbitContext.render.horizonFrame = function horizonFrame(t) {
-    const f = orbitContext.orbital.horizonFlight,
-      u = Math.min(1, (t - f.start) / 10000),
-      enter = u < 0.5,
-      v = enter ? u * 2 : (1 - u) * 2;
-    if (!enter && !f.changed) {
-      f.changed = true;
-      orbitContext.orbital.saveLivingSystem();
-      orbitContext.campaign.inverseUniverse =
-        !orbitContext.campaign.inverseUniverse;
-      try {
-        localStorage.setItem(
-          "orbit.inverse",
-          orbitContext.campaign.inverseUniverse ? "1" : "0",
-        );
-      } catch {}
-      orbitContext.campaign.claimedStars =
-        orbitContext.orbital.loadUniverseClaims();
-      orbitContext.campaign.systemNumber = 1;
-      orbitContext.simulation.init();
-      orbitContext.render.cameraZoom = 0.06;
-    }
+  orbitContext.render.horizonScene = function horizonScene({f,u,enter,v}) {
     orbitContext.render.drawGalaxySafe();
     orbitContext.render.context.save();
     orbitContext.render.context.globalAlpha = orbitContext.render.chaseSmooth(
@@ -79,7 +60,6 @@ export function install(orbitContext) {
     );
     orbitContext.render.chaseView(v, f.planet, null, true, !enter);
     orbitContext.render.context.restore();
-    if (u >= 1) orbitContext.orbital.horizonFlight = null;
   };
 
   orbitContext.render.drawNeighbors = function drawNeighbors() {
@@ -342,40 +322,7 @@ export function install(orbitContext) {
         (t - orbitContext.terrestrial.surfaceArrival) / 1600,
       ),
       r = orbitContext.terrestrial.rover;
-    if (arrival === 1) {
-      r.x = Math.max(
-        -850,
-        Math.min(850, r.x + orbitContext.input.roverInput.x * 140 * dt),
-      );
-      r.y = Math.max(
-        -850,
-        Math.min(850, r.y + orbitContext.input.roverInput.y * 140 * dt),
-      );
-      if (
-        Math.hypot(
-          orbitContext.input.roverInput.x,
-          orbitContext.input.roverInput.y,
-        ) > 0.1
-      )
-        r.heading = Math.atan2(
-          orbitContext.input.roverInput.y,
-          orbitContext.input.roverInput.x,
-        );
-    }
-    const done = orbitContext.terrestrial.roverDeposits(p),
-      deposits = Array.from({ length: 8 }, (_, i) => ({
-        i,
-        x: Math.cos(i * 2.399 + p.id) * (180 + i * 95),
-        y: Math.sin(i * 2.399 + p.id) * (180 + i * 95),
-      }));
-    for (const q of deposits)
-      if (
-        !done.includes(q.i) &&
-        !r.cargo.includes(q.i) &&
-        r.cargo.length < 8 &&
-        Math.hypot(r.x - q.x, r.y - q.y) < 30
-      )
-        r.cargo.push(q.i);
+    const {done,deposits} = orbitContext.terrestrial.stepLegacySurface(p,r,arrival,dt);
     const bg = c.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, "hsl(" + hue + ",25%,26%)");
     bg.addColorStop(1, "hsl(" + hue + ",20%,10%)");
@@ -1476,14 +1423,14 @@ export function install(orbitContext) {
       }
     }
     // Each captured planet releases a slowly expanding chromatic wave.
-    orbitContext.campaign.captureWaves = orbitContext.campaign.captureWaves
+    orbitContext.render.captureWaves = orbitContext.render.captureWaves
       .filter(
         (w) =>
           orbitContext.campaign.elapsed >= w.at &&
           orbitContext.campaign.elapsed - w.at < 4,
       )
       .slice(-4);
-    for (const w of orbitContext.campaign.captureWaves) {
+    for (const w of orbitContext.render.captureWaves) {
       const age = orbitContext.campaign.elapsed - w.at,
         fade = Math.pow(1 - age / 4, 1.5);
       orbitContext.render.context.strokeStyle =
@@ -3863,4 +3810,62 @@ export function install(orbitContext) {
     }
     orbitContext.render.context.restore();
   };
+  orbitContext.render.drawFrameTitles = function(t) {
+    orbitContext.render.drawVictoryScene(t);
+    if (orbitContext.campaign.inverseUniverse) {
+      orbitContext.render.context.save();
+      orbitContext.render.context.fillStyle = "#d0efff";
+      orbitContext.render.context.font = "bold 11px system-ui";
+      orbitContext.render.context.textAlign = "center";
+      orbitContext.render.context.fillText(
+        "INVERSION · Local time " +
+          Math.round(orbitContext.orbital.localTimeRate() * 100) +
+          "%",
+        orbitContext.render.width / 2,
+        78,
+      );
+      orbitContext.render.context.restore();
+    }
+
+  };
+
+  orbitContext.render.drawChronoOverlay = function() {
+    if (orbitContext.campaign.chronoRun) {
+      orbitContext.render.context.save();
+      orbitContext.render.context.fillStyle = "rgba(132,65,230,.12)";
+      orbitContext.render.context.fillRect(
+        0,
+        0,
+        orbitContext.render.width,
+        orbitContext.render.height,
+      );
+      orbitContext.render.context.strokeStyle = "#d9aaff";
+      orbitContext.render.context.lineWidth = 3;
+      orbitContext.render.context.beginPath();
+      orbitContext.render.context.arc(
+        orbitContext.render.center.x,
+        orbitContext.render.center.y,
+        Math.max(
+          1,
+          ((1 - orbitContext.campaign.chronoRun.age / 5) *
+            Math.hypot(orbitContext.render.width, orbitContext.render.height)) /
+            2,
+        ),
+        0,
+        orbitContext.config.TAU,
+      );
+      orbitContext.render.context.stroke();
+      orbitContext.render.context.fillStyle = "#e6caff";
+      orbitContext.render.context.textAlign = "center";
+      orbitContext.render.context.font = "bold 18px system-ui";
+      orbitContext.render.context.fillText(
+        "CHRONO DRIVE · REVERSING",
+        orbitContext.render.width / 2,
+        orbitContext.render.height * 0.25,
+      );
+      orbitContext.render.context.restore();
+    }
+
+  };
+
 }

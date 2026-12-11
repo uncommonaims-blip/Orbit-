@@ -1,6 +1,9 @@
+import { disposeThreeResources } from "../../core/three-resources.js";
+import { createScheduling } from "../../core/scheduling.js";
 import { RoverHost } from "../rover-host.js";
 // Ordered baseline initialization; invoked once by bootstrap.
 export function initialize(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.initializeBinding("chosenDifficulty", 100);
 
   orbitContext.initializeBinding("difficultyButtons", [
@@ -16,6 +19,7 @@ export function initialize(orbitContext) {
   orbitContext.interface.chooseDifficulty(100);
 
   document.getElementById("orbitStart").onclick = () => {
+    orbitContext.lifecycle.activate();
     orbitContext.campaign.rivalAggression =
       orbitContext.session.chosenDifficulty;
     orbitContext.interface.syncAggression();
@@ -27,6 +31,7 @@ export function initialize(orbitContext) {
     } catch {}
     if (!orbitContext.audio.musicEnabled) void orbitContext.audio.toggleMusic();
     document.getElementById("orbitSplash").remove();
+    orbitContext.persistence.presentStatus();
     orbitContext.services.scope.interval(orbitContext.persistence.saveOrbit, 5000);
     orbitContext.services.scope.listen(window,"pagehide", orbitContext.persistence.saveOrbit);
     orbitContext.scheduler.last = 0;
@@ -221,11 +226,6 @@ export function initialize(orbitContext) {
   orbitContext.interface.workshopLaunch.onclick =
     orbitContext.interface.openWorkshop;
 
-  window.addEventListener("message", (e) => {
-    const f = document.getElementById("workshopFrame");
-    if (f && e.source === f.contentWindow && e.data === "orbit-workshop-close")
-      f.remove();
-  });
 
   if (new URLSearchParams(location.search).has("workshop"))
     orbitContext.interface.openWorkshop();
@@ -269,6 +269,8 @@ export function initialize(orbitContext) {
       lines,
       frameTime = 0;
     const c = win.querySelector("canvas");
+    let disposed = false;
+    orbitContext.services.scope.own(() => {disposed = true;disposeThreeResources(scene,renderer);});
     function setMode(n) {
       mode = n;
       document.body.dataset.commandView = n;
@@ -294,6 +296,7 @@ export function initialize(orbitContext) {
         T = await import(
           "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
         );
+        if (disposed) return;
         renderer = new T.WebGLRenderer({ canvas: c, antialias: true });
         renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
         scene = new T.Scene();
@@ -603,7 +606,7 @@ export function initialize(orbitContext) {
       dock,
     );
     let first = true;
-    document.addEventListener(
+    orbitContext.services.scope.listen(document,
       "pointerup",
       () => {
         if (!first) return;

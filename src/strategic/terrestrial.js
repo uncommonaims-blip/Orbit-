@@ -1,5 +1,7 @@
+import { createScheduling } from "../core/scheduling.js";
 // Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
 export function install(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.terrestrial.enterSurface = function enterSurface(p) {
     if (
       !p ||
@@ -63,6 +65,7 @@ export function install(orbitContext) {
       !confirm("Return to orbit without unloading your rover cargo?")
     )
       return;
+    orbitContext.services.legacySurface?.suspend();
     orbitContext.input.stopSteer();
     orbitContext.input.stopGun();
     if (orbitContext.terrestrial.surfaceFlight?.out) return;
@@ -90,5 +93,146 @@ export function install(orbitContext) {
         (_, i) => i,
       );
     return orbitContext.campaign.crystalState.sites[key];
+  };
+  orbitContext.terrestrial.stepLegacySurface = function(p,r,arrival,dt) {
+    if (arrival === 1) {
+      r.x = Math.max(
+        -850,
+        Math.min(850, r.x + orbitContext.input.roverInput.x * 140 * dt),
+      );
+      r.y = Math.max(
+        -850,
+        Math.min(850, r.y + orbitContext.input.roverInput.y * 140 * dt),
+      );
+      if (
+        Math.hypot(
+          orbitContext.input.roverInput.x,
+          orbitContext.input.roverInput.y,
+        ) > 0.1
+      )
+        r.heading = Math.atan2(
+          orbitContext.input.roverInput.y,
+          orbitContext.input.roverInput.x,
+        );
+    }
+    const done = orbitContext.terrestrial.roverDeposits(p),
+      deposits = Array.from({ length: 8 }, (_, i) => ({
+        i,
+        x: Math.cos(i * 2.399 + p.id) * (180 + i * 95),
+        y: Math.sin(i * 2.399 + p.id) * (180 + i * 95),
+      }));
+    for (const q of deposits)
+      if (
+        !done.includes(q.i) &&
+        !r.cargo.includes(q.i) &&
+        r.cargo.length < 8 &&
+        Math.hypot(r.x - q.x, r.y - q.y) < 30
+      )
+        r.cargo.push(q.i);
+    return {done,deposits};
+  };
+  orbitContext.terrestrial.frameSurface = function(t) {
+
+      const dt = orbitContext.scheduler.last
+        ? Math.min(0.05, Math.max(0, (t - orbitContext.scheduler.last) / 1000))
+        : 0;
+      orbitContext.scheduler.acc +=
+        dt *
+        (orbitContext.terrestrial.rover.invasion ? 0.5 : 1) *
+        orbitContext.campaign.gameSpeed;
+      while (orbitContext.scheduler.acc >= 1 / 60) {
+        if (!orbitContext.campaign.gameOver && !orbitContext.session.paused)
+          orbitContext.simulation.step(1 / 60);
+        orbitContext.scheduler.acc -= 1 / 60;
+      }
+      if (
+        (orbitContext.terrestrial.surfacePlanet.owner !== "player" &&
+          !orbitContext.terrestrial.rover.invasion) ||
+        orbitContext.campaign.gameOver ||
+        !orbitContext.campaign.planets.includes(
+          orbitContext.terrestrial.surfacePlanet,
+        )
+      ) {
+        orbitContext.input.stopSteer();
+        orbitContext.input.stopGun();
+        orbitContext.terrestrial.rover.cargo = [];
+        if (orbitContext.terrestrial.surfaceFlight) {
+          orbitContext.render.cameraZoom =
+            orbitContext.terrestrial.surfaceFlight.z;
+          orbitContext.render.cameraX =
+            orbitContext.terrestrial.surfaceFlight.x;
+          orbitContext.render.cameraY =
+            orbitContext.terrestrial.surfaceFlight.y;
+        }
+        orbitContext.terrestrial.surfacePlanet = null;
+        orbitContext.terrestrial.surfaceFlight = null;
+        orbitContext.terrestrial.surfaceView.hidden = true;
+        document.getElementById("baseArrow").hidden = true;
+        orbitContext.scheduler.last = t;
+        orbitContext.render.draw();
+        orbitContext.render.drawBeaconOverlay();
+        requestAnimationFrame(orbitContext.scheduler.frame);
+        return;
+      }
+      const f = orbitContext.terrestrial.surfaceFlight;
+      if ((f && !f.done) || f?.out) {
+        const u = Math.max(0, Math.min(1, (t - f.start) / 2400)),
+          v = f.out ? 1 - u : u,
+          e = v * v * (3 - 2 * v),
+          p = orbitContext.terrestrial.surfacePlanet,
+          z =
+            f.z *
+            Math.pow(
+              Math.max(
+                1,
+                Math.max(
+                  orbitContext.render.width,
+                  orbitContext.render.height,
+                ) /
+                  (Math.max(1, orbitContext.simulation.radius(p)) * 1.5 * f.z),
+              ),
+              e,
+            );
+        orbitContext.render.cameraZoom = z;
+        orbitContext.render.cameraX =
+          f.x * (1 - e) - (p.x - orbitContext.render.center.x) * z * e;
+        orbitContext.render.cameraY =
+          f.y * (1 - e) - (p.y - orbitContext.render.center.y) * z * e;
+        orbitContext.render.draw();
+        const blend = Math.max(0, Math.min(1, (v - 0.58) / 0.42));
+        orbitContext.terrestrial.surfaceView.style.opacity = String(
+          blend * blend * (3 - 2 * blend),
+        );
+        if (!f.out && u >= 0.58 && !f.landing) {
+          f.landing = true;
+          orbitContext.terrestrial.surfaceArrival = t;
+        }
+        if (f.out || u >= 0.58) orbitContext.render.drawSurface(t);
+        if (u >= 1) {
+          if (f.out) {
+            orbitContext.render.cameraZoom = f.z;
+            orbitContext.render.cameraX = f.x;
+            orbitContext.render.cameraY = f.y;
+            orbitContext.terrestrial.surfacePlanet = null;
+            orbitContext.terrestrial.surfaceMining = 0;
+            orbitContext.terrestrial.surfaceView.hidden = true;
+            document.getElementById("baseArrow").hidden = true;
+            orbitContext.terrestrial.surfaceFlight = null;
+          } else {
+            orbitContext.terrestrial.surfaceView.style.opacity = "1";
+            orbitContext.terrestrial.surfaceView.style.pointerEvents = "auto";
+            f.start = t - 2400;
+            f.done = true;
+          }
+        }
+        if (f.done && !f.out) {
+          orbitContext.terrestrial.surfaceView.style.opacity = "1";
+          orbitContext.terrestrial.surfaceView.style.pointerEvents = "auto";
+        }
+      } else orbitContext.render.drawSurface(t);
+      orbitContext.scheduler.last = t;
+      requestAnimationFrame(orbitContext.scheduler.frame);
+      return;
+    
   };
 }

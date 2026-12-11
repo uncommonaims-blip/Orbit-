@@ -16,7 +16,7 @@ export class RoverHost {
   }
   clearNotice(text = this.notice) {
     const element = document.getElementById("landingNotice");
-    if (element && text && element.textContent === text) element.style.display = "none";
+    if (element && text && element.textContent === text) {element.style.display = "none";this.app.persistence.presentStatus?.();}
   }
   warm() {
     if (this.disposed || this.host) return;
@@ -83,6 +83,7 @@ export class RoverHost {
     if (this.host.hidden) this.pausedBefore = this.app.session.paused;
     if (!this.app.session.paused) document.getElementById("pausePlay").click();
     this.host.hidden = false;
+    if (this.app.lifecycle?.state === 'active') this.app.lifecycle.suspend();
     this.theme?.release(); this.theme = this.app.services.audio.requestTheme("rover-host",target.cubeInfection>0?"liberation":"surface");
     this.channel.send("orbit-destination",mission); this.lifecycle.activate();
   }
@@ -90,6 +91,7 @@ export class RoverHost {
     if (!this.host || this.host.hidden) return;
     this.host.hidden = true; this.theme?.release(); this.theme = null;
     this.lifecycle?.suspend();
+    if (this.app.lifecycle?.state === 'suspended') this.app.lifecycle.activate();
     if (!this.pausedBefore && this.app.session.paused) document.getElementById("pausePlay").click();
   }
   recover(error) {

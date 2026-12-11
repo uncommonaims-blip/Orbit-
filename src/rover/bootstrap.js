@@ -1,3 +1,4 @@
+import { disposeThreeResources } from "../core/three-resources.js";
 import { ResourceScope } from "../core/resource-scope.js";
 import { ModuleLifecycle } from "../core/module-lifecycle.js";
 import { AudioCoordinator } from "../core/audio-coordinator.js";
@@ -49,16 +50,8 @@ export async function bootRover() {
     dispose: () => {
       window.orbitModuleActive = false; app.services.scope.dispose();
       void app.services.audio.dispose();
-      const disposed = new Set();
-      app.render.scene?.traverse(object => {
-        for (const resource of [object.geometry,...(Array.isArray(object.material)?object.material:[object.material])]) {
-          if (!resource || disposed.has(resource)) continue;
-          disposed.add(resource);
-          if (resource.isMaterial) for (const value of Object.values(resource)) if (value?.isTexture && !disposed.has(value)) {disposed.add(value);value.dispose();}
-          resource.dispose?.();
-        }
-      });
-      app.render.r?.dispose(); app.physics.physics?.free();
+      document.body.inert = true;
+      disposeThreeResources(app.render.scene,app.render.r); app.physics.physics?.free();
     },
     failure: () => {app.services.scope.dispose(); void app.services.audio.dispose();},
   });

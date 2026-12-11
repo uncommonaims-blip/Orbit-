@@ -1,5 +1,7 @@
+import { createScheduling } from "../core/scheduling.js";
 // Extracted from verified baseline 3a60170. One owner per binding; gameplay bodies are preserved.
 export function install(orbitContext) {
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(orbitContext.services.scope);
   orbitContext.interface.claimReport = function claimReport() {
     orbitContext.campaign.claimedStars.add(orbitContext.campaign.systemNumber);
     try {
@@ -1065,7 +1067,127 @@ export function install(orbitContext) {
     frame.style.cssText =
       "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#09121d";
     frame.srcdoc =
-      "\u003c!doctype html>\u003chtml>\u003chead>\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Orbit Workshop\u003c/title>\u003cstyle> *{box-sizing:border-box}body{margin:0;background:#09121d;color:#d9edf5;font:15px system-ui}header{padding:12px;display:flex;justify-content:space-between;align-items:center}a{color:#8de8ff}#preview{position:sticky;top:0;height:43vh;background:#101e2b;z-index:2}canvas{display:block;touch-action:none}main{max-width:720px;margin:auto;padding:12px}button,select{background:#183447;color:#e2f5ff;border:1px solid #45677c;border-radius:8px;padding:10px}button.locked{background:#793b42}button.unlocked{background:#225b49}.param{display:grid;grid-template-columns:115px 1fr 65px;align-items:center;gap:8px;margin:9px 0}input{width:100%;accent-color:#61dce9}h2{font-size:16px;color:#8de8ff}#status{font-size:12px;color:#9cb8c8}\u003c/style>\u003c/head>\u003cbody>\u003cheader>\u003cstrong>ORBIT / Creature Studio\u003c/strong>\u003ca href=\"#\" onclick=\"parent.postMessage('orbit-workshop-close','*');return false;\">Return to Orbit\u003c/a>\u003c/header>\u003cdiv id=\"preview\">\u003c/div>\u003cmain>\u003cdiv id=\"status\">Loading 3D preview…\u003c/div>\u003ch2>Anatomy & materials\u003c/h2>\u003cdiv id=\"params\">\u003c/div>\u003ch2>Animation\u003c/h2>\u003cselect id=\"motion\">\u003coption>Idle\u003c/option>\u003coption>Walk\u003c/option>\u003coption>Run\u003c/option>\u003coption>Attack\u003c/option>\u003c/select> \u003cbutton id=\"random\">Explore variation\u003c/button> \u003cbutton id=\"save\">Save design\u003c/button> \u003cbutton id=\"load\">Load design\u003c/button>\u003cp>Drag preview to rotate. Scroll or pinch to zoom. Green parameters are unlocked; red parameters are locked.\u003c/p>\u003c/main>\u003cscript type=\"importmap\">{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js\"}}\u003c/script>\u003cscript type=\"module\">\nimport * as T from 'three';import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';\nconst defaults={torso:60,neck:65,legs:65,armor:70,crest:60,glow:65,assimilation:0,limbPairs:25,stance:50,segments:0,eyes:25,tentacles:0,asymmetry:0,headShape:50,kneeBend:35,jointFlex:65},p={...defaults},locks={},host=document.querySelector('#preview'),scene=new T.Scene();scene.background=new T.Color(0x101e2b);const camera=new T.PerspectiveCamera(38,1,.1,100);camera.position.set(9,5,10);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));host.append(renderer.domElement);renderer.toneMapping=T.ACESFilmicToneMapping;const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,2,0);controls.enableDamping=true;scene.add(new T.HemisphereLight(0xc6eaff,0x514035,2));for(const [x,y,z,c,i] of [[5,8,4,0xffe3bd,3],[-5,3,-4,0x55caff,2]]){const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l);}const floor=new T.GridHelper(24,24,0x38566a,0x223748);scene.add(floor);let root,limbs=[],head;\nfunction build(){if(root){scene.remove(root);root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}root=new T.Group();scene.add(root);limbs=[];const skin=new T.MeshStandardMaterial({color:0xb9c4c8,roughness:.48,metalness:.15}),dark=new T.MeshStandardMaterial({color:0x243c49,roughness:.7}),light=new T.MeshStandardMaterial({color:0x39d9ee,emissive:0x25b9df,emissiveIntensity:p.glow/25}),black=new T.MeshStandardMaterial({color:0x08090c,metalness:.65});function ell(parent,x,y,z,a,b,c,m=skin){const o=new T.Mesh(new T.SphereGeometry(1,20,14),m.clone());o.position.set(x,y,z);o.scale.set(a,b,c);parent.add(o);return o;}const len=1+p.torso/90,legScale=.55+p.legs/65,h=(.65+.96*Math.cos(p.kneeBend/100*.85))*legScale;ell(root,0,h,0,.65,.65,len,dark);ell(root,0,h+.2,0,.7,.48,len*.95);const pairs=1+Math.round(p.limbPairs/25);for(const side of [-1,1])for(let j=0;j\u003cpairs;j++){const z=pairs===1?0:-1+2*j/(pairs-1);const g=new T.Group();g.position.set(side*(.35+p.stance/150),h,z*len*.75);g.scale.y=legScale*(1+side*p.asymmetry/300);g.rotation.z=side*(p.stance-50)/180;root.add(g);limbs.push(g);ell(g,side*.15,-.25,0,.32,.55,.36);const lower=new T.Group();lower.position.set(side*.25,-.65,0);g.add(lower);g.userData.knee=lower;ell(g,side*.25,-.65,0,.22,.22,.23,dark);ell(lower,0,-.38,.13,.18,.48,.2);ell(lower,0,-.78,-.04,.29,.18,.36);ell(g,side*.28,-.2,0,.08,.3,.12,light);}head=new T.Group();head.position.set(0,h+.25,-len*.65);root.add(head);const n=.6+p.neck/65;const neck=ell(head,0,n*.45,-.23,.34,n*.7,.37);neck.rotation.x=-.32;ell(head,0,n,-.48,.25+p.headShape/180,.22+p.headShape/400,.85-p.headShape/250);for(const side of [-1,1]){ell(head,side*.34,n+.05,-.75,.09,.11,.2,light);const horn=ell(head,side*.26,n+.26,-.15,.13,.12,.4+p.crest/100);horn.rotation.x=-.35;}for(let i=0;i\u003cMath.round(p.eyes/12);i++){const a=i*2.4;ell(head,Math.sin(a)*.35,n+.18+Math.cos(a)*.18,-.85,.075,.075,.09,light);}for(let i=0;i\u003cMath.round(p.segments/15);i++){ell(root,0,h, len+i*.45,.55-i*.045,.43-i*.035,.48,dark);ell(root,0,h+.35,len+i*.45,.42-i*.035,.18,.38);}for(let i=0;i\u003cMath.round(p.tentacles/12);i++){const a=i*2.399;for(let j=0;j\u003c6;j++){const d=.45+j*.22;ell(head,Math.cos(a+j*.19)*d,n-.15-j*.13,-.45+Math.sin(a+j*.19)*d,.15-j*.016,.15-j*.016,.22,dark);}}for(let i=0;i\u003c5;i++){const z=-len+i*len*.45;ell(root,0,h+.58,z,.24+p.armor/250,.16,.35);for(const side of [-1,1])ell(root,side*.53,h+.2,z,.09,.12,.22,light);}for(let i=0;i\u003c4;i++)ell(root,0,h-.1-i*.12,len+i*.36,.25-i*.045,.24-i*.035,.4);for(let i=0;i\u003cMath.floor(p.assimilation/3);i++){const a=i*2.399,z=Math.sin(i*4.7)*len,o=new T.Mesh(new T.BoxGeometry(.28,.28,.28),black.clone());o.position.set(Math.cos(a)*.66,h+.35+Math.sin(a)*.38,z);o.rotation.set(a,i*.4,a*.3);root.add(o);}}\nconst params=document.querySelector('#params');for(const k of Object.keys(p)){const row=document.createElement('div');row.className='param';row.innerHTML='\u003cspan>'+k[0].toUpperCase()+k.slice(1)+'\u003c/span>\u003cinput type=\"range\" min=\"0\" max=\"100\" value=\"'+p[k]+'\">\u003cbutton class=\"unlocked\">Open\u003c/button>';const input=row.querySelector('input'),b=row.querySelector('button');input.oninput=()=>{p[k]=+input.value;build()};b.onclick=()=>{locks[k]=!locks[k];b.className=locks[k]?'locked':'unlocked';b.textContent=locks[k]?'Locked':'Open';input.disabled=locks[k]};input.dataset.key=k;params.append(row);}function refresh(){for(const i of params.querySelectorAll('input'))i.value=p[i.dataset.key];build()}document.querySelector('#random').onclick=()=>{for(const k in p)if(!locks[k])p[k]=Math.round(Math.random()*100);refresh()};document.querySelector('#save').onclick=()=>{localStorage.setItem('orbit.creature.design',JSON.stringify(p));document.querySelector('#status').textContent='Design saved locally'};document.querySelector('#load').onclick=()=>{try{Object.assign(p,JSON.parse(localStorage.getItem('orbit.creature.design')||'{}'));refresh()}catch{}};function resize(){renderer.setSize(host.clientWidth,host.clientHeight);camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();build();document.querySelector('#status').textContent='Live procedural preview · Workshop prototype';renderer.setAnimationLoop(t=>{const mode=document.querySelector('#motion').value,f=mode==='Run'?9:mode==='Walk'?4:0;limbs.forEach((g,i)=>{g.rotation.x=f?Math.sin(t*.001*f+i*Math.PI*.5)*.45:0;const phase=t*.001*f+i*Math.PI*.5,bend=p.kneeBend/100*.85,flex=p.jointFlex/100;g.rotation.x=(f?Math.sin(phase)*.55*flex:0)-bend*.45;g.userData.knee.rotation.x=bend+(f?Math.max(0,Math.sin(phase+.8))*1.05*flex:0)});head.rotation.x=mode==='Attack'?Math.sin(t*.008)*.3:Math.sin(t*.002)*.04;root.position.y=f?Math.abs(Math.sin(t*.001*f))* .08:Math.sin(t*.002)*.025;controls.update();renderer.render(scene,camera)});\n\u003c/script>\u003c/body>\u003c/html>";
-    document.body.append(frame);
+      "\u003c!doctype html>\u003chtml>\u003chead>\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Orbit Workshop\u003c/title>\u003cstyle> *{box-sizing:border-box}body{margin:0;background:#09121d;color:#d9edf5;font:15px system-ui}header{padding:12px;display:flex;justify-content:space-between;align-items:center}a{color:#8de8ff}#preview{position:sticky;top:0;height:43vh;background:#101e2b;z-index:2}canvas{display:block;touch-action:none}main{max-width:720px;margin:auto;padding:12px}button,select{background:#183447;color:#e2f5ff;border:1px solid #45677c;border-radius:8px;padding:10px}button.locked{background:#793b42}button.unlocked{background:#225b49}.param{display:grid;grid-template-columns:115px 1fr 65px;align-items:center;gap:8px;margin:9px 0}input{width:100%;accent-color:#61dce9}h2{font-size:16px;color:#8de8ff}#status{font-size:12px;color:#9cb8c8}\u003c/style>\u003c/head>\u003cbody>\u003cheader>\u003cstrong>ORBIT / Creature Studio\u003c/strong>\u003ca href=\"#\" onclick=\"window.orbitWorkshopClose();return false;\">Return to Orbit\u003c/a>\u003c/header>\u003cdiv id=\"preview\">\u003c/div>\u003cmain>\u003cdiv id=\"status\">Loading 3D preview…\u003c/div>\u003ch2>Anatomy & materials\u003c/h2>\u003cdiv id=\"params\">\u003c/div>\u003ch2>Animation\u003c/h2>\u003cselect id=\"motion\">\u003coption>Idle\u003c/option>\u003coption>Walk\u003c/option>\u003coption>Run\u003c/option>\u003coption>Attack\u003c/option>\u003c/select> \u003cbutton id=\"random\">Explore variation\u003c/button> \u003cbutton id=\"save\">Save design\u003c/button> \u003cbutton id=\"load\">Load design\u003c/button>\u003cp>Drag preview to rotate. Scroll or pinch to zoom. Green parameters are unlocked; red parameters are locked.\u003c/p>\u003c/main>\u003cscript type=\"importmap\">{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js\"}}\u003c/script>\u003cscript type=\"module\">\nimport * as T from 'three';import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';\nconst defaults={torso:60,neck:65,legs:65,armor:70,crest:60,glow:65,assimilation:0,limbPairs:25,stance:50,segments:0,eyes:25,tentacles:0,asymmetry:0,headShape:50,kneeBend:35,jointFlex:65},p={...defaults},locks={},host=document.querySelector('#preview'),scene=new T.Scene();scene.background=new T.Color(0x101e2b);const camera=new T.PerspectiveCamera(38,1,.1,100);camera.position.set(9,5,10);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));host.append(renderer.domElement);renderer.toneMapping=T.ACESFilmicToneMapping;const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,2,0);controls.enableDamping=true;scene.add(new T.HemisphereLight(0xc6eaff,0x514035,2));for(const [x,y,z,c,i] of [[5,8,4,0xffe3bd,3],[-5,3,-4,0x55caff,2]]){const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l);}const floor=new T.GridHelper(24,24,0x38566a,0x223748);scene.add(floor);let root,limbs=[],head;\nfunction build(){if(root){scene.remove(root);root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}root=new T.Group();scene.add(root);limbs=[];const skin=new T.MeshStandardMaterial({color:0xb9c4c8,roughness:.48,metalness:.15}),dark=new T.MeshStandardMaterial({color:0x243c49,roughness:.7}),light=new T.MeshStandardMaterial({color:0x39d9ee,emissive:0x25b9df,emissiveIntensity:p.glow/25}),black=new T.MeshStandardMaterial({color:0x08090c,metalness:.65});function ell(parent,x,y,z,a,b,c,m=skin){const o=new T.Mesh(new T.SphereGeometry(1,20,14),m.clone());o.position.set(x,y,z);o.scale.set(a,b,c);parent.add(o);return o;}const len=1+p.torso/90,legScale=.55+p.legs/65,h=(.65+.96*Math.cos(p.kneeBend/100*.85))*legScale;ell(root,0,h,0,.65,.65,len,dark);ell(root,0,h+.2,0,.7,.48,len*.95);const pairs=1+Math.round(p.limbPairs/25);for(const side of [-1,1])for(let j=0;j\u003cpairs;j++){const z=pairs===1?0:-1+2*j/(pairs-1);const g=new T.Group();g.position.set(side*(.35+p.stance/150),h,z*len*.75);g.scale.y=legScale*(1+side*p.asymmetry/300);g.rotation.z=side*(p.stance-50)/180;root.add(g);limbs.push(g);ell(g,side*.15,-.25,0,.32,.55,.36);const lower=new T.Group();lower.position.set(side*.25,-.65,0);g.add(lower);g.userData.knee=lower;ell(g,side*.25,-.65,0,.22,.22,.23,dark);ell(lower,0,-.38,.13,.18,.48,.2);ell(lower,0,-.78,-.04,.29,.18,.36);ell(g,side*.28,-.2,0,.08,.3,.12,light);}head=new T.Group();head.position.set(0,h+.25,-len*.65);root.add(head);const n=.6+p.neck/65;const neck=ell(head,0,n*.45,-.23,.34,n*.7,.37);neck.rotation.x=-.32;ell(head,0,n,-.48,.25+p.headShape/180,.22+p.headShape/400,.85-p.headShape/250);for(const side of [-1,1]){ell(head,side*.34,n+.05,-.75,.09,.11,.2,light);const horn=ell(head,side*.26,n+.26,-.15,.13,.12,.4+p.crest/100);horn.rotation.x=-.35;}for(let i=0;i\u003cMath.round(p.eyes/12);i++){const a=i*2.4;ell(head,Math.sin(a)*.35,n+.18+Math.cos(a)*.18,-.85,.075,.075,.09,light);}for(let i=0;i\u003cMath.round(p.segments/15);i++){ell(root,0,h, len+i*.45,.55-i*.045,.43-i*.035,.48,dark);ell(root,0,h+.35,len+i*.45,.42-i*.035,.18,.38);}for(let i=0;i\u003cMath.round(p.tentacles/12);i++){const a=i*2.399;for(let j=0;j\u003c6;j++){const d=.45+j*.22;ell(head,Math.cos(a+j*.19)*d,n-.15-j*.13,-.45+Math.sin(a+j*.19)*d,.15-j*.016,.15-j*.016,.22,dark);}}for(let i=0;i\u003c5;i++){const z=-len+i*len*.45;ell(root,0,h+.58,z,.24+p.armor/250,.16,.35);for(const side of [-1,1])ell(root,side*.53,h+.2,z,.09,.12,.22,light);}for(let i=0;i\u003c4;i++)ell(root,0,h-.1-i*.12,len+i*.36,.25-i*.045,.24-i*.035,.4);for(let i=0;i\u003cMath.floor(p.assimilation/3);i++){const a=i*2.399,z=Math.sin(i*4.7)*len,o=new T.Mesh(new T.BoxGeometry(.28,.28,.28),black.clone());o.position.set(Math.cos(a)*.66,h+.35+Math.sin(a)*.38,z);o.rotation.set(a,i*.4,a*.3);root.add(o);}}\nconst params=document.querySelector('#params');for(const k of Object.keys(p)){const row=document.createElement('div');row.className='param';row.innerHTML='\u003cspan>'+k[0].toUpperCase()+k.slice(1)+'\u003c/span>\u003cinput type=\"range\" min=\"0\" max=\"100\" value=\"'+p[k]+'\">\u003cbutton class=\"unlocked\">Open\u003c/button>';const input=row.querySelector('input'),b=row.querySelector('button');input.oninput=()=>{p[k]=+input.value;build()};b.onclick=()=>{locks[k]=!locks[k];b.className=locks[k]?'locked':'unlocked';b.textContent=locks[k]?'Locked':'Open';input.disabled=locks[k]};input.dataset.key=k;params.append(row);}function refresh(){for(const i of params.querySelectorAll('input'))i.value=p[i.dataset.key];build()}document.querySelector('#random').onclick=()=>{for(const k in p)if(!locks[k])p[k]=Math.round(Math.random()*100);refresh()};document.querySelector('#save').onclick=()=>{localStorage.setItem('orbit.creature.design',JSON.stringify(p));document.querySelector('#status').textContent='Design saved locally'};document.querySelector('#load').onclick=()=>{try{Object.assign(p,JSON.parse(localStorage.getItem('orbit.creature.design')||'{}'));refresh()}catch{}};function resize(){renderer.setSize(host.clientWidth,host.clientHeight);camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();build();document.querySelector('#status').textContent='Live procedural preview · Workshop prototype';renderer.setAnimationLoop(t=>{const mode=document.querySelector('#motion').value,f=mode==='Run'?9:mode==='Walk'?4:0;limbs.forEach((g,i)=>{g.rotation.x=f?Math.sin(t*.001*f+i*Math.PI*.5)*.45:0;const phase=t*.001*f+i*Math.PI*.5,bend=p.kneeBend/100*.85,flex=p.jointFlex/100;g.rotation.x=(f?Math.sin(phase)*.55*flex:0)-bend*.45;g.userData.knee.rotation.x=bend+(f?Math.max(0,Math.sin(phase+.8))*1.05*flex:0)});head.rotation.x=mode==='Attack'?Math.sin(t*.008)*.3:Math.sin(t*.002)*.04;root.position.y=f?Math.abs(Math.sin(t*.001*f))* .08:Math.sin(t*.002)*.025;controls.update();renderer.render(scene,camera)});\n\u003c/script>\u003c/body>\u003c/html>";
+    orbitContext.services.workshops.mount(frame);
   };
+  orbitContext.interface.setControlText = function(key, value) {
+    const element = orbitContext.interface[key] || document.getElementById(key);
+    element.textContent = value;
+  };
+  orbitContext.interface.showBanner = function() { orbitContext.interface.banner.classList.add("visible"); };
+
+  orbitContext.interface.refreshFlightControls = function(t) {
+    if (t - orbitContext.scheduler.lastOrbitHud >= 125) {
+      orbitContext.scheduler.lastOrbitHud = t;
+      const wb = document.getElementById("warp");
+      orbitContext.orbital.validateWarpSelection();
+      wb.textContent = orbitContext.orbital.warpRun
+        ? "✧ In transit"
+        : orbitContext.orbital.warpArmed
+          ? "✧ Choose star"
+          : "✧ Warp";
+      wb.style.boxShadow = orbitContext.orbital.warpArmed
+        ? "0 0 " + (10 + 8 * Math.sin(performance.now() / 130)) + "px #50cfff"
+        : "";
+      wb.disabled =
+        !!orbitContext.orbital.warpRun ||
+        !!orbitContext.campaign.chronoRun ||
+        orbitContext.campaign.gameOver ||
+        orbitContext.session.ideationActive ||
+        orbitContext.session.soundLabActive;
+      orbitContext.interface.chronoUI();
+      orbitContext.interface.crystalUI();
+      const cp = document.getElementById("crystalPanel");
+      cp.style.bottom = "auto";
+      cp.style.top =
+        Math.max(
+          82,
+          orbitContext.interface.equip.offsetTop - cp.offsetHeight - 4,
+        ) + "px";
+    }
+
+  };
+
+  orbitContext.interface.refreshVisualPreview = function() {
+    if (orbitContext.session.ideationActive) {
+      const preview = document.getElementById("visualPreview");
+      if (preview) {
+        const pc = preview.getContext("2d");
+        if (pc) {
+          pc.clearRect(0, 0, preview.width, preview.height);
+          const aspect = orbitContext.render.width / orbitContext.render.height,
+            targetAspect = preview.width / preview.height;
+          let dw = preview.width,
+            dh = preview.height,
+            dx = 0,
+            dy = 0;
+          if (aspect > targetAspect) {
+            dh = dw / aspect;
+            dy = (preview.height - dh) / 2;
+          } else {
+            dw = dh * aspect;
+            dx = (preview.width - dw) / 2;
+          }
+          pc.drawImage(
+            orbitContext.render.canvas,
+            0,
+            0,
+            orbitContext.render.canvas.width,
+            orbitContext.render.canvas.height,
+            dx,
+            dy,
+            dw,
+            dh,
+          );
+        }
+      }
+    }
+
+  };
+
+  orbitContext.interface.showFrameStatistics = function(pf) {
+      orbitContext.interface.perfLabel.textContent =
+        "FPS " +
+        Math.round((pf.count * 1000) / pf.interval) +
+        " | P " +
+        (pf.physics / pf.count).toFixed(1) +
+        " R " +
+        (pf.render / pf.count).toFixed(1) +
+        " O " +
+        (pf.other / pf.count).toFixed(1) +
+        " ms\nMax " +
+        Math.round(pf.max) +
+        "ms | stalls " +
+        pf.stalls +
+        " | debris " +
+        orbitContext.campaign.resources.length +
+        " ships " +
+        orbitContext.campaign.ships.length;
+
+  };
+
+  orbitContext.interface.refreshBenchmarkStatistics = function(t) {
+      if (t - orbitContext.scheduler.benchStart >= 1000) {
+        orbitContext.interface.perfLabel.textContent =
+          "Benchmark " +
+          [
+            "Game",
+            "Blank canvas",
+            "No draw",
+            "Render only",
+            "Physics only",
+            "Combined",
+            "Split clock",
+          ][orbitContext.scheduler.orbitBench] +
+          " | FPS " +
+          Math.round(
+            (orbitContext.scheduler.benchCount * 1000) /
+              (t - orbitContext.scheduler.benchStart),
+          );
+        orbitContext.scheduler.benchStart = t;
+        orbitContext.scheduler.benchCount = 0;
+      }
+
+  };
+
 }

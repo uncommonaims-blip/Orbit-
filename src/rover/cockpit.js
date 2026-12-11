@@ -1,11 +1,8 @@
+import { createScheduling } from "../core/scheduling.js";
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 roverContext.cockpit.cpPick = function cpPick(e,cam,el){let b=el.getBoundingClientRect();roverContext.input.pickTarget(e.clientX,e.clientY,cam,b)};
 roverContext.cockpit.cpLayout = function cpLayout(){Object.assign(roverContext.cockpit.cpFeed.style,roverContext.cockpit.cpFeedMode?{left:'64%',top:'1%',width:'35%',height:'96%'}:{left:'65%',top:'71%',width:'34%',height:'28%'});for(let b of roverContext.cockpit.cpButtons){if(b.getAttribute('aria-label')==='expand')b.style.top=roverContext.cockpit.cpFeedMode?'13%':'71%';let p=b.dataset.weapon;if(p){let i=['rocket','ammo','energy_weapon','fire'].indexOf(p);Object.assign(b.style,roverContext.cockpit.cpFeedMode?{left:'93%',top:(27+i*13)+'%',width:'6%',height:(i===3?19:11)+'%'}:{left:(65+i*8.5)+'%',top:'89%',width:'8%',height:'10%'})}}};

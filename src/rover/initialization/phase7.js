@@ -1,10 +1,7 @@
+import { createScheduling } from "../../core/scheduling.js";
 export async function initialize(roverContext) {
-const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
-const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
-const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
-const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
-const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
-const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInterval, addEventListener } = createScheduling(roverContext.services.scope);
+
 
 document.querySelector('#reset').onclick=()=>{roverContext.winch.winchClear();roverContext.vehicle.boostTime=roverContext.vehicle.boostCooldown=roverContext.vehicle.driveForce=0;roverContext.vehicle.treadLast.fill(null);roverContext.physics.chassis.setTranslation({x:0,y:roverContext.terrain.h(0,0)+2.4,z:0},true);roverContext.physics.chassis.setRotation({x:0,y:0,z:0,w:1},true);roverContext.physics.chassis.setLinvel({x:0,y:0,z:0},true);roverContext.physics.chassis.setAngvel({x:0,y:0,z:0},true);roverContext.vehicle.speed=roverContext.vehicle.yaw=roverContext.vehicle.steer=roverContext.vehicle.bend=roverContext.input.lookYaw=roverContext.input.lookPitch=0};
 roverContext.initializeBinding("rival", new roverContext.dependencies.T.Group());

@@ -1,3 +1,5 @@
+import { ModuleLifecycle } from "./core/module-lifecycle.js";
+import { createWorkshopHost } from "./strategic/workshop-host.js";
 import "./core/module-protocol.js";
 import { ResourceScope } from "./core/resource-scope.js";
 import { AudioCoordinator } from "./core/audio-coordinator.js";
@@ -33,16 +35,18 @@ app.buildRevision = globalThis.OrbitBuildRevision || "development";
 window.OrbitApp = app;
 app.services = { scope:new ResourceScope(), audio:new AudioCoordinator() };
 app.commands = createCampaignCommands(app);
+app.services.workshops = createWorkshopHost(app);
 app.services.audio.claimSoundtrack("strategic", {context:() => app.audio.context, decks:() => app.audio.scoreDecks});
 let legacyTheme;
 Object.defineProperty(window,"orbitSurfaceMusic",{configurable:true,
   get:() => app.services.audio.theme,
   set:value => {legacyTheme?.release(); legacyTheme = value ? app.services.audio.requestTheme("legacy-surface",value) : null;}
 });
-app.dispose = () => {app.services.scope.dispose(); app.services.audio.dispose(); app.removeCompatibility(window);};
+app.dispose = () => app.lifecycle.dispose();
 app.services.scope.listen(window,"pagehide",event => { if (!event.persisted) { app.persistence.saveOrbit?.(); app.dispose(); } });
 app.installCompatibility(window);
-try {
+app.lifecycle = new ModuleLifecycle({
+  initialize() {
   install0(app);
   install1(app);
   install2(app);
@@ -68,9 +72,21 @@ try {
   initialize13(app);
   initialize14(app);
   app.finalize();
-  import("../surface3d.js?v=0.58.99").catch((error) => {
+  import("../surface3d.js?v=0.58.99").then(module => {
+    app.services.legacySurface = module.lifecycle;
+    app.services.scope.own(() => module.lifecycle.dispose());
+  }).catch((error) => {
     console.error("Legacy surface module unavailable", error);
   });
+  },
+  dispose() {
+    app.services.scope.dispose();
+    void app.services.audio.dispose();
+    app.removeCompatibility(window);
+  },
+});
+try {
+  await app.lifecycle.initialize();
 } catch (error) {
   app.failure = error;
   throw error;
