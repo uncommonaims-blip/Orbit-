@@ -1,27 +1,29 @@
-# Step 1 regression report
+# Stage 1 regression and release approval report
 
 Date: December 11, 2026 (America/New_York).
 
-Status: **Step 1 is incomplete and blocked by a physical Android failure.** The user reported a gray rectangle obscuring the art, permanently queued R-77 deployment, stuttering music and a black screen on hosted source `4eec6ce`. Automated passing results do not override this failure. Mobile startup corrections and additional constrained startup tests are under validation. Step 2 has not started.
+**Validation verdict: PASS. Owner Android acceptance: PASS with accepted nonblocking defect #88. Owner release authorization: recorded.** The owner reported significantly improved loading speed and smooth gameplay on the latest Preview, accepted the backward tire animation during winch hoisting as nonblocking, assigned it to Stage 3, and instructed completion of the Stage 1 release approval process. The earlier physical Android startup blocker is closed by this acceptance.
 
-## Tested versions and evidence
+Production release execution must use protected PR [#87](https://github.com/uncommonaims-blip/Orbit-/pull/87) and the required main Pages validation, soak, build and deployment jobs. Their final successful result and the release closeout review on that PR are the formal completion record. No guard may be skipped. Stage 2 has not started.
 
-| Evidence | Revision | Result |
+## Exact accepted version and evidence
+
+The physical Android acceptance applies to [Orbit Preview](https://uncommonaims-blip.github.io/Orbit-Preview/?build=d598d04), **Orbit v0.59.13, source `d598d045a3cc903a64774b35c1d980433febbfd8`**, R-77 cache key `6.75-step1-mobile`. The hosted `build-sha.txt` was independently fetched again during release approval and matched this SHA. Preview repository main is `0654e434686325831fc2c66ea57e7628a694fcc1`.
+
+The final source test revision is `ba69aa88becc6ef610958151a87251719e4bd3a0`. Its application files, assets, preview preparation scripts and workflows are identical to the accepted Preview and the `bb6a084` soak revision. Git comparisons confirmed that later changes only strengthen tests and documentation. This report update changes documentation only. The production rollback reference before release is `8fb3fac5f67f600d848fdd7b08dd9c607b0710ed`.
+
+| Evidence | Exact revision | Verified result |
 | --- | --- | --- |
-| Starting draft PR [#86](https://github.com/uncommonaims-blip/Orbit-/pull/86) | `f8bd9b0759737592293f5e5aed64216c358016c9` | Original smoke CI passed; requested surface/combat/fleet/Chrono coverage was incomplete |
-| Expanded source suite [run 39](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48727151996) | `4eec6ce5a3905a2f955d1e0272001f146d856cce` | PASS, desktop and Android-emulated profiles, 12 scenarios per profile |
-| Pull request integration [run 40](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48727157531) | PR #87 merge candidate | PASS |
-| Hosted preview [run 4](https://github.com/uncommonaims-blip/Orbit-Preview/actions/runs/48727548109) | `4eec6ce5a3905a2f955d1e0272001f146d856cce` | PASS, build, predeployment regressions, deployment and hosted verification |
-| Current source suite [run 43](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48728223759) | `6aaead7ddfcae6bec673b8dcfc1f27991ec3b215` | PASS |
-| Release soak [run 7](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48728223741) | `6aaead7ddfcae6bec673b8dcfc1f27991ec3b215` | In progress |
-| Non-main production guard [run 483](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48727675142) | Development branch | PASS: validation, soak, build and deploy jobs all skipped; no production deployment |
-| Negative preview gate [run 5](https://github.com/uncommonaims-blip/Orbit-Preview/actions/runs/48728640952) | Probe commit `687b247fc2aef3f61cddb9e1f3908d9d8ad67639` | PASS: intentional regression failure blocked Pages artifact upload, deployment and hosted verification; previous live SHA remained unchanged |
+| Final source suite [run 59](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48734765373) | `ba69aa88becc6ef610958151a87251719e4bd3a0` | PASS: desktop, mobile and aggregate `validate`; all gameplay scenarios, actual WebGL loss, portrait startup/rotation, constrained CPU, real loading watchdog and postfailure strategic resume |
+| Accepted hosted Preview [run 6](https://github.com/uncommonaims-blip/Orbit-Preview/actions/runs/48732523947) | Source `d598d045a3cc903a64774b35c1d980433febbfd8` | PASS: prepared-build storage isolation, both full regression profiles, constrained startup/watchdog, build, deployment, hosted SHA, rover round trip, audio and production-save isolation |
+| Required endurance [run 8](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48731485785) | `bb6a08438beeb1ac81a9743345c0d8d20d5a3be6`, identical packaged application | PASS: uninterrupted 30-minute desktop and mobile sessions, repeated surface transitions, strategic recovery, audio ownership and no unexpected runtime/console errors |
+| Physical Android acceptance | Hosted source `d598d045a3cc903a64774b35c1d980433febbfd8` | Owner reports improved loading and smooth gameplay; only the accepted Stage 3 animation defect remains |
+| Non-main production guard [run 483](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48727675142) | Development branch | PASS: every production validation/soak/build/deploy job skipped, with no production deployment |
+| Negative Preview gate [run 5](https://github.com/uncommonaims-blip/Orbit-Preview/actions/runs/48728640952) | Isolated probe `687b247fc2aef3f61cddb9e1f3908d9d8ad67639` | PASS as a negative test: deliberate regression failure blocked artifact publication and deployment; previous live SHA stayed unchanged |
 
-Hosted preview: https://uncommonaims-blip.github.io/Orbit-Preview/
+The final constrained mobile test used 4× CPU throttling, DPR 2, a 60-second hidden readiness polling interval, portrait startup and rotation to landscape. Its logged maximum parent heartbeat gap was **1126 ms**. This is a controlled responsiveness observation, not a claim of a physical-device frame rate or inaudible audio scheduling.
 
-Preview version: **Orbit v0.59.13, source `4eec6ce5a3905a2f955d1e0272001f146d856cce`**, identified by its hosted `build-sha.txt`. R-77 uses the `6.75-step1` cache key. The subsequent soak-driver/documentation commits do not change packaged application files or preview preparation scripts; this was checked with Git.
-
-Production stayed at `8fb3fac5f67f600d848fdd7b08dd9c607b0710ed`. No Step 1 source branch was merged or deployed to production.
+Each endurance profile ran for at least 1800 wall-clock seconds after real rover startup. The logs contain 30 periodic FPS observations per profile: mobile **26–56 FPS**, desktop **10–45 FPS**. These are parent HUD samples under Ubuntu/SwiftShader, including intervals when strategic simulation is paused for the rover; they are not rover GPU benchmarks or Android FPS certification. JSON artifacts contain the denser samples, timings and normal round-end/retry history.
 
 ## Coverage
 
@@ -45,32 +47,38 @@ Both profiles run pinned Playwright 1.56.1 / Chromium on Ubuntu 24.04 with Swift
 
 Combat uses a test-only adapter injected into the actual rover ES module. It arranges clear firing corridors but does not assign expected damage or liberation outcomes. No adapter is shipped in the preview. The production weapon, collision, HP and message handlers produce the asserted outcomes.
 
-## Corrections
+## Corrections and failure evidence
 
-The Android report prompted additional startup corrections: the hidden preload layer is fully outside the tactical viewport and paint-contained; module readiness emits an immediate event instead of depending on a hidden iframe timer; atlas conversion yields between sprites and horizon row batches; initial terrain construction yields between chunks while preserving the world/physics initialization barrier. Queued deployment displays the last loading stage, and failure includes that stage. These changes are candidates until the new CI, Preview and physical checks pass. The new constrained test uses 4× CPU throttling, DPR 2 and a 60-second hidden readiness polling interval, then separately holds the actual rover model request to verify the real 90-second watchdog.
+The earlier accepted-candidate failure was real: physical Android on source `4eec6ce` showed a gray rectangle over the art, permanent deployment queue, music stutter and a black screen despite passing emulated tests. It blocked acceptance until the corrected deployment received the owner's hardware acceptance.
 
-Rover initialization errors/unhandled rejections now report to mission command. Failed loading has a bounded 90-second timeout. Recovery unloads the failed iframe, clears queued deployment, preserves the strategic campaign and previous pause state, displays a retry notice and permits a fresh explicit deployment. This avoids repeated automatic reload loops and stale queued deployment. The iframe cache key changed so a new parent build requests the matching module.
+The correction moves the hidden preload layer fully outside the tactical viewport and contains its paint; emits readiness immediately instead of relying on a hidden iframe polling timer; yields between sprite conversions, horizon row batches and initial terrain chunks; preserves the world/physics initialization barrier; and displays the loading stage while a deployment is queued. Initialization errors and a real 90-second watchdog unload a failed module, clear pending deployment, preserve strategic state/current pause, and allow an explicit fresh deployment.
 
-Test failures were investigated rather than hidden: resource fixtures now reset campaign technology, warp fixtures reset saved neighboring systems, targets use a clear firing corridor, and queued fleet creation/cost are observed atomically at the resume event. A ship can legitimately collide before a later browser round trip, so survival after an arbitrary delay is not used as evidence of whether launch occurred.
+The graphics test now requests actual `WEBGL_lose_context` loss and asserts `isContextLost()` before recovery. Startup exception injection throws an actual module error. The stalled-download test holds the real rover model request, requires at least 89 seconds before watchdog recovery, verifies that frame unloading aborts that exact request, preserves an existing pause, and then requires the strategic clock to advance after resume. A possible `Failed to fetch` page error is accepted only for the deliberately aborted request's module and watchdog time window; other runtime errors still fail. This distinction fixed a false failure in runs 55/57 without suppressing unrelated errors.
 
-The soak driver records normal round endings and requires the actual Retry/New System UI to restore play without reloading the application. Its full 30-minute wall clock continues across rounds. Runtime/console errors, failed transitions, failed retries or broken audio remain failures.
+Startup checks retain JSON, loading-stage information, trace and failure screenshot/HTML. Other regression scenarios retain traces, JSON and failure evidence. Artifacts are retained for 14 days. Fleet creation/cost are observed atomically on resume because a legitimately launched ship can collide before a later browser round trip. Combat fixtures arrange a clear corridor but leave production projectile, collision, damage and liberation code responsible for outcomes. No test adapter ships in the build.
 
-## Release safeguards
+The soak uses actual Retry/New System controls after normal loss/supernova endings without reloading the app. Its full 30-minute clock continues across rounds. Runtime failures, broken transitions, failed retries and lost audio ownership remain failures.
 
-The source PR requires both regression profiles for the aggregate `validate` job. Proposed production Pages and Android release workflows require validation plus both 30-minute soak profiles. Production Pages jobs explicitly require `refs/heads/main`. The model compression workflow now has read-only repository permissions and uploads a review candidate; it no longer pushes generated changes. Its candidate workflow executed successfully, without modifying production.
+## Release safeguards and approval
 
-The preview repository's strengthened workflow was merged through [preview PR #1](https://github.com/uncommonaims-blip/Orbit-Preview/pull/1). It validates the exact prepared build before publishing and verifies the hosted build afterward. The source changes remain isolated in [draft PR #87](https://github.com/uncommonaims-blip/Orbit-/pull/87), which incorporates the starting PR #86 changes.
+- Main requires a PR, GitHub Actions `validate`, an up-to-date branch and resolved conversations. The protection applies to administrators, prohibits force pushes and prohibits deletion. Rule [87719745](https://github.com/uncommonaims-blip/Orbit-/settings/branch_protection_rules/87719745) and the selected `validate` source were rechecked during approval. The GitHub branch API also reports `protected: true`, enforcement for everyone and Actions app ID 15368.
+- The production `github-pages` environment allows one branch, `main`, and zero tags. Administrator bypass is disabled. These saved settings were rechecked before release; no protection was changed or bypassed.
+- The aggregate `validate` job requires both regression profiles. Main Pages packaging/deployment additionally requires both reusable 30-minute soak jobs. Production jobs reject non-main refs. The protected main merge will run these gates again before publishing.
+- Android packaging requires the same validation and soak. Its trigger remains manual or version-tag only; this approval creates no tag and releases no APK. `surface3d.js` is included in its bundle.
+- Model compression uses read-only repository permissions and uploads a candidate artifact for review; it cannot push generated content to production. Its candidate [run](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48726892582) passed.
+- Preview workflow improvements were merged through [PR #1](https://github.com/uncommonaims-blip/Orbit-Preview/pull/1) and [PR #2](https://github.com/uncommonaims-blip/Orbit-Preview/pull/2). Publishing requires tests on the isolated prepared build and hosted verification afterward. Local/session storage is prefixed `orbit-preview:` in every deployed HTML and embedded workshop realm. Production HTML is not rewritten.
+- The owner instruction of December 11 supplies release authorization after the verified Preview and stability results. The accepted exception is only issue #88. Approval does not authorize bypassing a red/missing required check, introducing a gameplay feature, or beginning Stage 2.
 
-GitHub initially reported **no branch protection rules or rulesets**. After the owner completed GitHub account verification, [main rule 87719745](https://github.com/uncommonaims-blip/Orbit-/settings/branch_protection_rules/87719745) was saved and verified active: required PR, GitHub Actions `validate`, up-to-date branches, conversation resolution, administrator enforcement, force pushes disabled and deletion disabled. API branch metadata independently reports `protected: true` and enforcement for everyone. The production `github-pages` environment permits only main, with administrator bypass disabled and saved. No protection was bypassed. Owner approval of a production release remains required.
+## Accepted defect and limits
 
-## Limits and remaining human checks
+[Issue #88: R-77 tires appear to rotate backward during winch hoist](https://github.com/uncommonaims-blip/Orbit-/issues/88) is a **nonblocking visual defect assigned to Stage 3: Stability**, explicitly accepted by the owner. Its correction is deferred; no tire or hoist behavior is changed in Stage 1.
 
-- **Physical Android testing failed:** permanent rover queue, gray background obstruction, music stutter and eventual black screen. A corrected Preview and another hardware check are required. Touch/Android browser emulation does not certify phone GPU/browser behavior. Firefox and Safari were not exercised.
-- Audio checks measure playback state, clocks and ownership; a human listening pass is still needed for subjective sound quality, loudness and gaps.
-- The graphics regression injects the context-loss event; startup failure injection throws an actual module error. The separate cloud review browser had WebGL disabled and naturally exercised the hosted fallback: strategic controls continued working. That browser cannot certify rover rendering.
-- Campaign persistence checks cover the existing save contract. In-flight ships, floating resources and current R-77 vehicle/mission state are not serialized by `saveOrbit`; no new save format, migration system or gameplay feature was introduced.
-- No claim of exhaustive balance, terrain collision, every weapon/target interaction, screenshot equivalence or physical-device performance certification is made. Software-renderer FPS samples belong to the soak evidence and are not a phone benchmark.
-- The APK release dependency guards and inclusion of `surface3d.js` were reviewed and parsed; an Android APK was not built, installed or released in this task.
-- The production workflow safeguards remain proposed until the owner approves and merges the source PR. Account-level branch and deployment protections are active.
+Physical acceptance is the owner's Android report, not an instrumented device benchmark; the browser name was not provided. Desktop and Android-emulated tests use pinned Playwright 1.56.1/Chromium on Ubuntu 24.04 with SwiftShader. Firefox, Safari and installed Android APKs were not certified. Audio automation checks playback, clocks and ownership; it does not certify subjective loudness or every audible transition.
 
-See [DEVELOPMENT.md](DEVELOPMENT.md) for reproduction, artifacts, preview isolation, release gates and rollback steps. Step 2 remains out of scope.
+Campaign persistence covers the existing save contract. In-flight ships, floating resources and current R-77 vehicle/mission state are not serialized by `saveOrbit`; no new save format or migration system was introduced. Terrain, balance, every weapon interaction and screenshot equivalence are not exhaustively certified. These are explicit limits rather than hidden test skips.
+
+## Stage 1 assessment
+
+The requested regression infrastructure, corrected startup/recovery behavior, source and hosted tests, 30-minute stability checks, physical Android acceptance, save isolation, safeguards and owner release authorization have passed. The accepted Stage 3 visual issue does not block Stage 1. Formal release closeout requires the protected merge and successful main Pages gate/deployment result recorded on PR #87. On that closeout, Stage 1 is complete and the project is ready for Stage 2; Stage 2 must not begin in this work session.
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for reproduction, artifacts, release gates and rollback. Preserve the prior production SHA and revert through a tested PR if rollback is needed.
