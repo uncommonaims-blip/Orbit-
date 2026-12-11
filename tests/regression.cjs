@@ -222,7 +222,7 @@ async function settleRover(){
   const f=await settleRover();await page.evaluate(()=>{selectedPlanet=planets[0];});await command();await page.locator('#osvLink').click();
   await f.waitForFunction(()=>__roverTest.state().active);
   const ids=await page.evaluate(()=>planets.map(p=>p.id));
-  await f.evaluate(()=>__roverTest.fault());
+  assert.equal(await f.evaluate(()=>__roverTest.fault()),true,'the real WebGL context was lost');
   await page.waitForFunction(()=>document.querySelector('#integratedMission').hidden);
   assert.equal(await page.evaluate(()=>gamePaused),false);assert.deepEqual(await page.evaluate(()=>planets.map(p=>p.id)),ids);
   await command();await page.locator('#osvLink').click();const recovered=await settleRover();

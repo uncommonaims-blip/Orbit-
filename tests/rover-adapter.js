@@ -36,5 +36,5 @@ window.__roverTest = {
     window.orbitModuleActive=wasActive;
     return {before,after:liberation?colonies.reduce((n,c)=>n+c.hp,0):rivalHP,steps:hits};
   },
-  fault: () => r.domElement.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))
+  fault: () => {const gl=r.getContext(),loss=gl.getExtension('WEBGL_lose_context');if(!loss)throw Error('Real WebGL context-loss injection unavailable');loss.loseContext();return gl.isContextLost();}
 };
