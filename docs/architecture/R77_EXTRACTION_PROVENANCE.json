@@ -1,0 +1,11 @@
+{
+  "verifiedRevision": "56bf5ae1f6b75390fca0fd5ca23a712169fd3729",
+  "baseline": "3a60170dfea0a670117faabc8d42d269452b399d",
+  "functions": 116,
+  "initializationOperations": 613,
+  "adapterEquivalent": true,
+  "htmlShellSha256": "fe3037d10b3742e44f6a9a55b387486b7039cb70f90509562bc6213fd2187873",
+  "analysisRun": "https://github.com/uncommonaims-blip/Orbit-/actions/runs/48852754555",
+  "regressionRun": "https://github.com/uncommonaims-blip/Orbit-/actions/runs/48852605720",
+  "scope": "Historical extraction checkpoint before intentional protocol/lifecycle integration; no assertion that future adapter changes are identical."
+}

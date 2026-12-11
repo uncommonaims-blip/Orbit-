@@ -4,6 +4,7 @@ export function install(orbitContext) {
     try {
       orbitContext.audio.surfaceContext ??= new (window.AudioContext ||
         window.webkitAudioContext)({ latencyHint: "playback" });
+      orbitContext.services.audio.track("legacy-surface", orbitContext.audio.surfaceContext);
       orbitContext.audio.surfaceContext.resume();
       if (kind === "engine") {
         if (!orbitContext.audio.engineOsc) {
@@ -1051,6 +1052,7 @@ export function install(orbitContext) {
     orbitContext.audio.scoreDecks = orbitContext.audio.scoreFiles.map(
       (name) => {
         const el = new Audio("assets/music/" + name + ".mp3");
+        orbitContext.services.audio.track("strategic", el, "media");
         el.loop = true;
         el.preload = "none";
         const source = orbitContext.audio.context.createMediaElementSource(el),
@@ -1832,6 +1834,7 @@ export function install(orbitContext) {
         if (!orbitContext.audio.context) {
           orbitContext.audio.context = new (window.AudioContext ||
             window.webkitAudioContext)();
+          orbitContext.services.audio.track("strategic", orbitContext.audio.context);
           orbitContext.audio.master = orbitContext.audio.context.createGain();
           orbitContext.audio.master.gain.value = 0.42;
           const compressor =

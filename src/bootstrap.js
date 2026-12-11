@@ -1,3 +1,7 @@
+import "./core/module-protocol.js";
+import { ResourceScope } from "./core/resource-scope.js";
+import { AudioCoordinator } from "./core/audio-coordinator.js";
+import { createCampaignCommands } from "./strategic/campaign-commands.js";
 import { createContext } from "./core/context.js";
 import { bindings } from "./core/bindings.js";
 import { install as install0 } from "./strategic/orbital.js";
@@ -27,6 +31,16 @@ import { initialize as initialize14 } from "./strategic/initialization/startupUi
 const app = createContext(bindings);
 app.buildRevision = globalThis.OrbitBuildRevision || "development";
 window.OrbitApp = app;
+app.services = { scope:new ResourceScope(), audio:new AudioCoordinator() };
+app.commands = createCampaignCommands(app);
+app.services.audio.claimSoundtrack("strategic", {context:() => app.audio.context, decks:() => app.audio.scoreDecks});
+let legacyTheme;
+Object.defineProperty(window,"orbitSurfaceMusic",{configurable:true,
+  get:() => app.services.audio.theme,
+  set:value => {legacyTheme?.release(); legacyTheme = value ? app.services.audio.requestTheme("legacy-surface",value) : null;}
+});
+app.dispose = () => {app.services.scope.dispose(); app.services.audio.dispose(); app.removeCompatibility(window);};
+app.services.scope.listen(window,"pagehide",event => { if (!event.persisted) app.dispose(); });
 app.installCompatibility(window);
 try {
   install0(app);

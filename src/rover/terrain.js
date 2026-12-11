@@ -1,5 +1,12 @@
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 roverContext.terrain.hash = function hash(x,z){let n=Math.imul(x,374761393)+Math.imul(z,668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295};
 roverContext.terrain.noise = function noise(x,z,period=0){let i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);let H=(a,b)=>roverContext.terrain.hash(period?((a%period)+period)%period:a,period?((b%period)+period)%period:b);return roverContext.dependencies.T.MathUtils.lerp(roverContext.dependencies.T.MathUtils.lerp(H(i,j),H(i+1,j),u),roverContext.dependencies.T.MathUtils.lerp(H(i,j+1),H(i+1,j+1),u),v)};
 roverContext.terrain.soilKey = function soilKey(x,z){return Math.round(x/roverContext.terrain.stepSize)+','+Math.round(z/roverContext.terrain.stepSize)};

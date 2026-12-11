@@ -1,4 +1,11 @@
 export async function initialize(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 await roverContext.environment.worldReady;
 roverContext.terrain.stream(0,0);
 bootUpdate(90,"Surveying landing zone");
@@ -30,7 +37,7 @@ document.body.append(roverContext.vehicle.pitchBar);
 roverContext.initializeBinding("pitchKnob", roverContext.vehicle.pitchBar.lastElementChild);
 roverContext.vehicle.pitchBar.onpointerdown=e=>{if((roverContext.vehicle.boostTime<=0&&roverContext.flight.ascentPhase==="ground")||roverContext.vehicle.pitchPointer!==null)return;e.preventDefault();e.stopPropagation();roverContext.vehicle.pitchPointer=e.pointerId;roverContext.vehicle.pitchBar.setPointerCapture(e.pointerId);roverContext.vehicle.movePitch(e)};
 roverContext.vehicle.pitchBar.onpointermove=e=>{if(e.pointerId===roverContext.vehicle.pitchPointer){e.preventDefault();roverContext.vehicle.movePitch(e)}};
-for(let ev of ["pointerup","pointercancel","lostpointercapture"])roverContext.vehicle.pitchBar.addEventListener(ev,e=>{if(e.pointerId===roverContext.vehicle.pitchPointer)roverContext.vehicle.pitchPointer=null});
+for(let ev of ["pointerup","pointercancel","lostpointercapture"])roverContext.services.scope.listen(roverContext.vehicle.pitchBar,ev,e=>{if(e.pointerId===roverContext.vehicle.pitchPointer)roverContext.vehicle.pitchPointer=null});
 addEventListener("blur",()=>roverContext.vehicle.pitchPointer=null);
 roverContext.initializeBinding("boostYawInput", 0);
 roverContext.initializeBinding("boostYawPointer", null);
@@ -43,7 +50,7 @@ document.body.append(roverContext.vehicle.boostYawBar);
 roverContext.initializeBinding("boostYawKnob", roverContext.vehicle.boostYawBar.lastElementChild);
 roverContext.vehicle.boostYawBar.onpointerdown=e=>{if((roverContext.vehicle.boostTime<=0&&roverContext.flight.ascentPhase==="ground")||roverContext.vehicle.boostYawPointer!==null)return;e.preventDefault();e.stopPropagation();roverContext.vehicle.boostYawPointer=e.pointerId;roverContext.vehicle.boostYawStart=roverContext.vehicle.boostYawBar.getBoundingClientRect().left+roverContext.vehicle.boostYawBar.clientWidth/2;roverContext.vehicle.boostYawBar.setPointerCapture(e.pointerId);roverContext.vehicle.boostYawInput=roverContext.dependencies.T.MathUtils.clamp((e.clientX-roverContext.vehicle.boostYawStart)/(roverContext.vehicle.boostYawBar.clientWidth*.34),-1,1);roverContext.vehicle.boostYawKnob.style.left=(50+roverContext.vehicle.boostYawInput*34)+"%"};
 roverContext.vehicle.boostYawBar.onpointermove=e=>{if(e.pointerId!==roverContext.vehicle.boostYawPointer)return;e.preventDefault();roverContext.vehicle.boostYawInput=roverContext.dependencies.T.MathUtils.clamp((e.clientX-roverContext.vehicle.boostYawStart)/(roverContext.vehicle.boostYawBar.clientWidth*.34),-1,1);roverContext.vehicle.boostYawKnob.style.left=(50+roverContext.vehicle.boostYawInput*34)+"%"};
-for(let ev of ["pointerup","pointercancel","lostpointercapture"])roverContext.vehicle.boostYawBar.addEventListener(ev,e=>{if(e.pointerId===roverContext.vehicle.boostYawPointer)roverContext.vehicle.clearBoostYaw()});
+for(let ev of ["pointerup","pointercancel","lostpointercapture"])roverContext.services.scope.listen(roverContext.vehicle.boostYawBar,ev,e=>{if(e.pointerId===roverContext.vehicle.boostYawPointer)roverContext.vehicle.clearBoostYaw()});
 addEventListener("blur",roverContext.vehicle.clearBoostYaw);
 roverContext.initializeBinding("boostLevel", 1);
 roverContext.initializeBinding("boostTime", 0);

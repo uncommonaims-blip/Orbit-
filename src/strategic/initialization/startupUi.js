@@ -1,3 +1,4 @@
+import { RoverHost } from "../rover-host.js";
 // Ordered baseline initialization; invoked once by bootstrap.
 export function initialize(orbitContext) {
   orbitContext.initializeBinding("chosenDifficulty", 100);
@@ -26,8 +27,8 @@ export function initialize(orbitContext) {
     } catch {}
     if (!orbitContext.audio.musicEnabled) void orbitContext.audio.toggleMusic();
     document.getElementById("orbitSplash").remove();
-    setInterval(orbitContext.persistence.saveOrbit, 5000);
-    addEventListener("pagehide", orbitContext.persistence.saveOrbit);
+    orbitContext.services.scope.interval(orbitContext.persistence.saveOrbit, 5000);
+    orbitContext.services.scope.listen(window,"pagehide", orbitContext.persistence.saveOrbit);
     orbitContext.scheduler.last = 0;
     requestAnimationFrame(function (t) {
       orbitContext.scheduler.frame(t);
@@ -278,227 +279,15 @@ export function initialize(orbitContext) {
     bar.onclick = (e) => {
       if (e.target.dataset.view !== undefined) setMode(+e.target.dataset.view);
     };
-    let missionHost,
-      missionFrame,
-      missionPaused = false,
-      missionTarget = null,
-      missionPlanet = null,
-      missionReady = false,
-      pendingDeployment = null,
-      missionFailed = false,
-      missionTimer = null,
-      missionStage = "Starting flight systems";
-    function failMission(reason) {
-      clearTimeout(missionTimer);
-      const wasVisible = missionHost && !missionHost.hidden;
-      if (wasVisible) missionHost.querySelector("button").click();
-      missionReady = false;
-      missionFailed = true;
-      pendingDeployment = null;
-      missionTarget = null;
-      missionPlanet = null;
-      if (missionFrame) missionFrame.src = "about:blank";
-      const n = document.getElementById("landingNotice");
-      if (n) {
-        n.textContent =
-          "R-77 unavailable · " +
-          missionStage +
-          " · strategic session preserved · deploy again to retry";
-        n.style.display = "block";
-        setTimeout(() => (n.style.display = "none"), 6000);
-      }
-      console.warn("R-77 recovery", reason);
-    }
-    function loadMission() {
-      clearTimeout(missionTimer);
-      missionFailed = false;
-      missionReady = false;
-      missionStage = "Starting flight systems";
-      missionFrame.src =
-        "./assets/R77_rapier_lab.html?v=6.75-step1-mobile&mission=preload";
-      missionTimer = setTimeout(() => failMission("Startup timeout"), 90000);
-    }
-    function warmMission() {
-      if (missionHost) return;
-      missionHost = document.createElement("section");
-      missionHost.id = "integratedMission";
-      missionHost.hidden = true;
-      missionHost.innerHTML =
-        '<div class="missionTransit"><strong>R-77</strong><p>Preparing deployment</p><button>Return to command</button></div>';
-      missionFrame = document.createElement("iframe");
-      missionFrame.title = "R-77 planetary mission";
-      missionFrame.allow = "fullscreen; autoplay";
-      missionFrame.loading = "eager";
-      missionHost.prepend(missionFrame);
-      loadMission();
-      document.body.append(missionHost);
-      missionHost.querySelector("button").onclick = () => {
-        missionHost.hidden = true;
-        window.orbitSurfaceMusic = null;
-        missionFrame.contentWindow.postMessage(
-          { type: "orbit-active", active: false },
-          location.origin,
-        );
-        if (!missionPaused && orbitContext.session.paused)
-          document.getElementById("pausePlay").click();
-      };
-    }
-    setTimeout(warmMission, 0);
-    window.addEventListener("message", (e) => {
-      if (
-        e.origin !== location.origin ||
-        e.source !== missionFrame?.contentWindow
-      )
-        return;
-      if (e.data?.type === "orbit-rover-fault") {
-        failMission(e.data.reason);
-        return;
-      }
-      if (missionFailed) return;
-      if (e.data?.type === "orbit-boot-progress") {
-        missionStage = String(e.data.label).slice(0, 100);
-        if (pendingDeployment) {
-          const n = document.getElementById("landingNotice");
-          n.textContent =
-            "R-77 · " +
-            missionStage +
-            " · " +
-            Math.round(e.data.progress) +
-            "% · deployment queued";
-          n.style.display = "block";
-        }
-        return;
-      }
-      if (e.data?.type === "orbit-mission-applied") {
-        missionHost.querySelector("p").textContent =
-          e.data.mode + " · " + e.data.colonies + " infestation colonies";
-      }
-      if (
-        e.data?.type === "orbit-liberated" &&
-        missionPlanet &&
-        e.data.id ===
-          String(orbitContext.campaign.systemNumber) + ":" + missionPlanet.id
-      ) {
-        if (missionPlanet.owner === "enemy") {
-          missionPlanet.allied = true;
-          orbitContext.campaign.ships = orbitContext.campaign.ships.filter(
-            (s) => !(s.owner === "enemy" && s.source === missionPlanet.id),
-          );
-        }
-        missionPlanet.cubeInfection = 0;
-        missionPlanet.cubeResistant = true;
-        for (const c of orbitContext.interface.crystalSystem().cubes)
-          if (c.localTarget === missionPlanet.id) c.localTarget = null;
-        missionHost.querySelector("p").textContent = missionPlanet.allied
-          ? "Alliance established · resource access granted"
-          : "Planet liberated";
-      }
-      if (e.data?.type === "orbit-ready") {
-        clearTimeout(missionTimer);
-        missionReady = true;
-        document.getElementById("landingNotice").style.display = "none";
-        if (pendingDeployment) {
-          const p = pendingDeployment;
-          pendingDeployment = null;
-          window.deployAdvancedRover(p);
-        }
-        missionHost.querySelector("p").textContent = "R-77 ready";
-        missionFrame.contentWindow.postMessage(
-          { type: "orbit-active", active: !missionHost.hidden },
-          location.origin,
-        );
-        if (missionTarget)
-          missionFrame.contentWindow.postMessage(
-            {
-              type: "orbit-destination",
-              name: missionTarget,
-              infection: missionPlanet?.cubeInfection || 0,
-              mode:
-                missionPlanet?.cubeInfection > 0
-                  ? missionPlanet.owner === "enemy" && !missionPlanet.allied
-                    ? "allied-liberation"
-                    : "liberation"
-                  : missionPlanet?.owner === "enemy" && !missionPlanet.allied
-                    ? "invasion"
-                    : "exploration",
-              id:
-                String(orbitContext.campaign.systemNumber) +
-                ":" +
-                missionPlanet?.id,
-            },
-            location.origin,
-          );
-      }
-    });
+    const roverHost = new RoverHost(orbitContext, { beforeDeploy() {
+      document.getElementById("minimalPanel").hidden = true; setMode(0);
+    }});
+    orbitContext.services.rover = roverHost;
+    orbitContext.services.scope.own(() => roverHost.dispose());
+    orbitContext.services.scope.timeout(() => roverHost.warm(), 0);
     document.getElementById("osvLink").textContent = "Deploy R-77";
-    document.getElementById("osvLink").onclick = () =>
-      window.deployAdvancedRover(orbitContext.session.selectedPlanet);
-    window.deployAdvancedRover = (target) => {
-      if (!target) {
-        alert("Select a destination planet on the tactical display first.");
-        return;
-      }
-      if (
-        orbitContext.campaign.gameOver ||
-        orbitContext.terrestrial.surfacePlanet ||
-        !orbitContext.campaign.planets.includes(target)
-      )
-        return;
-      document.getElementById("minimalPanel").hidden = true;
-      setMode(0);
-      warmMission();
-      if (missionFailed) loadMission();
-      if (!missionReady) {
-        pendingDeployment = target;
-        const n =
-          document.getElementById("landingNotice") ||
-          missionHost.querySelector("p");
-        n.textContent = "R-77 · " + missionStage + " · deployment queued";
-        n.style.display = "block";
-        return;
-      }
-      missionPlanet = target;
-      missionTarget = target.name;
-      missionHost.querySelector("strong").textContent =
-        (target.cubeInfection > 0
-          ? target.owner === "enemy" && !target.allied
-            ? "ALLIED LIBERATION"
-            : "LIBERATION"
-          : target.owner === "enemy" && !target.allied
-            ? "INVASION"
-            : "EXPLORATION") +
-        " · " +
-        target.name.toUpperCase();
-      missionPaused = orbitContext.session.paused;
-      if (!missionPaused) document.getElementById("pausePlay").click();
-      missionHost.hidden = false;
-      window.orbitSurfaceMusic =
-        target.cubeInfection > 0 ? "liberation" : "surface";
-      missionFrame.contentWindow.postMessage(
-        {
-          type: "orbit-destination",
-          name: missionTarget,
-          infection: missionPlanet?.cubeInfection || 0,
-          mode:
-            missionPlanet?.cubeInfection > 0
-              ? missionPlanet.owner === "enemy" && !missionPlanet.allied
-                ? "allied-liberation"
-                : "liberation"
-              : missionPlanet?.owner === "enemy" && !missionPlanet.allied
-                ? "invasion"
-                : "exploration",
-          id:
-            String(orbitContext.campaign.systemNumber) +
-            ":" +
-            missionPlanet?.id,
-        },
-        location.origin,
-      );
-      missionFrame.contentWindow.postMessage(
-        { type: "orbit-active", active: true },
-        location.origin,
-      );
-    };
+    document.getElementById("osvLink").onclick = () => roverHost.deploy(orbitContext.session.selectedPlanet);
+    window.deployAdvancedRover = target => roverHost.deploy(target);
     async function init() {
       loading = true;
       try {

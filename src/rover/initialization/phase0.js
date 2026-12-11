@@ -1,11 +1,18 @@
 export async function initialize(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 roverContext.initializeBinding("RAPIER", undefined);
 try{roverContext.dependencies.RAPIER=(await import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')).default;await roverContext.dependencies.RAPIER.init();bootUpdate(15,"Flight systems online")}catch(e){document.querySelector('#msg').textContent='Physics initialization failed: '+e.message;throw e}
 roverContext.initializeBinding("physics", new roverContext.dependencies.RAPIER.World({x:0,y:-14,z:0}));
 roverContext.physics.physics.timestep=1/60;
 roverContext.initializeBinding("fullButton", document.querySelector('#fullscreen'));
 roverContext.interface.fullButton.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('Fullscreen unavailable in this browser')}catch(e){document.querySelector('#msg').textContent=e.message}};
-document.addEventListener('fullscreenchange',()=>{roverContext.interface.fullButton.textContent=document.fullscreenElement?'↙':'⛶';roverContext.interface.fullButton.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')});
+roverContext.services.scope.listen(document,'fullscreenchange',()=>{roverContext.interface.fullButton.textContent=document.fullscreenElement?'↙':'⛶';roverContext.interface.fullButton.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')});
 roverContext.initializeBinding("scene", new roverContext.dependencies.T.Scene());
 roverContext.render.scene.background=new roverContext.dependencies.T.Color(0x91b8d1);
 roverContext.render.scene.fog=new roverContext.dependencies.T.FogExp2(0xa6a3a0,.002);
@@ -13,8 +20,8 @@ roverContext.initializeBinding("mobileSafe", /Android|iPhone|iPad/i.test(navigat
 roverContext.initializeBinding("r", new roverContext.dependencies.T.WebGLRenderer({antialias:!roverContext.config.mobileSafe,powerPreference:roverContext.config.mobileSafe?"low-power":"default"}));
 roverContext.render.r.setPixelRatio(Math.min(devicePixelRatio,roverContext.config.mobileSafe?1:1.5));
 roverContext.initializeBinding("gpuLost", false);
-roverContext.render.r.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();roverContext.render.gpuLost=true;if(new URLSearchParams(location.search).has('mission'))parent.postMessage({type:'orbit-rover-fault',reason:'Graphics context lost'},location.origin);document.querySelector("#msg").textContent="Graphics interrupted. Waiting for recovery…";});
-roverContext.render.r.domElement.addEventListener("webglcontextrestored",()=>{roverContext.render.gpuLost=false;roverContext.render.scene.traverse(o=>{if(o.material){for(let m of (Array.isArray(o.material)?o.material:[o.material])){m.needsUpdate=true;for(let v of Object.values(m))if(v?.isTexture)v.needsUpdate=true;for(let u of Object.values(m.uniforms||{}))if(u.value?.isTexture)u.value.needsUpdate=true;}}});roverContext.terrain.lastChunk="";document.querySelector("#msg").textContent="";});
+roverContext.services.scope.listen(roverContext.render.r.domElement,"webglcontextlost",e=>{e.preventDefault();roverContext.render.gpuLost=true;if(new URLSearchParams(location.search).has('mission'))window.OrbitModule.send("orbit-rover-fault", {reason:'Graphics context lost'});document.querySelector("#msg").textContent="Graphics interrupted. Waiting for recovery…";});
+roverContext.services.scope.listen(roverContext.render.r.domElement,"webglcontextrestored",()=>{roverContext.render.gpuLost=false;roverContext.render.scene.traverse(o=>{if(o.material){for(let m of (Array.isArray(o.material)?o.material:[o.material])){m.needsUpdate=true;for(let v of Object.values(m))if(v?.isTexture)v.needsUpdate=true;for(let u of Object.values(m.uniforms||{}))if(u.value?.isTexture)u.value.needsUpdate=true;}}});roverContext.terrain.lastChunk="";document.querySelector("#msg").textContent="";});
 roverContext.render.r.setSize(innerWidth,innerHeight);
 document.body.prepend(roverContext.render.r.domElement);
 roverContext.initializeBinding("camera", new roverContext.dependencies.T.PerspectiveCamera(62,innerWidth/innerHeight,.1,5000));

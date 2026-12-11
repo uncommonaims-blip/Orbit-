@@ -1,4 +1,11 @@
 export async function initialize(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 roverContext.cinematic.su('exit').onclick=()=>{roverContext.cinematic.production.sequence=false;roverContext.cinematic.production.directing=false;roverContext.input.firing=false;roverContext.cinematic.oldExit();};
 roverContext.cinematic.su('stunt').onclick=()=>roverContext.cinematic.su('director').hidden=!roverContext.cinematic.su('director').hidden;
 roverContext.cinematic.su('cue').onclick=()=>{roverContext.cinematic.production.cues.push({t:Math.max(0,Math.min(59,+roverContext.cinematic.su('at').value||0)),action:roverContext.cinematic.su('action').value,throttle:+roverContext.cinematic.su('throttle').value,steer:+roverContext.cinematic.su('steer').value});roverContext.cinematic.production.cues.sort((a,b)=>a.t-b.t);roverContext.cinematic.su('cues').textContent=roverContext.cinematic.production.cues.map(c=>c.t+'s '+c.action).join(' · ');};
@@ -18,6 +25,7 @@ roverContext.cinematic.demoStart.id='demoStart';
 roverContext.cinematic.demoStart.textContent='WATCH TRAILER';
 roverContext.startup.splash.append(roverContext.cinematic.demoStart);
 roverContext.cinematic.demoStart.onclick=()=>{roverContext.cinematic.demoOldGear=roverContext.input.gear;roverContext.cinematic.demoOldRocks=roverContext.terrain.rocksEnabled;roverContext.cinematic.trailerSites=roverContext.cinematic.trailerScout();roverContext.cinematic.trailerGroup=-1;roverContext.cinematic.demoActive=true;roverContext.cinematic.demoTime=0;roverContext.cinematic.demoScene=-1;document.body.classList.add('demo');roverContext.cinematic.demoUI.style.display='block';roverContext.startup.start.click();};
+if (!roverContext.audio.integratedAudio) roverContext.services.audio.claimSoundtrack('standalone-rover',{playlist:roverContext.audio.playlist});
 bootUpdate(100,'Mission ready');
 clearInterval(window.bootTimer);
 document.getElementById('bootClock').textContent=((performance.now()-window.bootStarted)/1000).toFixed(2)+'s';

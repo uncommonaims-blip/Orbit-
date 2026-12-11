@@ -1,4 +1,11 @@
 export async function initialize(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 roverContext.initializeBinding("obstacleLean", 0);
 roverContext.initializeBinding("rollVelocity", 0);
 roverContext.initializeBinding("recoverTime", 0);

@@ -1,5 +1,12 @@
 // Existing R-77 function bodies; domain references are qualified, equations and ordering retained.
 export function install(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 roverContext.vehicle.chipMotion = function chipMotion(dt){for(let c of roverContext.terrain.chips){if(c.life<=0)continue;c.life-=dt;c.v.y-=9.8*dt;c.m.position.addScaledVector(c.v,dt);c.m.rotation.x+=dt*5;if(c.m.position.y<roverContext.terrain.h(c.m.position.x,c.m.position.z)+.05){c.m.position.y=roverContext.terrain.h(c.m.position.x,c.m.position.z)+.05;c.v.multiplyScalar(.3);c.v.y=Math.abs(c.v.y)*.4}c.m.visible=c.life>0}};
 roverContext.vehicle.setBoostPitch = function setBoostPitch(v){roverContext.vehicle.boostPitch=roverContext.dependencies.T.MathUtils.clamp(v,-roverContext.vehicle.pitchLimit,roverContext.vehicle.pitchLimit);roverContext.vehicle.pitchKnob.style.top=(50-roverContext.vehicle.boostPitch/roverContext.vehicle.pitchLimit*36)+"%";roverContext.vehicle.pitchKnob.textContent=Math.round(roverContext.vehicle.boostPitch*180/Math.PI)+"°"};
 roverContext.vehicle.movePitch = function movePitch(e){let b=roverContext.vehicle.pitchBar.getBoundingClientRect();roverContext.vehicle.setBoostPitch((.5-(e.clientY-b.top)/b.height)/.36*roverContext.vehicle.pitchLimit)};

@@ -1,3 +1,6 @@
+import { ResourceScope } from "../core/resource-scope.js";
+import { ModuleLifecycle } from "../core/module-lifecycle.js";
+import { AudioCoordinator } from "../core/audio-coordinator.js";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -34,10 +37,40 @@ export async function bootRover() {
   const app = createContext(bindings, { campaignAuthority: false });
   app.buildRevision = globalThis.OrbitBuildRevision || "development";
   window.OrbitRover = app;
+  app.services = {scope:new ResourceScope(), audio:new AudioCoordinator({embedded:!!window.OrbitModule?.embedded})};
+  app.services.audio.track = app.services.audio.track.bind(app.services.audio);
+  app.lifecycle = new ModuleLifecycle({
+    initialize: async ({signal}) => {
+      if (signal.aborted || window.OrbitModule?.disposed) throw new Error("Module disposed during startup");
+      await initializeAll();
+    },
+    activate: () => {window.orbitModuleActive = true;},
+    suspend: () => {window.orbitModuleActive = false; void app.services.audio.suspend("rover");},
+    dispose: () => {
+      window.orbitModuleActive = false; app.services.scope.dispose();
+      void app.services.audio.dispose();
+      const disposed = new Set();
+      app.render.scene?.traverse(object => {
+        for (const resource of [object.geometry,...(Array.isArray(object.material)?object.material:[object.material])]) {
+          if (!resource || disposed.has(resource)) continue;
+          disposed.add(resource);
+          if (resource.isMaterial) for (const value of Object.values(resource)) if (value?.isTexture && !disposed.has(value)) {disposed.add(value);value.dispose();}
+          resource.dispose?.();
+        }
+      });
+      app.render.r?.dispose(); app.physics.physics?.free();
+    },
+    failure: () => {app.services.scope.dispose(); void app.services.audio.dispose();},
+  });
+  app.services.scope.listen(window,"orbit-message",event => {
+    if (event.detail.type !== "orbit-active") return;
+    if (event.detail.active) {if (["ready","suspended"].includes(app.lifecycle.state)) app.lifecycle.activate();}
+    else app.lifecycle.suspend();
+  });
   app.initializeBinding("T", T);
   app.initializeBinding("GLTFLoader", GLTFLoader);
   app.initializeBinding("MeshoptDecoder", MeshoptDecoder);
-  try {
+  async function initializeAll() {
     install0(app);
     install1(app);
     install2(app);
@@ -66,6 +99,10 @@ export async function bootRover() {
     await initialize11(app);
     await initialize12(app);
     app.finalize();
+  }
+  try {
+    await app.lifecycle.initialize();
+    if (window.orbitModuleActive !== false) app.lifecycle.activate();
     return app;
   } catch (error) { app.failure = error; throw error; }
 }

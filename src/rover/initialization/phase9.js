@@ -1,4 +1,11 @@
 export async function initialize(roverContext) {
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
 roverContext.initializeBinding("cpGlance", 0);
 roverContext.initializeBinding("cpGlanceSmooth", 0);
 roverContext.initializeBinding("cpGlancePitch", 0);
@@ -40,8 +47,8 @@ roverContext.cockpit.cpFeed.onpointerdown=e=>{e.stopPropagation();roverContext.c
 roverContext.cockpit.cpFeed.onpointermove=e=>{if(roverContext.cockpit.turretDrag&&roverContext.cockpit.turretStart){roverContext.input.aimYaw+=(e.clientX-roverContext.cockpit.turretStart.x)*.012;roverContext.cockpit.turretStart={x:e.clientX,y:e.clientY}}};
 roverContext.cockpit.cpFeed.onpointerup=e=>{clearTimeout(roverContext.cockpit.turretHold);if(!roverContext.cockpit.turretDrag)roverContext.cockpit.cpPick(e,roverContext.cockpit.cpCamera,roverContext.cockpit.cpFeed);roverContext.cockpit.turretDrag=false;roverContext.cockpit.cpFeed.style.outline=''};
 roverContext.cockpit.cpFeed.onpointercancel=()=>{clearTimeout(roverContext.cockpit.turretHold);roverContext.cockpit.turretDrag=false;roverContext.cockpit.cpFeed.style.outline=''};
-roverContext.interface.radar.addEventListener('pointerdown',e=>{if(roverContext.input.mode!==2)return;let b=roverContext.interface.radar.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*240-120,z=(e.clientY-b.top)/b.height*240-120;let candidates=[roverContext.combat.rival,...roverContext.combat.ammoPacks.filter(p=>p.m.visible).map(p=>p.m)];let best=null,d=18;for(let o of candidates){let v=o.position.clone().sub(roverContext.vehicle.car.position).applyAxisAngle(new roverContext.dependencies.T.Vector3(0,1,0),-roverContext.vehicle.yaw),k=92/Math.max(150,Math.hypot(v.x,v.z)),n=Math.hypot(v.x*k-x,v.z*k-z);if(n<d){d=n;best=o}}if(best){roverContext.input.selectedTarget={object:best,local:new roverContext.dependencies.T.Vector3()};roverContext.audio.sound('lock')}});
-roverContext.initializeBinding("playlist", ['./music/Frontier_1.mp3','./music/Frontier_2.mp3'].map(url=>{let a=new Audio(url);a.preload='auto';a.volume=.32;return a}));
+roverContext.services.scope.listen(roverContext.interface.radar,'pointerdown',e=>{if(roverContext.input.mode!==2)return;let b=roverContext.interface.radar.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*240-120,z=(e.clientY-b.top)/b.height*240-120;let candidates=[roverContext.combat.rival,...roverContext.combat.ammoPacks.filter(p=>p.m.visible).map(p=>p.m)];let best=null,d=18;for(let o of candidates){let v=o.position.clone().sub(roverContext.vehicle.car.position).applyAxisAngle(new roverContext.dependencies.T.Vector3(0,1,0),-roverContext.vehicle.yaw),k=92/Math.max(150,Math.hypot(v.x,v.z)),n=Math.hypot(v.x*k-x,v.z*k-z);if(n<d){d=n;best=o}}if(best){roverContext.input.selectedTarget={object:best,local:new roverContext.dependencies.T.Vector3()};roverContext.audio.sound('lock')}});
+roverContext.initializeBinding("playlist", ['./music/Frontier_1.mp3','./music/Frontier_2.mp3'].map(url=>{let a=new Audio(url);roverContext.services.audio.track('rover',a,'media');a.preload=new URLSearchParams(location.search).has('mission')?'none':'auto';a.volume=.32;return a}));
 roverContext.initializeBinding("trackIndex", 0);
 roverContext.initializeBinding("music", roverContext.audio.playlist[0]);
 for(let a of roverContext.audio.playlist)a.addEventListener('ended',()=>{if(a!==roverContext.audio.music)return;roverContext.audio.trackIndex=(roverContext.audio.trackIndex+1)%roverContext.audio.playlist.length;roverContext.audio.music=roverContext.audio.playlist[roverContext.audio.trackIndex];roverContext.audio.music.currentTime=0;if(!roverContext.audio.integratedAudio&&roverContext.cockpit.missionStarted&&!roverContext.audio.muted&&!document.hidden&&window.orbitModuleActive!==false)roverContext.audio.music.play().catch(()=>{})});
@@ -70,5 +77,5 @@ roverContext.initializeBinding("lastGround", 6);
 roverContext.initializeBinding("lastSusp", -Infinity);
 roverContext.initializeBinding("lastLock", false);
 roverContext.initializeBinding("integratedAudio", new URLSearchParams(location.search).has('mission'));
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='orbit-active')return;if(!e.data.active){for(const a of roverContext.audio.playlist)a.pause();if(roverContext.audio.ac)roverContext.audio.ac.suspend().catch(()=>{});}else roverContext.audio.audioStart();});
+roverContext.services.scope.listen(window,'orbit-message',e=>{if(e.detail?.type!=='orbit-active')return;if(!e.detail.active){for(const a of roverContext.audio.playlist)a.pause();if(roverContext.audio.ac)roverContext.audio.ac.suspend().catch(()=>{});}else roverContext.audio.audioStart();});
 }

@@ -1,8 +1,15 @@
 export async function initialize(roverContext) {
-document.addEventListener('pointerdown',roverContext.audio.audioStart,{passive:true});
-document.addEventListener('keydown',roverContext.audio.audioStart);
+const requestAnimationFrame = callback => roverContext.services.scope.frame(callback);
+const setTimeout = (callback,delay,...args) => roverContext.services.scope.timeout(() => callback(...args),delay);
+const clearTimeout = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearTimeout(cancel); };
+const setInterval = (callback,delay,...args) => roverContext.services.scope.interval(() => callback(...args),delay);
+const clearInterval = cancel => { if (typeof cancel === "function") cancel(); else globalThis.clearInterval(cancel); };
+const addEventListener = (...args) => roverContext.services.scope.listen(window,...args);
+
+roverContext.services.scope.listen(document,'pointerdown',roverContext.audio.audioStart,{passive:true});
+roverContext.services.scope.listen(document,'keydown',roverContext.audio.audioStart);
 roverContext.audio.audioButton.onclick=()=>{roverContext.audio.muted=!roverContext.audio.muted;roverContext.audio.audioButton.textContent=roverContext.audio.muted?'♪ AUDIO OFF':'♪ AUDIO ON';if(roverContext.audio.master)roverContext.audio.master.gain.setTargetAtTime(roverContext.audio.muted?0:.65,roverContext.audio.ac.currentTime,.05);if(roverContext.audio.muted)roverContext.audio.music.pause();else roverContext.audio.audioStart()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){roverContext.audio.music.pause();if(roverContext.audio.ac)roverContext.audio.ac.suspend().catch(()=>{})}else if(!roverContext.audio.muted)roverContext.audio.audioStart()});
+roverContext.services.scope.listen(document,'visibilitychange',()=>{if(document.hidden){roverContext.audio.music.pause();if(roverContext.audio.ac)roverContext.audio.ac.suspend().catch(()=>{})}else if(!roverContext.audio.muted)roverContext.audio.audioStart()});
 roverContext.initializeBinding("prefetchedSfx", new Map());
 roverContext.initializeBinding("splash", document.querySelector('#splash'));
 roverContext.initializeBinding("start", document.querySelector('#splashStart'));
