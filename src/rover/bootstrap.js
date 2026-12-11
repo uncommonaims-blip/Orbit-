@@ -104,5 +104,8 @@ export async function bootRover() {
     await app.lifecycle.initialize();
     if (window.orbitModuleActive !== false) app.lifecycle.activate();
     return app;
-  } catch (error) { app.failure = error; throw error; }
+  } catch (error) {
+    if (app.lifecycle.state === "disposed") return app;
+    app.failure = error; throw error;
+  }
 }
