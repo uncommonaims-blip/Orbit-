@@ -20,9 +20,14 @@ jobs:
     uses: ./.github/workflows/validate.yml
     permissions:
       contents: read
+  soak:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/soak.yml
+    permissions:
+      contents: read
   build:
     if: github.ref == 'refs/heads/main'
-    needs: validation
+    needs: [validation, soak]
     runs-on: ubuntu-latest
     steps:
       - name: Check out game
