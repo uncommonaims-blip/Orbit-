@@ -1,13 +1,13 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({executablePath:process.env.ORBIT_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
  for(const mobile of [false,true]){
   const page=await browser.newPage({viewport:mobile?{width:915,height:412}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:90000});
+  await page.goto(process.env.ORBIT_BASE_URL||'http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:90000});
   await page.locator('#orbitStart').click({timeout:60000});
   await page.locator('#orbitSplash').waitFor({state:'detached'});
   await page.locator('#minimalDock').waitFor({state:'visible'});
@@ -39,3 +39,4 @@ const assert = require('node:assert/strict');
  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
