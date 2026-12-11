@@ -22,7 +22,7 @@ async function selectWeapon(name){
 }
 async function reset(){await page.evaluate(()=>{
  if(gamePaused)pauseButton.click();
- systemNumber=1;inverseUniverse=false;init();rivalAggression=0;
+ livingSystems.clear();systemNumber=1;inverseUniverse=false;crystalState={stock:25,energy:0,sites:{},systems:{},surplus:0};init();rivalAggression=0;
  transition=0;tacticalOrders.length=0;quantumCharges=5;crystalState.energy=0;
 });}
 async function settleRover(){
