@@ -11,7 +11,12 @@ const out=process.env.ORBIT_RESULTS||'test-results';
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await context.addInitScript(()=>{
-  if(!location.pathname.endsWith('R77_rapier_lab.html'))return;
+  if(!location.pathname.endsWith('R77_rapier_lab.html')){
+   window.startupMessages=[];window.startupGaps=[];let last=performance.now();
+   window.startupHeartbeat=setInterval(()=>{const now=performance.now();startupGaps.push(now-last);last=now;},100);
+   addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='orbit-boot-progress')startupMessages.push(e.data);});
+   return;
+  }
   // Model background timer throttling. Real module work and assets remain intact.
   const interval=window.setInterval;
   window.setInterval=(fn,ms,...args)=>interval(fn,ms===150?60000:ms,...args);
@@ -19,11 +24,6 @@ const out=process.env.ORBIT_RESULTS||'test-results';
  const cdp=await context.newCDPSession(page);
  await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
  await page.goto(base,{waitUntil:'domcontentloaded'});
- await page.evaluate(()=>{
-  window.startupMessages=[];window.startupGaps=[];let last=performance.now();
-  window.startupHeartbeat=setInterval(()=>{const now=performance.now();startupGaps.push(now-last);last=now;},100);
-  addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='orbit-boot-progress')startupMessages.push(e.data);});
- });
  await page.locator('#orbitStart').click();
  const geometry=await page.locator('#integratedMission').evaluate(e=>{const r=e.getBoundingClientRect();return {hidden:e.hidden,right:r.right,opacity:getComputedStyle(e).opacity};});
  assert.equal(geometry.hidden,true);assert.ok(geometry.right<=0,'preload layer entirely outside the tactical viewport');assert.equal(geometry.opacity,'0');
