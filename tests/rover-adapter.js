@@ -10,20 +10,22 @@ window.__roverTest = {
   fight: () => {
     const wasActive=window.orbitModuleActive;
     window.orbitModuleActive=false;
-    rocksEnabled=false; // Same setting as the existing Rocks control.
+    // A clear elevated firing corridor isolates weapon/raycast behavior from
+    // terrain occlusion. Driving is tested independently in the real world.
+    car.position.set(0,h(0,0)+50,0);car.quaternion.identity();yaw=0;
     let hits=0;
     const before=liberation?colonies.reduce((n,c)=>n+c.hp,0):rivalHP;
     const targets=liberation?colonies.map(c=>c.parts[0]):[rivalModel];
     for(const target of targets){
       // Place the target in a clear firing corridor. Do not assign its HP.
-      if(!liberation){rival.position.copy(car.position).add(new T.Vector3(0,0,-18));}
+      if(!liberation){rival.position.copy(car.position).add(new T.Vector3(0,0,-18));rival.quaternion.identity();}
+      else target.position.copy(car.position).add(new T.Vector3(0,2,-18));
       scene.updateMatrixWorld(true);
-      selectedTarget={object:target,local:new T.Vector3()};
+      selectedTarget={point:new T.Box3().setFromObject(target).getCenter(new T.Vector3())};
       firing=true;
       for(let i=0;i<1500;i++){
         scene.updateMatrixWorld(true);
         weapon(1/60);
-        if(liberation)gooStep(0);
         hits++;
         const c=liberation?colonies.find(c=>c.parts.includes(target)):null;
         if(liberation?c.hp<=0:rivalHP<=0)break;

@@ -34,7 +34,13 @@ jobs:
           python3 -m http.server 8765 > /tmp/orbit-http.log 2>&1 &
           for i in {1..20}; do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
+          node tests/smoke.cjs
           node tests/regression.cjs
+      - name: Prepare and verify preview isolation
+        if: matrix.profile == 'desktop'
+        run: |
+          node scripts/prepare-preview.mjs
+          node tests/storage-isolation.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
