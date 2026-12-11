@@ -3,11 +3,12 @@ module.exports=async function({context,base}){
  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
  try{
   await page.goto(base,{waitUntil:"domcontentloaded"});await page.locator("#orbitStart").click();
-  await page.waitForFunction(()=>document.querySelector("#integratedMission iframe")?.contentWindow?.OrbitRover?.ready,{},{timeout:120000});
+  await page.waitForFunction(()=>document.querySelector("#integratedMission iframe")?.contentWindow?.OrbitRover?.ready&&OrbitApp.services.rover.lifecycle.state==="ready",{},{timeout:120000});
   const frame=page.frames().find(f=>f.url().includes("R77_rapier_lab.html"));assert.ok(frame);
   const policy=await page.evaluate(()=>({music:OrbitApp.services.audio.soundtrackOwner,lifecycle:OrbitApp.services.rover.lifecycle.state}));
   assert.equal(policy.music,"strategic");assert.equal(policy.lifecycle,"ready");
   assert.equal(await frame.evaluate(()=>OrbitRover.services.audio.soundtrackOwner),null);
+  await page.evaluate(()=>{rivalAggression=0;});await page.locator("#pausePlay").click();
   const ids=await page.evaluate(()=>planets.map(p=>({id:p.id,owner:p.owner,allied:p.allied||false,infection:p.cubeInfection||0})));
   const before=await page.evaluate(()=>OrbitApp.services.rover.channel.accepted);
   await frame.evaluate(()=>{

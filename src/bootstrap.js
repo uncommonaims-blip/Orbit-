@@ -40,7 +40,7 @@ Object.defineProperty(window,"orbitSurfaceMusic",{configurable:true,
   set:value => {legacyTheme?.release(); legacyTheme = value ? app.services.audio.requestTheme("legacy-surface",value) : null;}
 });
 app.dispose = () => {app.services.scope.dispose(); app.services.audio.dispose(); app.removeCompatibility(window);};
-app.services.scope.listen(window,"pagehide",event => { if (!event.persisted) app.dispose(); });
+app.services.scope.listen(window,"pagehide",event => { if (!event.persisted) { app.persistence.saveOrbit?.(); app.dispose(); } });
 app.installCompatibility(window);
 try {
   install0(app);
