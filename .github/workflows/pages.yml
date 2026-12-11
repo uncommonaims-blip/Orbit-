@@ -15,24 +15,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      lab: ${{ steps.scope.outputs.lab }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          echo 'lab=false' >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BEFORE" HEAD)
+            if [ "$files" = assets/Station_lab.html ]; then echo 'lab=true' >> "$GITHUB_OUTPUT"; fi
+          fi
   validation:
-    if: github.ref == 'refs/heads/main'
+    needs: scope
+    if: github.ref == 'refs/heads/main' && needs.scope.outputs.lab != 'true'
     uses: ./.github/workflows/validate.yml
     permissions:
       contents: read
   soak:
-    if: github.ref == 'refs/heads/main'
+    needs: scope
+    if: github.ref == 'refs/heads/main' && needs.scope.outputs.lab != 'true'
     uses: ./.github/workflows/soak.yml
     permissions:
       contents: read
   build:
-    if: github.ref == 'refs/heads/main'
-    needs: [validation, soak]
+    if: always() && github.ref == 'refs/heads/main' && needs.scope.result == 'success' && (needs.scope.outputs.lab == 'true' || (needs.validation.result == 'success' && needs.soak.result == 'success'))
+    needs: [scope, validation, soak]
     runs-on: ubuntu-latest
     steps:
       - name: Check out game
         uses: actions/checkout@v4
+      - name: Verify standalone laboratory
+        if: needs.scope.outputs.lab == 'true'
+        run: |
+          test -s assets/Station_lab.html
+          python3 -c 'import re; print(re.search(r"<script type=\"module\">(.*?)</script>",open("assets/Station_lab.html").read(),re.S).group(1))' | node --input-type=module --check
       - name: Verify game entry point
+        if: needs.scope.outputs.lab != 'true'
         run: |
           node scripts/validate.mjs
           test -s index.html
