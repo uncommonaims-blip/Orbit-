@@ -97,6 +97,18 @@ async function settleRover(){
   assert.equal(r.damage,15);assert.equal(r.laserRemaining,11);assert.equal(r.photons,4);assert.equal(r.homing,true);
   assert.equal(r.atomic,0);assert.equal(r.probes,1);assert.equal(r.drive,true);
  });
+ await check('quantum exchange, gravity pulse and warp activation',async()=>{
+  await reset();await selectWeapon('quantum');await page.locator('#pausePlay').click();
+  const points=await page.evaluate(()=>{const a=planets[0],b=planets[2];b.owner='player';return{a:{x:a.x,y:a.y},b:{x:b.x,y:b.y},orbits:[a.orbit,b.orbit]};});
+  await page.mouse.move(points.a.x,points.a.y);await page.mouse.down();await page.mouse.move(points.b.x,points.b.y,{steps:5});await page.mouse.up();
+  assert.equal(await page.evaluate(()=>quantumCharges),4);
+  const swapped=await page.evaluate(()=>{elapsed+=.4;tickQuantum();const r=[planets[0].orbit,planets[2].orbit];elapsed+=.4;tickQuantum();return r;});
+  assert.deepEqual(swapped,[points.orbits[1],points.orbits[0]]);
+  await page.locator('#pausePlay').click();
+  const pulse=await page.evaluate(()=>{crystalState.stock=1;launchPulse({x:center.x+100,y:center.y});return[crystalState.stock,pulseSatellites.length];});assert.deepEqual(pulse,[0,1]);
+  const transit=await page.evaluate(()=>{selectedPlanet=planets[0];startWarp();const armed=warpArmed===selectedPlanet;const destination=starNeighbors[0];launchWarp(destination);const active=!!warpRun;for(let i=0;i<2000&&warpRun;i++)tickWarp(1/60);return{armed,active,arrived:systemNumber===destination.id,owned:planets.some(p=>p.owner==='player'),done:!warpRun};});
+  assert.deepEqual(transit,{armed:true,active:true,arrived:true,owned:true,done:true});
+ });
  await check('fleet drag launch and orders queued while paused',async()=>{
   await reset();await selectWeapon('rocket');await page.locator('#pausePlay').click();
   const p=await page.evaluate(()=>{const p=planets[0];p.units=100;return{x:p.x,y:p.y};});
