@@ -24,9 +24,10 @@ With the server running, use another terminal:
 node tests/smoke.cjs
 ORBIT_PROFILE=desktop node tests/regression.cjs
 ORBIT_PROFILE=mobile node tests/regression.cjs
+node tests/startup.cjs
 ```
 
-`ORBIT_CHROMIUM` optionally selects an installed Chromium executable. `ORBIT_BASE_URL` defaults to `http://127.0.0.1:8765/`. The mobile profile uses an Android user agent, a touch-enabled landscape viewport and actual CDP touch events for pinch, rover steering and fire. It is emulation, not a physical phone certification.
+`ORBIT_CHROMIUM` optionally selects an installed Chromium executable. `ORBIT_BASE_URL` defaults to `http://127.0.0.1:8765/`. The mobile profile uses an Android user agent, a touch-enabled landscape viewport and actual CDP touch events for pinch, rover steering and fire. It is emulation, not a physical phone certification. `startup.cjs` additionally uses 4× CPU throttling, DPR 2, a throttled hidden readiness timer and a held model request; the actual 90-second loading timeout must recover strategic play. The test records loading stages and the maximum parent heartbeat gap.
 
 The rover is the existing production ES module. The test runner injects `tests/rover-adapter.js` into the browser response to expose observations and deterministic scene fixtures. The build does not ship this adapter. Combat fixtures place real targets in a clear firing corridor; the existing weapon, projectile, raycast, damage and mission-result code performs the combat. Movement is tested independently against actual Rapier physics and terrain.
 
@@ -67,7 +68,7 @@ Each profile requires at least 30 wall-clock minutes. It alternates strategic an
 - Model compression has read-only repository permissions and uploads a review candidate. It cannot commit or push a generated model into production.
 - GitHub protection must require a pull request, GitHub Actions `validate`, an up-to-date branch, resolved conversations, no administrator bypass, no force pushes and no branch deletion. Owner approval is a release policy; no second reviewer is assumed for this sole-owner repository.
 
-These workflow changes remain proposed until their source pull request is approved and merged. The preview repository's validated deployment workflow is independent of that production merge. Account verification can be necessary to activate GitHub branch protection; an unsaved form is not protection.
+These workflow changes remain proposed until their source pull request is approved and merged. The preview repository's validated deployment workflow is independent of that production merge. Main branch protection was saved and independently verified active on December 11, 2026, with all the controls above. The production Pages environment is restricted to main and administrator bypass is disabled.
 
 ## Roll back
 
