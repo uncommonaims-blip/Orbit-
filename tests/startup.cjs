@@ -6,10 +6,10 @@ const base=(process.env.ORBIT_BASE_URL||'http://127.0.0.1:8765/').replace(/\/?$/
 const out=process.env.ORBIT_RESULTS||'test-results';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.ORBIT_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- const context=await browser.newContext({viewport:{width:915,height:412},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/141.0.0.0 Mobile Safari/537.36'});
+ const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/141.0.0.0 Mobile Safari/537.36'});
  await context.tracing.start({screenshots:true,snapshots:true,sources:true});
  const page=await context.newPage(),errors=[];let startup;
- const report={status:'running',phase:'constrained startup',cpuThrottle:4,deviceScaleFactor:2,hiddenPollingMs:60000,errors};
+ const report={status:'running',phase:'constrained startup',cpuThrottle:4,deviceScaleFactor:2,hiddenPollingMs:60000,initialViewport:'portrait',errors};
  fs.mkdirSync(out,{recursive:true});
  try{
  page.on('pageerror',e=>errors.push(e.message));
@@ -39,10 +39,13 @@ const out=process.env.ORBIT_RESULTS||'test-results';
  await page.waitForFunction(()=>!document.querySelector('#integratedMission').hidden);
  const frame=page.frames().find(f=>f.url().includes('R77_rapier_lab.html'));
  await frame.waitForFunction(()=>window.orbitModuleActive&&window.orbitMission);
+ assert.equal(await frame.evaluate(()=>innerHeight>innerWidth),true,'rover activates in portrait');
+ await page.setViewportSize({width:915,height:412});
+ await frame.waitForFunction(()=>innerWidth>innerHeight&&document.querySelector('canvas').width===Math.floor(innerWidth*Math.min(devicePixelRatio,1)));
  await page.locator('#integratedMission button').click();
  assert.equal(await page.evaluate(()=>gamePaused),false);
  assert.deepEqual(errors,[]);
- console.log('PASS constrained mobile readiness without polling and isolated preload; max heartbeat gap',Math.round(Math.max(...startup.gaps))+'ms');
+ console.log('PASS constrained mobile readiness without polling, isolated preload and portrait/landscape resize; max heartbeat gap',Math.round(Math.max(...startup.gaps))+'ms');
  report.phase='stalled model watchdog';
  // A stalled real model request must stop queuing and preserve strategic controls.
  await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
