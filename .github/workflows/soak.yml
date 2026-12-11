@@ -1,10 +1,11 @@
 name: Orbit 30-minute release soak
 on:
   push:
-    branches: [draft/step-1-regression-complete]
+    branches: [draft/step-1-regression-complete, draft/stage-2-release]
     paths:
       - index.html
       - surface3d.js
+      - src/**
       - assets/**
       - scripts/preview-storage.js
       - scripts/prepare-preview.mjs

@@ -1,0 +1,1142 @@
+{
+  "baseline": "3a60170dfea0a670117faabc8d42d269452b399d",
+  "qualifiedReferences": 5462,
+  "authoritativeCampaignBindings": 53,
+  "uniqueOwnerBindings": 533,
+  "verifiedRootFunctions": 226,
+  "verifiedOrderedInitializationStatements": 486,
+  "orderedInitializationSemanticHash": "cc984abf8cf390133ec94c4706647a04cd56837ea34690a196d6120d2021aa8c",
+  "method": "Parse both sources, reverse only declared owner qualifications, normalize source locations/formatting/shorthand notation, compare every root function body and ordered initialization statement. No equations, branches, string contents or action order changed.",
+  "functions": [
+    {
+      "name": "galaxyRandom",
+      "file": "orbital.mjs",
+      "semanticHash": "377fd55d7f712bd944d3ff46b791322064a4c11119bbafd5a9d1bf9547358753"
+    },
+    {
+      "name": "galaxyTexture",
+      "file": "render.mjs",
+      "semanticHash": "3dc11fb5170439ee081ffdff6676aa26c2c7b984e5671a2cabb0f61c60caab13"
+    },
+    {
+      "name": "universeClaimsKey",
+      "file": "orbital.mjs",
+      "semanticHash": "f9bbaec7cb492539c0cc39186968d00fab10ac3717f94882e0aaac42307c2810"
+    },
+    {
+      "name": "loadUniverseClaims",
+      "file": "orbital.mjs",
+      "semanticHash": "a690f46285a620144ef28eaf198181f6395eac8b2aa2ce7acea33f535008f24d"
+    },
+    {
+      "name": "horizonDistance",
+      "file": "orbital.mjs",
+      "semanticHash": "166a37ef55453aa415071943615d9c053d175305a7a3592a5cd1b5606ae1f104"
+    },
+    {
+      "name": "localTimeRate",
+      "file": "orbital.mjs",
+      "semanticHash": "08a6d04ac816575977fce94d5a834ecc9efc6cd6943b67e3dcac62cdad40d53e"
+    },
+    {
+      "name": "crossHorizon",
+      "file": "orbital.mjs",
+      "semanticHash": "346e00b407edf8fc285468a4c6e7e12aecd1de74060c71795689b0b941306b5b"
+    },
+    {
+      "name": "horizonFrame",
+      "file": "render.mjs",
+      "semanticHash": "35b3e77d2f1db4217fc97ab9f660f28ad27c11e1c8a07d3629c977b2f641e07b"
+    },
+    {
+      "name": "refreshGalaxy",
+      "file": "orbital.mjs",
+      "semanticHash": "846b39c85b118bc137c7924e7166185af6a67bf8b42b45cf7edb010c500f04eb"
+    },
+    {
+      "name": "claimReport",
+      "file": "interface.mjs",
+      "semanticHash": "336f9e9fffeea16debc8b0d1c9fccc34660ccbe46cf335916effb2cc1b42810b"
+    },
+    {
+      "name": "starPoint",
+      "file": "orbital.mjs",
+      "semanticHash": "0fe72037ef8572da83500150da6c0b67a82ed67f2b2f63d14c391104b0df08ba"
+    },
+    {
+      "name": "livingKey",
+      "file": "orbital.mjs",
+      "semanticHash": "fa867ba2861dc80c035c7d1b7f09c9cdab7c5ef724d168e36bff16322364fdc0"
+    },
+    {
+      "name": "neighborPlanets",
+      "file": "orbital.mjs",
+      "semanticHash": "6ce7bd6bd14ee941a7efd0951d5190ab2c7330e049c29f27790de569af45e890"
+    },
+    {
+      "name": "neighborPosition",
+      "file": "orbital.mjs",
+      "semanticHash": "4335795c876bcbf81064e604fef308969300a9d35a7556026aa9925f05db9bdb"
+    },
+    {
+      "name": "tickNeighbors",
+      "file": "orbital.mjs",
+      "semanticHash": "c9025314948b034e51334f340fb5b501c06e6b793228be521c8c62c017542890"
+    },
+    {
+      "name": "saveLivingSystem",
+      "file": "orbital.mjs",
+      "semanticHash": "ac503c6bfa5d2207bb421e5e60a3c7b3817b7d345a53bdba07aa94f67f50cee9"
+    },
+    {
+      "name": "activateLocalSystems",
+      "file": "orbital.mjs",
+      "semanticHash": "7081ef0f98ce3f6bbd6b99535db0665f0b779bef687855c18ad8a30ac6f2b3ae"
+    },
+    {
+      "name": "drawNeighbors",
+      "file": "render.mjs",
+      "semanticHash": "9bf5714b532bc5d6061dea712cb55c84189e678b64bc7a90acdccd6bf3f3a317"
+    },
+    {
+      "name": "novaAge",
+      "file": "orbital.mjs",
+      "semanticHash": "b8e40a2af23147871bd48c4ec1bb2c01f60203f855ef30d394e40a8eb7b8b640"
+    },
+    {
+      "name": "chronoUI",
+      "file": "interface.mjs",
+      "semanticHash": "c6de2570cfca4110851852656c4fa21dc7b0f4ffe37629a2d0e54f3ca2bce9c3"
+    },
+    {
+      "name": "chronoRecord",
+      "file": "orbital.mjs",
+      "semanticHash": "bb00113420640b4e6fe4a821620619a882d709ad3a0fd1f7b841d9701edeb3b3"
+    },
+    {
+      "name": "chronoRestore",
+      "file": "orbital.mjs",
+      "semanticHash": "5faa9c7bddb6ea232a7681359692b0ca9494c337d9b868ba9b9b09831dacac02"
+    },
+    {
+      "name": "chronoStart",
+      "file": "orbital.mjs",
+      "semanticHash": "9e20859e10b82b42d08dd6cb261caca6540895208db2b56315c593c23567a815"
+    },
+    {
+      "name": "chronoTick",
+      "file": "orbital.mjs",
+      "semanticHash": "cd79de4716a40f4a3bc2a1f7651995e20c9c92a6243615634a8970a865d39238"
+    },
+    {
+      "name": "enterSurface",
+      "file": "terrestrial.mjs",
+      "semanticHash": "e7b66557e1e88f5b6d645b177438516ebff9ed431465061b786109f881e210a0"
+    },
+    {
+      "name": "exitSurface",
+      "file": "terrestrial.mjs",
+      "semanticHash": "2100815dd3c4b18af38443033cd3352ece3cbe9d85498d4852900b2086a5bcf3"
+    },
+    {
+      "name": "aimGun",
+      "file": "input.mjs",
+      "semanticHash": "f491c22baac3ddc10f0b1596e5e6d001084c4904dca5c9a710d777c4ef1f32d5"
+    },
+    {
+      "name": "stopGun",
+      "file": "input.mjs",
+      "semanticHash": "8c2d4c9d6057b9b90943c122331dd44d75f00b0a21e3ba9c03a45a057a826261"
+    },
+    {
+      "name": "surfaceSound",
+      "file": "audio.mjs",
+      "semanticHash": "f5b57646ceb2a6a496b64c4032c48e468f237832852d3c92f5438a8d91cb4ae3"
+    },
+    {
+      "name": "steer",
+      "file": "input.mjs",
+      "semanticHash": "4cb228b038f7fb421a1f4bdcc06d251586734a0a8f91f31db88c5ebee86fc78e"
+    },
+    {
+      "name": "stopSteer",
+      "file": "input.mjs",
+      "semanticHash": "081ad283a9ba1b75d78a5f2b91215f9a752b1c741507d57c83a570f6ad1fdd0a"
+    },
+    {
+      "name": "releaseSurface",
+      "file": "terrestrial.mjs",
+      "semanticHash": "d3f60915fc4986e4644f6dad8382b58a5e476edcb32c3b4e5a1f3c28bfe1d06f"
+    },
+    {
+      "name": "roverDeposits",
+      "file": "terrestrial.mjs",
+      "semanticHash": "c472997f96ce9ac9647b7820c92cdc1c44180e63f972b0943b92f20ef74590d7"
+    },
+    {
+      "name": "drawSurface",
+      "file": "render.mjs",
+      "semanticHash": "731252d3863582c09754ef808a9489df465e1ef708436c8f9bd0f9afb679470f"
+    },
+    {
+      "name": "feedCube",
+      "file": "interface.mjs",
+      "semanticHash": "a3e693772e57d2e9518368052a3364c9546d41c84baff686e22c1d3153480292"
+    },
+    {
+      "name": "crystalSystem",
+      "file": "interface.mjs",
+      "semanticHash": "81c4f15f5e1a68e074a2e3e2dd999101b5677e5370f42ffb6ca54d9cfd88f724"
+    },
+    {
+      "name": "crystalAvailable",
+      "file": "interface.mjs",
+      "semanticHash": "406908d46d6af8b9ba75e8abdec65eea9b3b79c7e043ae72dd1675d99551d716"
+    },
+    {
+      "name": "crystalKey",
+      "file": "interface.mjs",
+      "semanticHash": "0d4851f3469d5e5202967d34213071b90582038ec48a4b9154fdcf95d7795df6"
+    },
+    {
+      "name": "crystalUI",
+      "file": "interface.mjs",
+      "semanticHash": "71772023b5c43c65636e25b3d2372463867e2932a9ef6179f565782d468741a1"
+    },
+    {
+      "name": "crystalTick",
+      "file": "interface.mjs",
+      "semanticHash": "4c6fe0870ae8620423c20e3f2a4319aa04133d709fa87f5a0617d47059e50aa8"
+    },
+    {
+      "name": "tickLocalAssimilation",
+      "file": "interface.mjs",
+      "semanticHash": "b59146f7034bd2617faea14582811b6cb7f584140285ab836b85da843efb6050"
+    },
+    {
+      "name": "localCubePoint",
+      "file": "render.mjs",
+      "semanticHash": "48f9211cadb59de7c8663a910927eebf65de9c16ab9992f84f1bc94b4d108995"
+    },
+    {
+      "name": "crystalDraw",
+      "file": "render.mjs",
+      "semanticHash": "319df169b5171dbbc2225cc7f51473c686abca9aea56f8218003abcb2c76546e"
+    },
+    {
+      "name": "resize",
+      "file": "interface.mjs",
+      "semanticHash": "23c876b8842fe4efb957fa4614f8e8593f24ad7d29be09ead4bf621c025e5ee2"
+    },
+    {
+      "name": "init",
+      "file": "simulation.mjs",
+      "semanticHash": "de080e39da3a9175836dfa832a1a0338197d77f314dc545c262dc061c5166e96"
+    },
+    {
+      "name": "setupEnvironment",
+      "file": "simulation.mjs",
+      "semanticHash": "88f26fae97f801c0cb11cc97bf04e95bbe59ac82885d26f260cb7794a2252045"
+    },
+    {
+      "name": "resourceType",
+      "file": "simulation.mjs",
+      "semanticHash": "3d1d5d19f3d0c6d295673fad7a202b2631acf351c398214d1ca126c09be14130"
+    },
+    {
+      "name": "spawnResource",
+      "file": "simulation.mjs",
+      "semanticHash": "86f2f44f3f484efa06b188d541a26999c99687e7309a2084a5f23070246b878e"
+    },
+    {
+      "name": "claimResource",
+      "file": "simulation.mjs",
+      "semanticHash": "b9023eb9162137947ee909453bc5db88fd12f78f8f8664e4ea221f6da2040d8a"
+    },
+    {
+      "name": "updateResources",
+      "file": "simulation.mjs",
+      "semanticHash": "e9a1701802738083dd208d7803a27a7249e93c8355492ae9ce8301f0e4e44728"
+    },
+    {
+      "name": "stellarType",
+      "file": "simulation.mjs",
+      "semanticHash": "adfd3ddacf4f2fff29bdcd0e2a978aca6f175c930890f124598560b43d2f7984"
+    },
+    {
+      "name": "stellarState",
+      "file": "simulation.mjs",
+      "semanticHash": "c159fd36aa1165f34df6621bbfde0370e458163f63df09dc5a8d17ab61e59e75"
+    },
+    {
+      "name": "stellarRadius",
+      "file": "simulation.mjs",
+      "semanticHash": "3f0385825e75bd7c9fe608c9516900e3f685cedc01661f15ff9a5d2a7e7437b7"
+    },
+    {
+      "name": "localStars",
+      "file": "simulation.mjs",
+      "semanticHash": "889b68ae81823ebc38fd5dd9a5c679e87d440679c8441c3015b8b0296644bb2d"
+    },
+    {
+      "name": "absorbNeighbor",
+      "file": "simulation.mjs",
+      "semanticHash": "8fcd98ab4a306aa50f7fca085730f91a27144c02a79fc4aad47c7a3f29639f48"
+    },
+    {
+      "name": "drawStellarBody",
+      "file": "render.mjs",
+      "semanticHash": "597b2ca93e88cba27546e987937adcb63fa754c739a02b741f1f6555f23672c7"
+    },
+    {
+      "name": "sunRadius",
+      "file": "simulation.mjs",
+      "semanticHash": "9afa37024aa0561b2192faa7580db9cac37dedc1cfda8a64d117584420f601a4"
+    },
+    {
+      "name": "sunMu",
+      "file": "simulation.mjs",
+      "semanticHash": "d4ea8b50e438f50ee054b1cc46c4e0b044bcd06437375e4d2d227a37765aa563"
+    },
+    {
+      "name": "absorbSun",
+      "file": "simulation.mjs",
+      "semanticHash": "ec145f87cb93978bffdc5398404c606a94b83b8f354a563a873325e622f6b823"
+    },
+    {
+      "name": "triggerSupernova",
+      "file": "simulation.mjs",
+      "semanticHash": "f8017bed5025dc1b9002b1f45c5eeef0842941a60288ab0643dee3a8a759f5a4"
+    },
+    {
+      "name": "applyBlastDamage",
+      "file": "simulation.mjs",
+      "semanticHash": "b072569d7fcbec8d211b6c5f6d171fcc0f5400249b2abe57de69a66a21471edf"
+    },
+    {
+      "name": "plantAtomicProbe",
+      "file": "simulation.mjs",
+      "semanticHash": "94faff00e6bb7626f146df492bb4b42dc0b720e88fd610c73b4174ccd055a147"
+    },
+    {
+      "name": "detonateAtomicProbe",
+      "file": "simulation.mjs",
+      "semanticHash": "6503647b7da006a4c423ffadb1eead48e15aab2dfc7f85ca4eafee2945355638"
+    },
+    {
+      "name": "launchPulse",
+      "file": "simulation.mjs",
+      "semanticHash": "b4ed49e833ad3aa2415dbd0aeee3edc56dcba370954e360efe2ec6e185d5aff5"
+    },
+    {
+      "name": "tickPulse",
+      "file": "simulation.mjs",
+      "semanticHash": "42bcaaf51e7c4e2cdf1dec94576938b3d053267d6becc0abcafed01b5a663e2d"
+    },
+    {
+      "name": "drawPulse",
+      "file": "render.mjs",
+      "semanticHash": "621dd7502b7b9c8da3552b0e59537bb20faed3173f5d10cf6b37cd42ec7933ae"
+    },
+    {
+      "name": "cometPoint",
+      "file": "simulation.mjs",
+      "semanticHash": "9a73a3ff53511d4726a62f5af5386bbd99fb6f9c7ef0bb3ccb4cd6128f816a59"
+    },
+    {
+      "name": "cometDamage",
+      "file": "simulation.mjs",
+      "semanticHash": "4588c2f36429a53ea69d9227a662555e13e1eade3ec59c1d9fab724f975cafe2"
+    },
+    {
+      "name": "destroyCometPlanet",
+      "file": "simulation.mjs",
+      "semanticHash": "5258170fcc46283e8a60656abdebed131091430bc6f1f9c3e7eb2206d22a7fd0"
+    },
+    {
+      "name": "segmentDistance",
+      "file": "simulation.mjs",
+      "semanticHash": "7397f2c86c981e7a1cd6f4ff2771f772e45f14c0f44aa7c8ebc2653eaa2cda78"
+    },
+    {
+      "name": "tickComets",
+      "file": "simulation.mjs",
+      "semanticHash": "b3f661a2f008b559dd2344b5f8b5ef11c7b1b18d67d21986f53cd6814aec892d"
+    },
+    {
+      "name": "drawCometBlasts",
+      "file": "render.mjs",
+      "semanticHash": "40c1ecec9811e7db922025a06c28c5c34f4a97c9cbed9dd643e1d68b94cef081"
+    },
+    {
+      "name": "drawComets",
+      "file": "render.mjs",
+      "semanticHash": "9aabe474d4fdaf5a8af2e76ac90e0636756cbcb3259353302aa7465c71f7efcd"
+    },
+    {
+      "name": "radius",
+      "file": "simulation.mjs",
+      "semanticHash": "5292673a56cd8d0c20395e88bc63512c2c6b385ddcd3c8236895877671f28046"
+    },
+    {
+      "name": "mass",
+      "file": "simulation.mjs",
+      "semanticHash": "154756cd5c551bbb141cb9c6e33575bc0aa55799fbe0e0c9f9c3393608bc081c"
+    },
+    {
+      "name": "planetCenter",
+      "file": "orbital.mjs",
+      "semanticHash": "b7b959572fa2516e8cb639a823a9d7cdf88a3e09d127ae7ab34788c9c14bde8e"
+    },
+    {
+      "name": "orbitPoint",
+      "file": "orbital.mjs",
+      "semanticHash": "76a11e5268bf425e6681aa5a34b4475dfb45e2452602dec4eeb826797f4149d3"
+    },
+    {
+      "name": "pursuitVelocity",
+      "file": "orbital.mjs",
+      "semanticHash": "90c6674098a5ccae19d4042361079a4df027ac1bb800a49854a6b7f10cc01876"
+    },
+    {
+      "name": "pursuitVelocityRaw",
+      "file": "orbital.mjs",
+      "semanticHash": "6174931507a2bcb2df4a59646f8e28dfe5e6067061dbc2a30715f1c2d5124ea8"
+    },
+    {
+      "name": "pursuitFloor",
+      "file": "orbital.mjs",
+      "semanticHash": "279e34a109545394ba0f8f142217f0743e11faf14a9337a29f818fb94ab7f84e"
+    },
+    {
+      "name": "orbitVelocity",
+      "file": "orbital.mjs",
+      "semanticHash": "ffeff814f3d0f42953ee7271574469d36975381897172f942e60c9ea333cee40"
+    },
+    {
+      "name": "planetDepth",
+      "file": "orbital.mjs",
+      "semanticHash": "4539b4520225de901eb7a1247eb3b7d639cb04aa3127a175fecf8d4f02ba41b0"
+    },
+    {
+      "name": "position",
+      "file": "orbital.mjs",
+      "semanticHash": "b296c3cb4aaed34e10cde593d763b2d5f42ce2103fe4d0175816f47bee1f4a69"
+    },
+    {
+      "name": "releaseMoon",
+      "file": "simulation.mjs",
+      "semanticHash": "92a07de1c4f87474ddd75574bddeba3df3aa358f378267510548a46a1ca07835"
+    },
+    {
+      "name": "updatePlanetGravity",
+      "file": "simulation.mjs",
+      "semanticHash": "d4c15955ccaac1308e9b55ab1f1f2dcb8ab2f1a4b83d5930c48bb38dea19771e"
+    },
+    {
+      "name": "shoot",
+      "file": "simulation.mjs",
+      "semanticHash": "ca468c881e010d3c3b8ffa5c1d1de5b8bb28ce627ea1bb62cd9014a708d82d6e"
+    },
+    {
+      "name": "invasionCap",
+      "file": "simulation.mjs",
+      "semanticHash": "10b24f4d532553b03c1950ceccab605aff6c176e45ef74ecab7a0a4d1b1dfbb7"
+    },
+    {
+      "name": "invasionReady",
+      "file": "simulation.mjs",
+      "semanticHash": "0a9dcd8c21c165ebca69cd7ccaf78936f98c70a7649e27853a7d0e6437f3d581"
+    },
+    {
+      "name": "landingNotice",
+      "file": "interface.mjs",
+      "semanticHash": "5db41b019cbd2c5e8f5c5d429f07183c5512472c686e3aea01c4fac18c363771"
+    },
+    {
+      "name": "launchInvasion",
+      "file": "simulation.mjs",
+      "semanticHash": "78e6d982c492832ae488ecc9c537127ad613c214ab95f549d49c9506edbad3e7"
+    },
+    {
+      "name": "enemyLaunch",
+      "file": "simulation.mjs",
+      "semanticHash": "6bffafffdd632c2ee328d3084bb7e676e099efff1421b47657e37211428197fb"
+    },
+    {
+      "name": "gravity",
+      "file": "simulation.mjs",
+      "semanticHash": "81917df0f6348f52b91b7212f99e6da310dba021bbcc389a6aa41f7e02d4aff1"
+    },
+    {
+      "name": "integrate",
+      "file": "simulation.mjs",
+      "semanticHash": "bdde31ebde2dd4e7b97742632100134d6847ee9e63713340cbd0332298fa6129"
+    },
+    {
+      "name": "trajectory",
+      "file": "simulation.mjs",
+      "semanticHash": "6a760d2ad81121908f11bae3b2ca7a93280a86f4a71808feb5e6c669a1a647d2"
+    },
+    {
+      "name": "capture",
+      "file": "simulation.mjs",
+      "semanticHash": "34ce737463bb1569ad61320521f39fb5adbd7b52500cdd0bb947d815a03fa091"
+    },
+    {
+      "name": "syncAggression",
+      "file": "interface.mjs",
+      "semanticHash": "2259026d6ae58e4f8c2122cf38c656e06fc012a33dd0603a7421838ed0cd8bd4"
+    },
+    {
+      "name": "step",
+      "file": "simulation.mjs",
+      "semanticHash": "24c9f76caeba3a3fe9ebc5241bfe13a894901fc476f8a301868278ce7bb9a620"
+    },
+    {
+      "name": "selectSoleOwnedPlanet",
+      "file": "simulation.mjs",
+      "semanticHash": "595f03229ae1b742830364d9c8ddc0206de6b8735cfc87796a2f12abd7b28911"
+    },
+    {
+      "name": "updateHUD",
+      "file": "interface.mjs",
+      "semanticHash": "63ecc2e4ecfea9742adf1ad649fc8634592ddf29384d25cf4810c03eb4d8acc3"
+    },
+    {
+      "name": "updateSystemButton",
+      "file": "interface.mjs",
+      "semanticHash": "cc69d8535bfbe9314acbcea69d2180a98d0786a745e2b26af58cc0c3aab4aad4"
+    },
+    {
+      "name": "startWarp",
+      "file": "orbital.mjs",
+      "semanticHash": "fd883ba81e30cae273b548fabaab54cd32dc870fec6be3fd5e743164673c64de"
+    },
+    {
+      "name": "launchWarp",
+      "file": "orbital.mjs",
+      "semanticHash": "1c29bbd5f56955bf33730e6a6583333396aea53848d847730a0f9f31ad69e792"
+    },
+    {
+      "name": "tickWarp",
+      "file": "orbital.mjs",
+      "semanticHash": "0a2b6da206085f4900241352231b8d70e56dae137627076fd008200400234230"
+    },
+    {
+      "name": "chaseSmooth",
+      "file": "render.mjs",
+      "semanticHash": "2a2976e30c4373ac440524b762ad04bd85a4a8e701851a1afbe0a5d1115a506a"
+    },
+    {
+      "name": "chaseView",
+      "file": "render.mjs",
+      "semanticHash": "82fdc3ecabccb2ff43e9450d7fc269d628b2d38a241fb9dc4bdc0898a9521bb3"
+    },
+    {
+      "name": "drawWarp",
+      "file": "render.mjs",
+      "semanticHash": "2297ad8520676cdc48321b3445625b00a176fab2b822e4c9fde9d5ba8cd90e11"
+    },
+    {
+      "name": "nextSystem",
+      "file": "orbital.mjs",
+      "semanticHash": "6d8c5cec4a6dc6322cca2c12cc6c9c41d12ea29260e834c0227ba98b921dcd97"
+    },
+    {
+      "name": "drawCosmosCached",
+      "file": "render.mjs",
+      "semanticHash": "10b26d5b1d5f044b164d552b0722e67c48454241790fef92da20ae9248b7af83"
+    },
+    {
+      "name": "drawCosmos",
+      "file": "render.mjs",
+      "semanticHash": "9fba9770d5b2abcf20cda22f8c1e8b524ac49ba81fd2002b56fb3348d671656e"
+    },
+    {
+      "name": "resetRenderFrame",
+      "file": "render.mjs",
+      "semanticHash": "b54ddb31ed5f344cfe52f6a10c4449c7558e2ab76b377d55b37032389cebcef3"
+    },
+    {
+      "name": "resistanceMark",
+      "file": "render.mjs",
+      "semanticHash": "691edcd7085a8de7a75c3724efdff57c6f84c232b30aacc086d35fe5721ce8ae"
+    },
+    {
+      "name": "cubePlanet",
+      "file": "render.mjs",
+      "semanticHash": "0c288cd233a869b36a9b420cdddd62dbb60b7a1ef88dccd378499ffb10e574ea"
+    },
+    {
+      "name": "squareAngle",
+      "file": "render.mjs",
+      "semanticHash": "819b953a48be5a1ee74a2c26fe91d7a916e006d0618ad2b4fb4e4ef1b163c229"
+    },
+    {
+      "name": "planetOutline",
+      "file": "render.mjs",
+      "semanticHash": "c2cf1f7014581d1dc7b33a05db662261bdd1bcb68d0fbde8bd22bfb7e0509b55"
+    },
+    {
+      "name": "drawCubePlanet",
+      "file": "render.mjs",
+      "semanticHash": "44fed82a05277488b500c5fa9979ccb58b54d9ee158f78e00c6c8dfc16d5a770"
+    },
+    {
+      "name": "paintSphere",
+      "file": "render.mjs",
+      "semanticHash": "50047d23bdc4406c2e626285fec41cabdd40bb970bdb54a2388d43566f120fe8"
+    },
+    {
+      "name": "galaxyBlend",
+      "file": "render.mjs",
+      "semanticHash": "384e714387c94001ec3d78126d5b99bce5d13598a3ca84bf370cb3341a890cf7"
+    },
+    {
+      "name": "galaxyProjection",
+      "file": "render.mjs",
+      "semanticHash": "3c4bccdc82d87478dc1a66f90cbc4c718dea3fc5ecd2d35ad202e813593fc7b1"
+    },
+    {
+      "name": "galaxyMapPoint",
+      "file": "render.mjs",
+      "semanticHash": "40c4b6d58a41deacb9f7897c219d41ce182acf1f64fb487e959be5d077f392ea"
+    },
+    {
+      "name": "drawGalaxySafe",
+      "file": "render.mjs",
+      "semanticHash": "99360943a46ec67ef68587394377c57bf39d18a527293048009c618a67520536"
+    },
+    {
+      "name": "reportOrbitRenderError",
+      "file": "render.mjs",
+      "semanticHash": "83e33b5d9cc00f6282c3067b803bab0ac8a55a85222d0d3df117f0d1dd32503a"
+    },
+    {
+      "name": "recoverLocalView",
+      "file": "render.mjs",
+      "semanticHash": "e6e6cd2d057484941a589cbd9222ecc06c333d6a1b09b757a34ef13fe5f626c7"
+    },
+    {
+      "name": "drawLayerTest",
+      "file": "render.mjs",
+      "semanticHash": "79a154f238393d02540b5a84ce773b23508d9955e5170d1a72c130b0aa475c26"
+    },
+    {
+      "name": "drawNebula",
+      "file": "render.mjs",
+      "semanticHash": "d56ac7ddbaeaaa56b242f311385b23ee3c8fb5a27d1cd1fa6f812928ba924540"
+    },
+    {
+      "name": "axialAngle",
+      "file": "render.mjs",
+      "semanticHash": "a55c79c67b78bf13c23410e86a2cf06d14c1d7c9043a6cb9aecda532f9122b73"
+    },
+    {
+      "name": "celestialSprite",
+      "file": "render.mjs",
+      "semanticHash": "9439523eb2f2d251f15c9912dea49bc55f03f4acb8d19e57135b8541bb1b3211"
+    },
+    {
+      "name": "celestialPlanet",
+      "file": "render.mjs",
+      "semanticHash": "53d76b91752e97abc8059eeb285ff8eb3f26e45033f8c60364c54b26115ec51a"
+    },
+    {
+      "name": "celestialStar",
+      "file": "render.mjs",
+      "semanticHash": "d82cea8b3b2fdfbf754938e34743ecab8dbe01f4be1b28ce36e3795543185508"
+    },
+    {
+      "name": "drawAsset",
+      "file": "render.mjs",
+      "semanticHash": "6aed88b6f71cd48d74524d5758c6ab66daab2285ef8a691c7972b2416c1b6bf5"
+    },
+    {
+      "name": "resourceAsset",
+      "file": "render.mjs",
+      "semanticHash": "ab1b802deee601a6a098c049bb4af857df6954bb4780b41e96c6e2bfabf0c240"
+    },
+    {
+      "name": "drawResourceAsset",
+      "file": "render.mjs",
+      "semanticHash": "2dda076136bea66100e80fce6bc33e344ef82ee99580fa0b276fc8065b2cf024"
+    },
+    {
+      "name": "drawFastOrbit",
+      "file": "render.mjs",
+      "semanticHash": "e118a61ba441058cbbe3fa4b9f27b8e10309979b8980f73934cc06ba7399977b"
+    },
+    {
+      "name": "draw",
+      "file": "render.mjs",
+      "semanticHash": "65324fabfe4826c37a04a8c274f417b20c94facaeb29f984d6c989c3ccd12cae"
+    },
+    {
+      "name": "drawVictoryScene",
+      "file": "render.mjs",
+      "semanticHash": "ae40177cda9bf7f81a79adcd8bca0576908df552dc2c0fd678d127ef3ba2e81c"
+    },
+    {
+      "name": "queueOrder",
+      "file": "simulation.mjs",
+      "semanticHash": "ee9965b3b7ccc787f5ae14bc0638fbc5a1f4f57a08b33583d9bed4f1aed9e995"
+    },
+    {
+      "name": "runOrders",
+      "file": "simulation.mjs",
+      "semanticHash": "be93c2e6f369505eff9ce8ec24c1b36978f703d23d1ea3c9881352bbc3b4655b"
+    },
+    {
+      "name": "setGameSpeed",
+      "file": "interface.mjs",
+      "semanticHash": "5fdf841275115a4efc78d8c8c2d45d4228546b8f8c76b737f5b50e748e7bcab1"
+    },
+    {
+      "name": "toggleSpeed",
+      "file": "interface.mjs",
+      "semanticHash": "a47b14da0d6ea3ceffe91e75b87d7e63353b191314bd8266252c6473ce6e7202"
+    },
+    {
+      "name": "frame",
+      "file": "scheduler.mjs",
+      "semanticHash": "4cfd2b22f1ec70d51c79aa4e175a7bed69457ac75a1f34ab990b1ce51d032673"
+    },
+    {
+      "name": "rawPoint",
+      "file": "input.mjs",
+      "semanticHash": "961e087afce01a3b89546f44a68d6e7d2cb33d5263a1315d24046aff8d74bb6e"
+    },
+    {
+      "name": "point",
+      "file": "input.mjs",
+      "semanticHash": "e432784b9cd813945e643b23b71733c7dcdd0a6c092df86eba944c169b11a060"
+    },
+    {
+      "name": "fingerMid",
+      "file": "input.mjs",
+      "semanticHash": "c119c2b0f39193a13e6fbbb59a053dd060d50de2b9fcf40919b41bf38a0e1218"
+    },
+    {
+      "name": "fingerDistance",
+      "file": "input.mjs",
+      "semanticHash": "468aadc264bda0f29c704d10641aac54cef0f9d543b65e0b816fb2d7d3fe6404"
+    },
+    {
+      "name": "pick",
+      "file": "input.mjs",
+      "semanticHash": "d5bc4226d01dc02dc589e38033ee27f3589ae46a255448122126fde475f3fd6b"
+    },
+    {
+      "name": "invasionHold",
+      "file": "input.mjs",
+      "semanticHash": "3d9b2451b7cf22baaad9c78290b243783086ea7ead5d1ba749ced4f01da99f4a"
+    },
+    {
+      "name": "legacyLocalNavigate",
+      "file": "input.mjs",
+      "semanticHash": "97a0d3c9faae93219fa0d727829f7ef2889f0722e5af6d12e88d10b2ee5a486e"
+    },
+    {
+      "name": "launchBeacon",
+      "file": "orbital.mjs",
+      "semanticHash": "2add08c8d10a0f8ea838acf1f078741434bb492e5889db210fc5f38a72fa1077"
+    },
+    {
+      "name": "tickBeaconProbes",
+      "file": "orbital.mjs",
+      "semanticHash": "bdb7a5d8ded55cfd3ebeaae4882171b28377484f8a678a2bf808698c68c0c073"
+    },
+    {
+      "name": "beaconObjects",
+      "file": "orbital.mjs",
+      "semanticHash": "d93624fee7d78338760039309fe6ecf963cecf3244bbaa1e582bf25f85e7d452"
+    },
+    {
+      "name": "beaconNavigate",
+      "file": "orbital.mjs",
+      "semanticHash": "3ac327b6da215506c5651e4c4b05d3b1956b6849317b56f7473e3a85b2733b6a"
+    },
+    {
+      "name": "radarRefresh",
+      "file": "interface.mjs",
+      "semanticHash": "39afdc2e211286967610c94274a4b6d22dfc3fd3b1cb0dccc0553182026f2e11"
+    },
+    {
+      "name": "setRadar",
+      "file": "interface.mjs",
+      "semanticHash": "2432fe74b90b878274784ce810c28ee0c34899e82121ec2131e6da42e787edb3"
+    },
+    {
+      "name": "drawBeaconOverlay",
+      "file": "render.mjs",
+      "semanticHash": "41a875fa7ce1af522a5ef94b5ad4c28e1ff0ca882bd07b2c9224fd731395d551"
+    },
+    {
+      "name": "quantumBegin",
+      "file": "simulation.mjs",
+      "semanticHash": "0003e5aa3d5da0de688d9a573f864ae10edf6e268af825b80dcd0026f60836d0"
+    },
+    {
+      "name": "quantumEnd",
+      "file": "simulation.mjs",
+      "semanticHash": "f27801b188bef64ff92d55b6e772826b446dbc4d832c04fb6afdeb60ac99043d"
+    },
+    {
+      "name": "tickQuantum",
+      "file": "simulation.mjs",
+      "semanticHash": "6bf4e1fd7b69fab8c23e30f7efc8100c9274ba4bcdde482a5ab909280d3f6a1f"
+    },
+    {
+      "name": "drawQuantum",
+      "file": "render.mjs",
+      "semanticHash": "7384d3045c151bc54481230c1c1aa6fd8a47bdd8b9e518fd9b9b89bbf33dc32c"
+    },
+    {
+      "name": "gamePress",
+      "file": "input.mjs",
+      "semanticHash": "90b677d5f3f7b956473de4fc2aa52aa9574611e5547110b34c9ca83b8f9e87b2"
+    },
+    {
+      "name": "endPointer",
+      "file": "input.mjs",
+      "semanticHash": "ecf95b1ddd0eadfc3512656d65f9b46dec5a53b14cfdffe04ad28b5626c0dd5a"
+    },
+    {
+      "name": "launchPhoton",
+      "file": "simulation.mjs",
+      "semanticHash": "7cd199110f1ae6e5a3209b2ba909998974ee815bebfebfda153957a3e3f5dc0b"
+    },
+    {
+      "name": "fireLaser",
+      "file": "simulation.mjs",
+      "semanticHash": "c43365b632865c664578dd7b413ad7cf62c1fafee55140c4764a4b7adf7ee38e"
+    },
+    {
+      "name": "engineeringReset",
+      "file": "simulation.mjs",
+      "semanticHash": "5537fc36d7b558bf69018f7da8f26234ba0c8994fbebf67187c196b0316c8900"
+    },
+    {
+      "name": "engineeringTap",
+      "file": "simulation.mjs",
+      "semanticHash": "a90e8504b1883e0a4cd26c4d6ed69670bb1e90aedc2d1dc1ce483188d82a06f8"
+    },
+    {
+      "name": "showEquipment",
+      "file": "interface.mjs",
+      "semanticHash": "72b2fe27d0a86131ed08c3f7adb304b4a31c80f5d5512736476d90bed2b7d68f"
+    },
+    {
+      "name": "stopConsole",
+      "file": "input.mjs",
+      "semanticHash": "f69202f1c0b2f071a951541f19ebed2a5bb9730497c37448f52ab5118094dfd0"
+    },
+    {
+      "name": "setIdeationStage",
+      "file": "interface.mjs",
+      "semanticHash": "48ba809a87374fdc4d870b1d224632abe712d8572c4bb45afb0a7684f6701049"
+    },
+    {
+      "name": "validateVisual",
+      "file": "interface.mjs",
+      "semanticHash": "c90c7b95a3c491f7db48e2e70b9d83a82343dee783377f48d8418e3b999f1dea"
+    },
+    {
+      "name": "setIdeationActive",
+      "file": "interface.mjs",
+      "semanticHash": "47f23924342473e3bdb0f08dc604dd2923a8ca31f760bd703b8308a6b721280e"
+    },
+    {
+      "name": "refreshVisual",
+      "file": "interface.mjs",
+      "semanticHash": "04f3397145d3fa2aa493ad6ecdc1b116d0fcafeb6ecd57bd271ccfa104dbee51"
+    },
+    {
+      "name": "validSegments",
+      "file": "audio.mjs",
+      "semanticHash": "d8549e87af463baddc9eeba3f1a5419e9db81ac9bd6c5bccd2f4fae0c1650f75"
+    },
+    {
+      "name": "currentLabSegment",
+      "file": "audio.mjs",
+      "semanticHash": "2b6130f07f422ff7a5154f1a8d96e4661cf88419a228306c1caaed6fcaf6ffce"
+    },
+    {
+      "name": "refreshSegmentControls",
+      "file": "audio.mjs",
+      "semanticHash": "a7cf48e4a50a673fb84da7c18ed07573470a6900a592a0daa7ea555db762458c"
+    },
+    {
+      "name": "validTracks",
+      "file": "audio.mjs",
+      "semanticHash": "226c2362c92eaef9c94e2a6863903a4e0e8076d0152c0b64f8f57a07df30aa6b"
+    },
+    {
+      "name": "anyTracks",
+      "file": "audio.mjs",
+      "semanticHash": "f262b9cdbd4312bafdc533c116ae6c32214bd6f809de146328008178df5eecb4"
+    },
+    {
+      "name": "seekLab",
+      "file": "audio.mjs",
+      "semanticHash": "803b1369ab6fd21f2268182220868ece61aef304d4246c5e725f73564bb05117"
+    },
+    {
+      "name": "validateSoundSettings",
+      "file": "audio.mjs",
+      "semanticHash": "33c00ff40142641a5e174330854917d606d2df7dcdc2c52970ac71e847d5471e"
+    },
+    {
+      "name": "readSoundVersions",
+      "file": "audio.mjs",
+      "semanticHash": "dff6ab3c7a323091c3f44f28ece465484e6b5ced0a9592458b0fceb3521092c6"
+    },
+    {
+      "name": "persistSoundVersions",
+      "file": "audio.mjs",
+      "semanticHash": "944b913695bdc31cf8241f60583ce1e3871182f0667e06d7e37c1608dc828b61"
+    },
+    {
+      "name": "worldState",
+      "file": "audio.mjs",
+      "semanticHash": "0d200e6bf095fe250120fd052d762ba90d07a917ac37520329f25b5d0d39873b"
+    },
+    {
+      "name": "dramaticPhase",
+      "file": "audio.mjs",
+      "semanticHash": "4529d26380cf022f583d43fb113865965344fbd0e527fd6d2ba25bafb4061636"
+    },
+    {
+      "name": "modeNote",
+      "file": "audio.mjs",
+      "semanticHash": "514cfb7a87ad23736e6eafc544025abbbc557cd784f817629c942b9e76c6879d"
+    },
+    {
+      "name": "conquestStage",
+      "file": "audio.mjs",
+      "semanticHash": "0297f96730e7d4bae66c295dc2f865dbfc1aa4a280d11165d74d8bf1879e1e2f"
+    },
+    {
+      "name": "playCapture",
+      "file": "audio.mjs",
+      "semanticHash": "ed374edf6db4ced7bb4a2563968eb29af64f1d1addcf95d5dfb3a6bde40e1b99"
+    },
+    {
+      "name": "playSupernovaExplosion",
+      "file": "audio.mjs",
+      "semanticHash": "36977a84e6507f59514770fd963db4fb1770ed4614d64dc1d996de11996bbba0"
+    },
+    {
+      "name": "playVictory",
+      "file": "audio.mjs",
+      "semanticHash": "3bf3fac69d262424c49672ba8a0c55147a76991a93e0c63656bc2b2031ab5121"
+    },
+    {
+      "name": "hz",
+      "file": "audio.mjs",
+      "semanticHash": "070d55dd546c0a996aa9007fd12437155fb43ef5f19433b67bb703b79c996105"
+    },
+    {
+      "name": "note",
+      "file": "audio.mjs",
+      "semanticHash": "08b6fa9daa5c3183b2c123caac173836ebd8bbed0a27b626a3dabec8e8d01ac5"
+    },
+    {
+      "name": "bassPulse",
+      "file": "audio.mjs",
+      "semanticHash": "716ec079c40b86fa3da8b37108463e28ba9e2ff60dd0297412d4f2c03148fd29"
+    },
+    {
+      "name": "drone",
+      "file": "audio.mjs",
+      "semanticHash": "bea5bbbdd4219086b5909f170a8153c1ab42d6e4a1e1d6ff6cde919d3bacd99a"
+    },
+    {
+      "name": "createDrums",
+      "file": "audio.mjs",
+      "semanticHash": "de1914f7a4661d22146dd595880943bb5378825d244890dbf15f6e2fbaa37dfa"
+    },
+    {
+      "name": "drum",
+      "file": "audio.mjs",
+      "semanticHash": "fce6159fe38393b33b928d76600e1cd4d5b976bb0afd5a629d2cbd3affd59995"
+    },
+    {
+      "name": "cosmicPluck",
+      "file": "audio.mjs",
+      "semanticHash": "c0905a9fcdd8ac44b48a01cc95371f607b039230ffab6f258c512db06aa00eea"
+    },
+    {
+      "name": "wobbleBass",
+      "file": "audio.mjs",
+      "semanticHash": "e1fd83b9c970a34032501895f58cbe2f36a9fa7cddcfbd250737da759a2743be"
+    },
+    {
+      "name": "tranceRiser",
+      "file": "audio.mjs",
+      "semanticHash": "569ed3b0a2ca3605516e78fa93ed5974769f5316cc85c30b51d94230ec2fe741"
+    },
+    {
+      "name": "raveStab",
+      "file": "audio.mjs",
+      "semanticHash": "e4810b10c00250cfce6518969bd111b018447c5fa7007303ecbd5364d5e018c7"
+    },
+    {
+      "name": "psyRoll",
+      "file": "audio.mjs",
+      "semanticHash": "dc5a7a3a64899c97bdc8ba29bac3cbb22336678f4a7278f0c23237026ab3a24a"
+    },
+    {
+      "name": "spaceShimmer",
+      "file": "audio.mjs",
+      "semanticHash": "b3cbe15d986706c9ab0a02eb3fa6290d223ff912b01a06bd5e1172ccdf455f98"
+    },
+    {
+      "name": "scoreState",
+      "file": "audio.mjs",
+      "semanticHash": "8a1cacd4790517f97dc8671be2a0de0d892f030cc5993cc5627cabeec783250a"
+    },
+    {
+      "name": "playClip",
+      "file": "audio.mjs",
+      "semanticHash": "6d45d1976b6f5240924aa0f7e9411bf0416ab3311e3b04ce838f6c00054c68a3"
+    },
+    {
+      "name": "inferredGameClips",
+      "file": "audio.mjs",
+      "semanticHash": "227e6b632b95dd0126e2dde66544ef8df5652896a6cf1fcc9e1d18801de68265"
+    },
+    {
+      "name": "queueMusicAchievement",
+      "file": "audio.mjs",
+      "semanticHash": "b36fc9f0fe15c11048dd1936d1702b66a32033c4237eba76bb33b5005bfe1f2e"
+    },
+    {
+      "name": "resetMusicProgression",
+      "file": "audio.mjs",
+      "semanticHash": "d37d309a3839aab2df534f49b1e89b8d3a3d6f13b7e521cb8d40022b6342b3c8"
+    },
+    {
+      "name": "initScoreDecks",
+      "file": "audio.mjs",
+      "semanticHash": "08b348db93c90003f27cb18a725f54f6a6277e53833c4f5a2825b69ff5b5bcb6"
+    },
+    {
+      "name": "startScoreDeck",
+      "file": "audio.mjs",
+      "semanticHash": "e11c12fd7cb7c2d769d49a9be0a4d6cfb04e7c00e9acb5dbcc1da4eb40966d11"
+    },
+    {
+      "name": "updateScoreDecks",
+      "file": "audio.mjs",
+      "semanticHash": "715221c626482da93b324fb842cf9db336d76cbcdd788772f1a3c8bfa431349f"
+    },
+    {
+      "name": "trackScoreOwnership",
+      "file": "audio.mjs",
+      "semanticHash": "d75b9ecab8d9e17d603ee1db67f16adc306f8ffb3e73b0bb451bdf223ec18da5"
+    },
+    {
+      "name": "scheduleGameComposition",
+      "file": "audio.mjs",
+      "semanticHash": "19875d997936f54af33a1d4ac2ff6893f990c75965b4848e2434a0ef708a1352"
+    },
+    {
+      "name": "scheduleBeat",
+      "file": "audio.mjs",
+      "semanticHash": "fb5fcfdb674f9292abde8e90eb43d31bfa9e11d5132818c3ae4b7295178e190a"
+    },
+    {
+      "name": "applySegmentDistortion",
+      "file": "audio.mjs",
+      "semanticHash": "88375c7f355079d486e2dad72c8e916bace52d17607106653ef1aae8a20bef18"
+    },
+    {
+      "name": "safeScheduleMusic",
+      "file": "audio.mjs",
+      "semanticHash": "bad09741c704442a6428ed2ed268735059290c00fe75544cce1021b305ebb1f0"
+    },
+    {
+      "name": "scheduleMusic",
+      "file": "audio.mjs",
+      "semanticHash": "024dbd07314cc454757a86c1ebfdc0649aead2f4041fc35e62e1dc0ac8958eac"
+    },
+    {
+      "name": "recoverMusic",
+      "file": "audio.mjs",
+      "semanticHash": "e20dc4cf953585e2f825e22ca78a57bb7f1d8738fb6c57625d21effb2b524f4e"
+    },
+    {
+      "name": "toggleMusic",
+      "file": "audio.mjs",
+      "semanticHash": "6d53d8ee69a1672af5ef35b2d88d0f785ef7bf4943d172d50ab8d9bf43543479"
+    },
+    {
+      "name": "labNotify",
+      "file": "interface.mjs",
+      "semanticHash": "41725344ab081b9463dfd9afedb45899a65185d61d6323dd5b1388e9cf69fda4"
+    },
+    {
+      "name": "labRefresh",
+      "file": "interface.mjs",
+      "semanticHash": "1a1acf7c102d446c135788d10c9f9243594d5dfbae1cd1407ec7cc66d796ccd3"
+    },
+    {
+      "name": "labListVersions",
+      "file": "interface.mjs",
+      "semanticHash": "6e70e755361526f5a7e9519df8f5d3c24bdfe7bfac939b511167213ef132790d"
+    },
+    {
+      "name": "labOpen",
+      "file": "interface.mjs",
+      "semanticHash": "f9e89304c65fc018e14a0f131acf42a6ccf94e09d203dbc63afc68791891bc16"
+    },
+    {
+      "name": "updateSongPlayhead",
+      "file": "interface.mjs",
+      "semanticHash": "5af920b0de0ccd3d9e840ea0e81457c92a9b5d45a728f219b38e70a98a9663a7"
+    },
+    {
+      "name": "previewLabSound",
+      "file": "interface.mjs",
+      "semanticHash": "54dacbb64af1ee8da409063b69f3a50b25483972980fed9e2e1da34826db2806"
+    },
+    {
+      "name": "renderClips",
+      "file": "interface.mjs",
+      "semanticHash": "340db4169f9d66aec997d19b0770d66d81f0909828e411b3dffa4d84c4c2d323"
+    },
+    {
+      "name": "saveOrbit",
+      "file": "persistence.mjs",
+      "semanticHash": "4b944d69aa5676e4bcecb601968240328196fca5dd896923c83dc22833b54ed7"
+    },
+    {
+      "name": "restoreOrbit",
+      "file": "persistence.mjs",
+      "semanticHash": "a3c9919dbdf3fa21eb6c9010c837c47feae3cec411c44e95291dd99c31856199"
+    },
+    {
+      "name": "chooseDifficulty",
+      "file": "interface.mjs",
+      "semanticHash": "4ab5b4a93090da574eaed7f4ef969d693445f227c8cb3e3bde305a994f02f81e"
+    },
+    {
+      "name": "academyShow",
+      "file": "interface.mjs",
+      "semanticHash": "c2f948205d0f38dc47610a48c6055ff1bee013f72083f97b819c07539aacb10d"
+    },
+    {
+      "name": "academyStart",
+      "file": "interface.mjs",
+      "semanticHash": "cd51447ae950a7954557242b6ba29a04b00ac55b3de7f338501fb79b71fd3eb1"
+    },
+    {
+      "name": "openWorkshop",
+      "file": "interface.mjs",
+      "semanticHash": "6c74bdd2b8f180f04068b22fa6eb054f1dadacd63f83999ac06abbb1350b22ac"
+    }
+  ]
+}

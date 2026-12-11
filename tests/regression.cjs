@@ -55,6 +55,7 @@ async function settleRover(){
   await page.locator('#integratedMission iframe').waitFor({state:'attached'});
   assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
  });
+ await check('architectural ownership and module boundaries',async()=>{await require('./architecture-browser.cjs')(page);});
  await check('campaign autosave and warm restoration preserve progress',async()=>{
   await reset();await page.locator('#pausePlay').click();
   const expected=await page.evaluate(()=>{

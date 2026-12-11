@@ -43,6 +43,7 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
           cp surface3d.js www/surface3d.js
+          cp -R src www/src
           if [ -d assets ]; then cp -R assets www/assets; fi
           cat > package.json <<'EOF'
           {

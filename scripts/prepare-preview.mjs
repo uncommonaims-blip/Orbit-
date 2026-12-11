@@ -5,7 +5,7 @@ const destination=process.argv[2]||'_site';
 if(!path.resolve(destination).startsWith(process.cwd()+path.sep))throw Error('Preview destination must be inside this checkout');
 fs.rmSync(destination,{recursive:true,force:true});
 fs.mkdirSync(destination,{recursive:true});
-for(const name of ['index.html','surface3d.js','assets'])fs.cpSync(name,path.join(destination,name),{recursive:true});
+for(const name of ['index.html','surface3d.js','assets','src'])fs.cpSync(name,path.join(destination,name),{recursive:true});
 const shim='<script>'+fs.readFileSync('scripts/preview-storage.js','utf8')+'</script>';
 function visit(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
  const file=path.join(dir,entry.name);
