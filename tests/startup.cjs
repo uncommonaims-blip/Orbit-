@@ -8,11 +8,12 @@ const out=process.env.ORBIT_RESULTS||'test-results';
  const browser=await chromium.launch({executablePath:process.env.ORBIT_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/141.0.0.0 Mobile Safari/537.36'});
  await context.tracing.start({screenshots:true,snapshots:true,sources:true});
- const page=await context.newPage(),errors=[];let startup;
+ const page=await context.newPage(),errors=[],failedRequests=[];let startup;
  const report={status:'running',phase:'constrained startup',cpuThrottle:4,deviceScaleFactor:2,hiddenPollingMs:60000,initialViewport:'portrait',errors};
  fs.mkdirSync(out,{recursive:true});
  try{
- page.on('pageerror',e=>errors.push(e.message));
+ page.on('pageerror',e=>errors.push({message:e.message,stack:e.stack,at:Date.now()}));
+ page.on('requestfailed',request=>failedRequests.push({url:request.url(),error:request.failure()?.errorText,at:Date.now()}));
  await context.addInitScript(()=>{
   if(!location.pathname.endsWith('R77_rapier_lab.html')){
    window.startupMessages=[];window.startupGaps=[];let last=performance.now();
@@ -51,6 +52,8 @@ const out=process.env.ORBIT_RESULTS||'test-results';
  await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
  // Hold the request instead of rejecting it, so only the real parent watchdog can recover.
  await page.route('**/R77_geometry_v25_meshopt.glb',()=>{});
+ const watchdogStart=Date.now();
+ const canceledModel=page.waitForEvent('requestfailed',{predicate:r=>r.url().endsWith('/R77_geometry_v25_meshopt.glb'),timeout:110000});
  await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#orbitStart').click();
  await page.evaluate(()=>{selectedPlanet=planets.find(p=>p.owner==='player');rivalAggression=0;});
@@ -60,17 +63,27 @@ const out=process.env.ORBIT_RESULTS||'test-results';
  await page.locator('#pausePlay').click();assert.equal(await page.evaluate(()=>gamePaused),false);
  await page.locator('#pausePlay').click();assert.equal(await page.evaluate(()=>gamePaused),true);
  await page.waitForFunction(()=>document.querySelector('#integratedMission iframe')?.getAttribute('src')==='about:blank',{},{timeout:100000});
+ const watchdogMs=Date.now()-watchdogStart;assert.ok(watchdogMs>=89000,'recovery came from the real 90-second watchdog');
+ const aborted=await canceledModel;assert.match(aborted.failure().errorText,/ERR_ABORTED/,'watchdog unload cancels the held model request');
+ report.watchdogMs=watchdogMs;
  assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
  assert.match(await page.locator('#landingNotice').textContent(),/R-77 unavailable.*strategic session preserved/);
  assert.equal(await page.locator('#integratedMission iframe').getAttribute('src'),'about:blank');
  assert.equal(await page.evaluate(()=>gamePaused),true,'watchdog preserves the current strategic pause');
  const t=await page.evaluate(()=>elapsed);await page.locator('#pausePlay').click();
  await page.waitForFunction(t=>elapsed>t,t);
- assert.deepEqual(errors,[]);
+ await page.waitForTimeout(250);
+ // Unloading a frame may surface the deliberately cancelled fetch as a page error.
+ // Attribute it to this exact aborted request, module and watchdog time window.
+ const injected=errors.filter(e=>e.message==='Failed to fetch'&&e.stack?.includes('R77_rapier_lab.html')&&e.at>=watchdogStart+89000);
+ assert.ok(injected.length<=1,'at most the deliberately aborted model fetch is expected');
+ assert.deepEqual(errors.filter(e=>!injected.includes(e)),[],'no unrelated runtime errors');
+ report.expectedInjectedErrors=injected;report.failedRequests=failedRequests;
+
  console.log('PASS real 90-second startup watchdog clears queued deployment and preserves playable strategy');
  report.status='passed';
  }catch(e){
-  report.status='failed';report.error=e.stack;
+  report.status='failed';report.error=e.stack;console.error('Startup runtime evidence',JSON.stringify({errors,failedRequests}));
   await page.screenshot({path:out+'/mobile-startup-failure.png'}).catch(()=>{});
   fs.writeFileSync(out+'/mobile-startup-failure.html',await page.content().catch(()=>''));
   throw e;
