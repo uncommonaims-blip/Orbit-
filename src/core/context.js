@@ -1,4 +1,4 @@
-import { createCampaign } from "./campaign.mjs";
+import { createCampaign } from "./campaign.js";
 
 /** Explicit owner objects replace the former root lexical state. */
 export function createContext(manifest) {

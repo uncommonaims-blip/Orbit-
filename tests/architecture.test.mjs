@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createContext } from '../src/core/context.mjs';
-import { bindings } from '../src/core/bindings.mjs';
+import { createContext } from '../src/core/context.js';
+import { bindings } from '../src/core/bindings.js';
 
 const make = () => createContext([
   {name:'planets',owner:'campaign',key:'planets',kind:'let'},

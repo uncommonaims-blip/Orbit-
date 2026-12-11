@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {CAMPAIGN_KEY as K,BACKUP_KEY as B,DAMAGED_KEY as D,decodeCampaignV1,encodeCampaignV1,createCampaignRepository} from '../src/core/campaign-persistence.mjs';
+import {CAMPAIGN_KEY as K,BACKUP_KEY as B,DAMAGED_KEY as D,decodeCampaignV1,encodeCampaignV1,createCampaignRepository} from '../src/core/campaign-persistence.js';
 const raw=fs.readFileSync(new URL('./fixtures/campaign-v1.json',import.meta.url),'utf8'),fixture=JSON.parse(raw);
 function memory(seed={}) {const data=new Map(Object.entries(seed));return {data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};}
 

@@ -6,10 +6,16 @@ Baseline: `3a60170dfea0a670117faabc8d42d269452b399d`. Work is isolated in draft 
 | --- | --- | --- | --- |
 | Architecture plan before implementation | `1cd14ebf7facc4e2a1dc83196a3b9bf04d531df3` | STAGE_2_PLAN.md | Established |
 | Campaign ownership and strategic extraction | `b235f30c6842bafc16b38c7fb59b782be30ec0e9` | [CI run 66](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48824566976), desktop/mobile/aggregate PASS; 226 function bodies and 486 ordered initialization statements verified equivalent | PASS |
-| Compatible persistence and recovery | Next increment | 24 local architectural/contract tests; fresh-context browser compatibility/recovery cases added | Pending full CI |
+| Compatible persistence and recovery | `58cb4fae30eece551ba816003d355e75c87704ec` | [CI run 68](https://github.com/uncommonaims-blip/Orbit-/actions/runs/48829036152), desktop/mobile/aggregate PASS; 24 contracts and real legacy/autosave/recovery browser cases | PASS |
 
 The extraction proof is a checkpoint for increment 1, not a claim that later intentional architectural changes are identical source transformations. All original gameplay assertions remain required.
 
 The persistence wire key and format stay `orbit.campaign.v1`. Backup is `orbit.campaign.v1.backup`; an unrecoverable original is protected from autosave and archived to `orbit.campaign.v1.damaged` only after an explicit existing new-campaign/restart command. Preview storage isolation applies to these keys through the existing shim. Valid legacy data, zero charges, beacon-name pairs, nested planet metadata and opaque top-level metadata are preserved. The view still homes after restoration, matching baseline behavior.
 
 Remaining: common module protocol/lifecycle/audio ownership, final boundary completion, immutable module packaging/cache coherence, full documentation and architectural tests, both 30-minute final endurance runs, isolated hosted Preview verification, physical Android acceptance and explicit owner release approval. Stage 2 is not yet complete. Stage 3 has not started.
+
+## Revision-coherent packaging increment
+
+Native browser modules use `.js`, with a dependency-free scoped `src/package.json` declaring module type for Node contract tests. One site packager supplies Preview, Pages and Android web assets. It assigns every local module a filename containing the exact source SHA, rewrites local static/dynamic imports and HTML entries to the same revision, injects a build identity, and emits a digest manifest. Raw compatibility sources remain available. Pinned external libraries are unchanged. A new revision requires a fresh prepared directory; missing local dependencies and changed prepared files fail packaging. The Preview storage bootstrap is explicitly marked and all original storage-isolation assertions remain required.
+
+The execution workspace disconnected after the persistence checkpoint. All verified code is committed. Development continues through isolated GitHub commits and read-only CI validation; production remains at the verified Stage 1 baseline. No new service, runtime dependency or credential is introduced.

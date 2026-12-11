@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
-const required=['index.html','src/bootstrap.mjs','surface3d.js','assets/R77_rapier_lab.html','assets/music/1.1-emergence.mp3','assets/R77_geometry_v25_meshopt.glb'];
+const required=['index.html','src/bootstrap.js','surface3d.js','assets/R77_rapier_lab.html','assets/music/1.1-emergence.mp3','assets/R77_geometry_v25_meshopt.glb'];
 for(const f of required) if(!fs.statSync(f).size) throw Error('Empty '+f);
 for(const f of ['index.html','assets/R77_rapier_lab.html']){
  const html=fs.readFileSync(f,'utf8');

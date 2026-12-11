@@ -1,4 +1,4 @@
-import { createCampaignRepository } from "../core/campaign-persistence.mjs";
+import { createCampaignRepository } from "../core/campaign-persistence.js";
 
 /** Explicit projection/rehydration of the legacy wire format onto the campaign owner. */
 export function install(app) {

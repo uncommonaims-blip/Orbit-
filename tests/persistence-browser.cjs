@@ -13,7 +13,7 @@ module.exports=async function persistenceBrowser({browser,base,mobile,out}){
    // Seed after the real Preview shim, before module initialization. Never touch a user's browser storage.
    await page.route(base,async route=>{
     const response=await route.fetch();let html=await response.text();
-    const entry=/<script\b[^>]*src=["'][^"']*\/bootstrap(?:\.[a-f0-9]{40})?\.mjs[^"']*["'][^>]*>/;
+    const entry=/<script\b[^>]*src=["'][^"']*\/bootstrap(?:\.[a-f0-9]{40})?\.(?:mjs|js)[^"']*["'][^>]*>/;
     assert.match(html,entry,'bootstrap entry exists');
     const script='for(const [key,value]of '+JSON.stringify(Object.entries(seed)).replace(/</g,'\\u003c')+')localStorage.setItem(key,value);';
     html=html.replace(entry,tag=>'<script>'+script+'</script>'+tag);await route.fulfill({response,body:html});
