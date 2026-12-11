@@ -1,0 +1,24 @@
+name: Stage 2 architectural analysis
+on:
+  push:
+    branches: [tools/stage-2-analysis]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/tools/stage-2-analysis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned analysis tools outside the application
+        run: npm install --prefix /tmp/orbit-analysis --no-save --package-lock=false --ignore-scripts acorn@8.15.0 acorn-walk@8.3.4 eslint-scope@8.4.0 prettier@3.6.2
+      - name: Audit module bindings without executing gameplay or writing the repository
+        env:
+          NODE_PATH: /tmp/orbit-analysis/node_modules
+        run: node scripts/stage2-analysis.cjs
