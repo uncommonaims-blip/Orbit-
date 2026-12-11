@@ -234,7 +234,7 @@ async function settleRover(){
   const probe=await context.newPage();const injectedErrors=[];
   probe.on('pageerror',e=>injectedErrors.push(e.message));
   await probe.route('**/R77_rapier_lab.html?*',async route=>{
-   const response=await route.fetch();const html=(await response.text()).replace('let RAPIER;',"throw new Error('Injected physics startup failure');let RAPIER;");
+   const response=await route.fetch();const html=(await response.text()).replace('const roverContext = await bootRover();',"throw new Error('Injected physics startup failure');const roverContext = await bootRover();");
    await route.fulfill({response,body:html});
   },{times:1});
   await probe.goto(base,{waitUntil:'domcontentloaded'});await probe.locator('#orbitStart').click();

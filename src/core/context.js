@@ -1,13 +1,13 @@
 import { createCampaign } from "./campaign.js";
 
 /** Explicit owner objects replace the former root lexical state. */
-export function createContext(manifest) {
+export function createContext(manifest, { campaignAuthority = true } = {}) {
   const bindings = new Map();
-  const campaignStore = createCampaign(
+  const campaignStore = campaignAuthority ? createCampaign(
     manifest.filter((v) => v.owner === "campaign").map((v) => v.key),
-  );
+  ) : null;
   const app = { ready: false, failure: null, campaignStore };
-  Object.defineProperty(app, "campaign", {
+  if (campaignAuthority) Object.defineProperty(app, "campaign", {
     value: campaignStore.state,
     enumerable: true,
   });
@@ -75,7 +75,7 @@ export function createContext(manifest) {
       )
         throw new TypeError("Missing module function: " + binding.name);
     }
-    Object.seal(app.campaign);
+    if (campaignAuthority) Object.seal(app.campaign);
     app.ready = true;
   };
   return app;
