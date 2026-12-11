@@ -10,7 +10,16 @@ permissions:
   contents: write
 
 jobs:
+  validation:
+    uses: ./.github/workflows/validate.yml
+    permissions:
+      contents: read
+  soak:
+    uses: ./.github/workflows/soak.yml
+    permissions:
+      contents: read
   android:
+    needs: [validation, soak]
     name: Build installable Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -33,6 +42,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cp surface3d.js www/surface3d.js
           if [ -d assets ]; then cp -R assets www/assets; fi
           cat > package.json <<'EOF'
           {

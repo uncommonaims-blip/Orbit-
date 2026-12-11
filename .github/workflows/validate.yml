@@ -4,11 +4,18 @@ on:
   push:
     branches: ['draft/**']
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
-  validate:
+  regression:
+    name: regression (${{ matrix.profile }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,13 +23,42 @@ jobs:
           node-version: '22'
       - run: node scripts/validate.mjs
       - run: node --input-type=module --check < surface3d.js
-      - name: Browser regression smoke tests
+      - name: Install pinned browser tooling
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
+      - name: Browser regression tests
+        env:
+          ORBIT_PROFILE: ${{ matrix.profile }}
+        run: |
           python3 -m http.server 8765 > /tmp/orbit-http.log 2>&1 &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
           node tests/smoke.cjs
+          node tests/regression.cjs
+          if [ "$ORBIT_PROFILE" = mobile ]; then node tests/startup.cjs; fi
+      - name: Prepare and verify preview isolation
+        if: matrix.profile == 'desktop'
+        run: |
+          node scripts/prepare-preview.mjs
+          node tests/storage-isolation.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-${{ matrix.profile }}
+          path: test-results/
+          if-no-files-found: error
+          retention-days: 14
+  validate:
+    if: always()
+    needs: regression
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require both regression profiles
+        env:
+          RESULT: ${{ needs.regression.result }}
+        run: test "$RESULT" = success
+      - uses: actions/checkout@v4
       - uses: actions/upload-artifact@v4
         with:
           name: orbit-preview
@@ -30,4 +66,5 @@ jobs:
             index.html
             surface3d.js
             assets/
+          if-no-files-found: error
           retention-days: 7

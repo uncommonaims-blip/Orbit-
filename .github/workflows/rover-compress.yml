@@ -5,7 +5,7 @@ on:
       - '.github/workflows/rover-compress.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   compress:
     runs-on: ubuntu-latest
@@ -37,21 +37,10 @@ jobs:
           console.log('Bytes',fs.statSync(src).size,fs.statSync(dst).size);
           EOF
           node compress-rover.mjs
-      - name: Commit compressed model and loader
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          p=Path('assets/R77_rapier_lab.html')
-          s=p.read_text()
-          assert 'v6.46' in s
-          s=s.replace('R77_geometry_v25.glb','R77_geometry_v25_meshopt.glb')
-          s=s.replace("import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';","import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';")
-          s=s.replace('new GLTFLoader().parseAsync','new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync')
-          s=s.replace('v6.46','v6.47').replace('WORLD LAB 6.46','WORLD LAB 6.47')
-          p.write_text(s)
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/R77_geometry_v25_meshopt.glb assets/R77_rapier_lab.html
-          git commit -m 'v6.47: compressed rover model and meshopt decoder'
-          git push
+      - name: Upload candidate for review on an isolated branch
+        uses: actions/upload-artifact@v4
+        with:
+          name: r77-compressed-candidate
+          path: assets/R77_geometry_v25_meshopt.glb
+          if-no-files-found: error
+          retention-days: 14

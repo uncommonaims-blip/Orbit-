@@ -1,0 +1,53 @@
+name: Orbit 30-minute release soak
+on:
+  push:
+    branches: [draft/step-1-regression-complete]
+    paths:
+      - index.html
+      - surface3d.js
+      - assets/**
+      - scripts/preview-storage.js
+      - scripts/prepare-preview.mjs
+      - tests/soak.cjs
+      - .github/workflows/soak.yml
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: soak-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  soak:
+    name: soak (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Exercise uninterrupted 30-minute session
+        env:
+          ORBIT_PROFILE: ${{ matrix.profile }}
+          ORBIT_SOAK_SECONDS: '1800'
+        run: |
+          node scripts/prepare-preview.mjs
+          python3 -m http.server 8765 --directory _site > /tmp/orbit-http.log 2>&1 &
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          node tests/soak.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soak-${{ matrix.profile }}
+          path: test-results/soak/
+          if-no-files-found: error
+          retention-days: 14
