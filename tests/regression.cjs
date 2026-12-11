@@ -249,6 +249,7 @@ async function settleRover(){
   await probe.close();
  });
  await check('session protocol, audio ownership and module disposal',async()=>{await require('./module-contracts-browser.cjs')({context,base});});
+ await check('existing standalone cinematic trailer retains complete playback',async()=>{await require('./cinematic-browser.cjs')({browser,base,mobile});});
  await check('legacy save compatibility, backup recovery and protected autosave',async()=>{await require('./persistence-browser.cjs')({browser,base,mobile,out});});
  await check('browser runtime has no unexpected uncaught errors',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);});
 })().catch(async e=>{

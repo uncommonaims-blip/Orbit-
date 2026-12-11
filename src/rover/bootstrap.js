@@ -38,7 +38,7 @@ export async function bootRover() {
   const app = createContext(bindings, { campaignAuthority: false });
   app.buildRevision = globalThis.OrbitBuildRevision || "development";
   window.OrbitRover = app;
-  app.services = {scope:new ResourceScope(), audio:new AudioCoordinator({embedded:!!window.OrbitModule?.embedded})};
+  app.services = {scope:new ResourceScope(), audio:new AudioCoordinator({embedded:!!window.OrbitModule?.embedded}), visible:() => !document.hidden};
   app.services.audio.track = app.services.audio.track.bind(app.services.audio);
   app.lifecycle = new ModuleLifecycle({
     initialize: async ({signal}) => {

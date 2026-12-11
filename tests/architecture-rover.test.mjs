@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { createContext } from "../src/core/context.js";
 import { bindings } from "../src/rover/bindings.js";
 test("R77 has explicit owners and no second campaign authority", () => {
-  assert.equal(bindings.length, 485); assert.equal(new Set(bindings.map(b=>b.name)).size,485);
+  assert.equal(bindings.length, 486); assert.equal(new Set(bindings.map(b=>b.name)).size,486);
   const app=createContext(bindings,{campaignAuthority:false});
   assert.equal(app.campaignStore,null); assert.equal(Object.hasOwn(app,"campaign"),false);
   const b=bindings.find(b=>b.name==="physics"); assert.equal(b.owner,"physics");

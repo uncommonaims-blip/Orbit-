@@ -2908,5 +2908,11 @@ export const bindings = [
     "owner": "cinematic",
     "key": "demoStart",
     "kind": "const"
+  },
+  {
+    "name": "demoTarget",
+    "owner": "cinematic",
+    "key": "demoTarget",
+    "kind": "let"
   }
 ];

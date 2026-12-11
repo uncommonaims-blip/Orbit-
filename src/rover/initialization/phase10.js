@@ -23,6 +23,7 @@ roverContext.cinematic.demoUI.id='demoUI';
 roverContext.cinematic.demoUI.innerHTML='<div id="demoTitle"></div><div id="demoSub"></div><button id="demoExit">TAKE CONTROL</button><div id="demoProgress"></div>';
 document.body.append(roverContext.cinematic.demoUI);
 document.querySelector('#demoExit').onclick=roverContext.cinematic.demoStop;
+roverContext.initializeBinding("demoTarget", null);
 roverContext.initializeBinding("demoPhase", 0);
 roverContext.initializeBinding("demoThrottle", 0);
 roverContext.initializeBinding("demoSteer", 0);
