@@ -133,8 +133,15 @@ async function settleRover(){
   await input.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:40,y:150,id:41},{x:140,y:150,id:42}]});
   await input.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:40,y:150,id:41},{x:240,y:150,id:42}]});
   await input.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await input.detach();
   assert.ok(await page.evaluate(()=>cameraZoom>1));
+  await page.locator('#homeControl').click();
+  await page.locator('#pausePlay').click();await page.evaluate(()=>{resources=[];});
+  await input.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:20,y:180,id:43}]});
+  await page.waitForTimeout(350); // Existing 300 ms hold threshold for blank-space pan.
+  await input.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:80,y:220,id:43}]});
+  await input.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.ok(await page.evaluate(()=>Math.hypot(cameraX,cameraY)>20),'one-finger hold pans camera');
+  await input.detach();
   await page.locator('#homeControl').click();
   assert.deepEqual(await page.evaluate(()=>[cameraZoom,cameraX,cameraY,beaconFocus,warpArmed]),[1,0,0,null,null]);
  });
