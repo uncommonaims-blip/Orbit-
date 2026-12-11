@@ -184,9 +184,27 @@ async function settleRover(){
   await f.evaluate(()=>__roverTest.fault());
   await page.waitForFunction(()=>document.querySelector('#integratedMission').hidden);
   assert.equal(await page.evaluate(()=>gamePaused),false);assert.deepEqual(await page.evaluate(()=>planets.map(p=>p.id)),ids);
-  const recovered=await settleRover();await command();await page.locator('#osvLink').click();
+  await command();await page.locator('#osvLink').click();const recovered=await settleRover();
   await recovered.waitForFunction(()=>__roverTest.state().active);
   await page.locator('.missionTransit button').click();
+ });
+ await check('module startup exception preserves strategy and explicit retry succeeds',async()=>{
+  const probe=await context.newPage();const injectedErrors=[];
+  probe.on('pageerror',e=>injectedErrors.push(e.message));
+  await probe.route('**/R77_rapier_lab.html?*',async route=>{
+   const response=await route.fetch();const html=(await response.text()).replace('let RAPIER;',"throw new Error('Injected physics startup failure');let RAPIER;");
+   await route.fulfill({response,body:html});
+  },{times:1});
+  await probe.goto(base,{waitUntil:'domcontentloaded'});await probe.locator('#orbitStart').click();
+  await probe.waitForFunction(()=>document.querySelector('#landingNotice').textContent.includes('R-77 unavailable'),{},{timeout:120000});
+  assert.equal(await probe.evaluate(()=>gamePaused),false);
+  const t=await probe.evaluate(()=>elapsed);await probe.waitForFunction(t=>elapsed>t,t);
+  assert.ok(injectedErrors.some(e=>e.includes('Injected physics startup failure')));
+  assert.deepEqual(injectedErrors.filter(e=>!e.includes('Injected physics startup failure')),[]);
+  await probe.evaluate(()=>window.deployAdvancedRover(planets.find(p=>p.owner==='player')));
+  await probe.waitForFunction(()=>!document.querySelector('#integratedMission').hidden&&document.querySelector('#integratedMission iframe')?.contentWindow?.__roverTest?.state().active,{},{timeout:120000});
+  await probe.locator('.missionTransit button').click();assert.equal(await probe.evaluate(()=>gamePaused),false);
+  await probe.close();
  });
  await check('browser runtime has no unexpected uncaught errors',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);});
 })().catch(async e=>{
