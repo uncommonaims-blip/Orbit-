@@ -23,7 +23,7 @@ async function selectWeapon(name){
 async function reset(){await page.evaluate(()=>{
  if(gamePaused)pauseButton.click();
  systemNumber=1;inverseUniverse=false;init();rivalAggression=0;
- transition=0;tacticalOrders.length=0;crystalState.energy=0;
+ transition=0;tacticalOrders.length=0;quantumCharges=5;crystalState.energy=0;
 });}
 async function settleRover(){
  await page.waitForFunction(()=>document.querySelector('#integratedMission iframe')?.contentWindow?.__roverTest?.state().started,{},{timeout:120000});
