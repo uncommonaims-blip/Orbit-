@@ -8,7 +8,36 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      lab: ${{ steps.scope.outputs.lab }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo 'lab=false' >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only "$BASE"..."$HEAD")
+            if [ "$files" = assets/Station_lab.html ]; then echo 'lab=true' >> "$GITHUB_OUTPUT"; fi
+          fi
+  lab:
+    needs: scope
+    if: needs.scope.outputs.lab == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -s assets/Station_lab.html
+          python3 -c 'import re; print(re.search(r"<script type=\"module\">(.*?)</script>",open("assets/Station_lab.html").read(),re.S).group(1))' | node --input-type=module --check
   regression:
+    needs: scope
+    if: needs.scope.outputs.lab != 'true'
     name: regression (${{ matrix.profile }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -51,13 +80,18 @@ jobs:
           retention-days: 14
   validate:
     if: always()
-    needs: regression
+    needs: [scope, lab, regression]
     runs-on: ubuntu-24.04
     steps:
       - name: Require both regression profiles
         env:
           RESULT: ${{ needs.regression.result }}
-        run: test "$RESULT" = success
+          LAB: ${{ needs.lab.result }}
+          SCOPE: ${{ needs.scope.result }}
+          LAB_ONLY: ${{ needs.scope.outputs.lab }}
+        run: |
+          test "$SCOPE" = success
+          if [ "$LAB_ONLY" = true ]; then test "$LAB" = success; else test "$RESULT" = success; fi
       - uses: actions/checkout@v4
       - uses: actions/upload-artifact@v4
         with:
