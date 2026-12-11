@@ -1,0 +1,26 @@
+name: Orbit validation and preview artifact
+on:
+  pull_request:
+  push:
+    branches: ['draft/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate.mjs
+      - run: node --input-type=module --check < surface3d.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbit-preview
+          path: |
+            index.html
+            surface3d.js
+            assets/
+          retention-days: 7
