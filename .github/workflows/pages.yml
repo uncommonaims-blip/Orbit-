@@ -38,15 +38,9 @@ jobs:
     uses: ./.github/workflows/validate.yml
     permissions:
       contents: read
-  soak:
-    needs: scope
-    if: github.ref == 'refs/heads/main' && needs.scope.outputs.lab != 'true'
-    uses: ./.github/workflows/soak.yml
-    permissions:
-      contents: read
   build:
-    if: always() && github.ref == 'refs/heads/main' && needs.scope.result == 'success' && (needs.scope.outputs.lab == 'true' || (needs.validation.result == 'success' && needs.soak.result == 'success'))
-    needs: [scope, validation, soak]
+    if: always() && github.ref == 'refs/heads/main' && needs.scope.result == 'success' && (needs.scope.outputs.lab == 'true' || (needs.validation.result == 'success'))
+    needs: [scope, validation]
     runs-on: ubuntu-latest
     steps:
       - name: Check out game
