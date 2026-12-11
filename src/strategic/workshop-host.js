@@ -8,10 +8,11 @@ export function createWorkshopHost(app) {
     mount(frame) {
       const session = [...crypto.getRandomValues(new Uint32Array(4))].map(n=>n.toString(16).padStart(8,"0")).join("");
       let channel, forget;
+      const protocolUrl = new URL("../core/module-protocol.js",import.meta.url).href;
       const close = () => lifecycle.dispose();
       const lifecycle = new ModuleLifecycle({
         initialize({scope}) {
-          const boot = '<script>(()=>{const channel=parent.OrbitProtocol.createChannel({local:window,peer:parent,origin:'+JSON.stringify(location.origin)+',session:'+
+          const boot = '<script src='+JSON.stringify(protocolUrl)+'><\/script><script>(()=>{const channel=OrbitProtocol.createChannel({local:window,peer:parent,origin:'+JSON.stringify(location.origin)+',session:'+
             JSON.stringify(session)+',revision:'+JSON.stringify(app.buildRevision)+',receive:[],onMessage(){}});'+
             'window.orbitWorkshopClose=()=>channel.send("orbit-workshop-close");addEventListener("pagehide",()=>channel.close());})();<\/script>';
           frame.srcdoc = frame.srcdoc.replace("<head>","<head>"+boot);

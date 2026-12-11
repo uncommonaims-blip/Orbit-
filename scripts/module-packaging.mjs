@@ -25,10 +25,15 @@ export function stampModules(destination,revision){
   const rel=unix(path.relative(path.dirname(path.relative(root,from)),target));return rel.startsWith('.')?rel:'./'+rel;
  }
  function imports(code,from){
-  return code.replace(/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(["'])(\.\.?\/[^"']+?\.(?:mjs|js))([?#][^"']*)?\2/g,(all,prefix,quote,spec,tail='')=>{
+  const imported = code.replace(/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(["'])(\.\.?\/[^"']+?\.(?:mjs|js))([?#][^"']*)?\2/g,(all,prefix,quote,spec,tail='')=>{
    const target=resolve(from,spec);
    if(!target)throw Error('Unpackaged local module dependency: '+spec+' from '+unix(path.relative(root,from)));
    return prefix+quote+target+tail+quote;
+  });
+  return imported.replace(/(\bnew\s+URL\s*\(\s*)(["'])(\.\.?\/[^"']+?\.(?:mjs|js))([?#][^"']*)?\2(\s*,\s*import\.meta\.url\s*\))/g,(all,prefix,quote,spec,tail='',suffix)=>{
+   const target=resolve(from,spec);
+   if(!target)throw Error('Unpackaged local module URL: '+spec+' from '+unix(path.relative(root,from)));
+   return prefix+quote+target+tail+quote+suffix;
   });
  }
  const modules=[];

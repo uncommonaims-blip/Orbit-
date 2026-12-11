@@ -31,3 +31,11 @@ test('changing revision requires a fresh site, and invalid revisions are rejecte
 test('missing local module dependencies block packaging rather than producing a broken artifact',t=>{
  const root=fixture(t);fs.writeFileSync(path.join(root,'src/bootstrap.js'),'import "./missing.js";');assert.throws(()=>stampModules(root,revision),/Unpackaged local module dependency/);
 });
+
+test('a child-realm protocol URL is revision-bound and missing local URLs fail closed',t=>{
+ const root=fixture(t);fs.writeFileSync(path.join(root,'src/bootstrap.js'),'const bridge=new URL("./core/value.js?child=1#protocol",import.meta.url);');
+ stampModules(root,revision);
+ assert.ok(fs.readFileSync(path.join(root,'src/bootstrap.'+revision+'.js'),'utf8').includes('./core/value.'+revision+'.js?child=1#protocol'));
+ const missing=fixture(t);fs.writeFileSync(path.join(missing,'src/bootstrap.js'),'const bridge=new URL("./core/missing.js",import.meta.url);');
+ assert.throws(()=>stampModules(missing,revision),/Unpackaged local module URL/);
+});
