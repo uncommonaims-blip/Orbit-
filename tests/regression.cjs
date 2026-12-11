@@ -1,3 +1,5 @@
+// Deliberate negative release-gate probe. This branch must never be deployed.
+throw new Error('EXPECTED NEGATIVE TEST: preview must reject a failing regression');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
