@@ -1190,4 +1190,6 @@ const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInter
 
   };
 
+  orbitContext.interface.hideBanner = function() {orbitContext.interface.banner.classList.remove("visible");};
+
 }

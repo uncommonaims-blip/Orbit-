@@ -60,7 +60,7 @@ const { requestAnimationFrame, setTimeout, clearTimeout, setInterval, clearInter
     orbitContext.campaign.fireClock = 0;
     orbitContext.input.touches.clear();
     orbitContext.campaign.gameOver = false;
-    orbitContext.interface.banner.classList.remove("visible");
+    orbitContext.interface.hideBanner();
     const specs = [
       ["Home", 230, 3.45, 0.1, 24, "player", 42, 1.7, 0],
       ["Cinder", 135, 0.25, 0.18, 18, "neutral", 18, 1.05, 0],
