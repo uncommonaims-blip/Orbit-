@@ -1,0 +1,62 @@
+// Constrained mobile startup, hidden-timer throttling and real loading timeout.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const base=(process.env.ORBIT_BASE_URL||'http://127.0.0.1:8765/').replace(/\/?$/,'/');
+const out=process.env.ORBIT_RESULTS||'test-results';
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.ORBIT_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const context=await browser.newContext({viewport:{width:915,height:412},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/141.0.0.0 Mobile Safari/537.36'});
+ await context.tracing.start({screenshots:true,snapshots:true,sources:true});
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await context.addInitScript(()=>{
+  if(!location.pathname.endsWith('R77_rapier_lab.html'))return;
+  // Model background timer throttling. Real module work and assets remain intact.
+  const interval=window.setInterval;
+  window.setInterval=(fn,ms,...args)=>interval(fn,ms===150?60000:ms,...args);
+ });
+ const cdp=await context.newCDPSession(page);
+ await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+ await page.goto(base,{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>{
+  window.startupMessages=[];window.startupGaps=[];let last=performance.now();
+  window.startupHeartbeat=setInterval(()=>{const now=performance.now();startupGaps.push(now-last);last=now;},100);
+  addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='orbit-boot-progress')startupMessages.push(e.data);});
+ });
+ await page.locator('#orbitStart').click();
+ const geometry=await page.locator('#integratedMission').evaluate(e=>{const r=e.getBoundingClientRect();return {hidden:e.hidden,right:r.right,opacity:getComputedStyle(e).opacity};});
+ assert.equal(geometry.hidden,true);assert.ok(geometry.right<=0,'preload layer entirely outside the tactical viewport');assert.equal(geometry.opacity,'0');
+ await page.waitForFunction(()=>missionReady,{},{timeout:120000});
+ const startup=await page.evaluate(()=>({progress:startupMessages,gaps:startupGaps}));
+ assert.ok(startup.progress.some(p=>p.progress===100),'real module reports complete startup');
+ assert.ok(Math.max(...startup.gaps)<5000,'parent remains responsive during constrained startup');
+ await page.evaluate(()=>{selectedPlanet=planets.find(p=>p.owner==='player');rivalAggression=0;});
+ await page.locator('#minimalDock button[title="Command menu"]').click();await page.locator('#osvLink').click();
+ await page.waitForFunction(()=>!document.querySelector('#integratedMission').hidden);
+ const frame=page.frames().find(f=>f.url().includes('R77_rapier_lab.html'));
+ await frame.waitForFunction(()=>window.orbitModuleActive&&window.orbitMission);
+ await page.locator('#integratedMission button').click();
+ assert.equal(await page.evaluate(()=>gamePaused),false);
+ assert.deepEqual(errors,[]);
+ console.log('PASS constrained mobile readiness without polling and isolated preload');
+ // A stalled real model request must stop queuing and preserve strategic controls.
+ await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
+ // Hold the request instead of rejecting it, so only the real parent watchdog can recover.
+ await page.route('**/R77_geometry_v25_meshopt.glb',()=>{});
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#orbitStart').click();
+ await page.evaluate(()=>{selectedPlanet=planets.find(p=>p.owner==='player');rivalAggression=0;});
+ await page.locator('#minimalDock button[title="Command menu"]').click();await page.locator('#osvLink').click();
+ await page.waitForFunction(()=>pendingDeployment!==null);
+ await page.locator('#pausePlay').click();assert.equal(await page.evaluate(()=>gamePaused),true);
+ await page.locator('#pausePlay').click();assert.equal(await page.evaluate(()=>gamePaused),false);
+ await page.waitForFunction(()=>missionFailed,{},{timeout:100000});
+ assert.equal(await page.evaluate(()=>pendingDeployment),null);
+ assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
+ assert.match(await page.locator('#landingNotice').textContent(),/R-77 unavailable.*strategic session preserved/);
+ assert.equal(await page.locator('#integratedMission iframe').getAttribute('src'),'about:blank');
+ console.log('PASS real 90-second startup watchdog clears queued deployment');
+ fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/mobile-startup.json',JSON.stringify({status:'passed',cpuThrottle:4,deviceScaleFactor:2,hiddenPollingMs:60000,maxHeartbeatGap:Math.max(...startup.gaps),progress:startup.progress,errors},null,2));
+ await context.tracing.stop({path:out+'/mobile-startup-trace.zip'});await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});

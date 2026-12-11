@@ -36,6 +36,7 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node tests/smoke.cjs
           node tests/regression.cjs
+          if [ "$ORBIT_PROFILE" = mobile ]; then node tests/startup.cjs; fi
       - name: Prepare and verify preview isolation
         if: matrix.profile == 'desktop'
         run: |
