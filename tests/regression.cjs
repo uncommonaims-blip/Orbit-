@@ -115,8 +115,13 @@ async function settleRover(){
   await page.mouse.move(p.x,p.y);await page.mouse.down();await page.mouse.move(p.x+70,p.y+25,{steps:4});await page.mouse.up();
   assert.equal(await page.evaluate(()=>ships.length),0);
   assert.equal(await page.evaluate(()=>tacticalOrders.length),1);
-  await page.locator('#pausePlay').click();
-  assert.ok(await page.evaluate(()=>ships.some(s=>s.owner==='player'&&s.source===planets[0].id)));
+  // Observe the resume event atomically. A launched ship can legitimately hit a
+  // body before Playwright's next round trip, so also require the fleet cost.
+  const launch=await page.locator('#pausePlay').evaluate(button=>{
+   const p=planets[0],before=p.units;button.click();
+   return {launched:ships.some(s=>s.owner==='player'&&s.source===p.id),spent:before-p.units,queued:tacticalOrders.length,paused:gamePaused};
+  });
+  assert.deepEqual(launch,{launched:true,spent:1,queued:0,paused:false});
  });
  await check('camera galaxy navigation, pan/zoom and home reset',async()=>{
   await reset();await command();await page.locator('#galaxyControl').click();
