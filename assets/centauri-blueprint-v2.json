@@ -1,0 +1,397 @@
+{
+  "version": 2,
+  "units": "prototype units",
+  "config": {
+    "rings": 7,
+    "radius": 34,
+    "spacing": 15,
+    "arches": 6,
+    "curvature": 1.5,
+    "docks": 4,
+    "detail": 24,
+    "domeDiameter": 36,
+    "domeHeight": 10,
+    "agriRings": 7,
+    "coverage": 75,
+    "podDensity": 24,
+    "podLength": 12,
+    "podResolution": 12,
+    "armResolution": 12,
+    "rpm": 2.2,
+    "metersPerUnit": 4,
+    "ringRPM": [
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2
+    ]
+  },
+  "decks": [
+    {
+      "id": 0,
+      "y": -45,
+      "radius": 23.119999999999997,
+      "width": 5,
+      "podCount": 16,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        -45,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.5005295740545311
+    },
+    {
+      "id": 1,
+      "y": -30,
+      "radius": 26.746666666666666,
+      "width": 5,
+      "podCount": 19,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        -30,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.5790440170434772
+    },
+    {
+      "id": 2,
+      "y": -15,
+      "radius": 30.37333333333333,
+      "width": 5,
+      "podCount": 21,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        -15,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.6575584600324232
+    },
+    {
+      "id": 3,
+      "y": 0,
+      "radius": 34,
+      "width": 5,
+      "podCount": 24,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        0,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.7360729030213693
+    },
+    {
+      "id": 4,
+      "y": 15,
+      "radius": 30.37333333333333,
+      "width": 5,
+      "podCount": 21,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        15,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.6575584600324232
+    },
+    {
+      "id": 5,
+      "y": 30,
+      "radius": 26.746666666666666,
+      "width": 5,
+      "podCount": 19,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        30,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.5790440170434772
+    },
+    {
+      "id": 6,
+      "y": 45,
+      "radius": 23.119999999999997,
+      "width": 5,
+      "podCount": 16,
+      "podLength": 12,
+      "floorDirection": "radially outward",
+      "core": [
+        0,
+        45,
+        0
+      ],
+      "greenhouse": {
+        "coverage": 0.75,
+        "roofHeight": 2.2
+      },
+      "rpm": 2.2,
+      "gravityG": 0.5005295740545311
+    }
+  ],
+  "connections": [
+    {
+      "deck": 0,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 0,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 0,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 0,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 0,
+      "dock": 0,
+      "angle": 0
+    },
+    {
+      "deck": 0,
+      "dock": 1,
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 0,
+      "dock": 2,
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 0,
+      "dock": 3,
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 1,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 1,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 1,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 1,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 2,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 2,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 2,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 2,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 3,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 3,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 3,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 3,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 4,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 4,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 4,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 4,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 5,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 5,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 5,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 5,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    },
+    {
+      "deck": 6,
+      "quadrant": 0,
+      "from": "core",
+      "to": "pods",
+      "angle": 0
+    },
+    {
+      "deck": 6,
+      "quadrant": 1,
+      "from": "core",
+      "to": "pods",
+      "angle": 1.5707963267948966
+    },
+    {
+      "deck": 6,
+      "quadrant": 2,
+      "from": "core",
+      "to": "pods",
+      "angle": 3.141592653589793
+    },
+    {
+      "deck": 6,
+      "quadrant": 3,
+      "from": "core",
+      "to": "pods",
+      "angle": 4.71238898038469
+    }
+  ],
+  "arboretum": {
+    "diameter": 36,
+    "height": 10
+  },
+  "growingArea": 4985.624603200947
+}
