@@ -30,7 +30,7 @@ jobs:
           echo 'lab=false' >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             files=$(git diff --name-only "$BEFORE" HEAD)
-            case "$files" in assets/Station_lab.html|assets/Weapons_lab.html|assets/Supernova_lab.html) echo 'lab=true' >> "$GITHUB_OUTPUT";; esac
+            case "$files" in assets/Station_lab.html|assets/Weapons_lab.html|assets/Supernova_lab.html|assets/Spacetime_lab.html) echo 'lab=true' >> "$GITHUB_OUTPUT";; esac
           fi
   validation:
     needs: scope
@@ -48,7 +48,7 @@ jobs:
       - name: Verify standalone laboratory
         if: needs.scope.outputs.lab == 'true'
         run: |
-          for file in assets/Station_lab.html assets/Weapons_lab.html assets/Supernova_lab.html; do
+          for file in assets/Station_lab.html assets/Weapons_lab.html assets/Supernova_lab.html assets/Spacetime_lab.html; do
             test -s "$file"
             python3 -c 'import re,sys; print(re.search(r"<script type=\"module\">(.*?)</script>",open(sys.argv[1]).read(),re.S).group(1))' "$file" | node --input-type=module --check
           done
