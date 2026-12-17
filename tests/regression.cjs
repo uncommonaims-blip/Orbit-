@@ -55,6 +55,35 @@ async function settleRover(){
   await page.locator('#integratedMission iframe').waitFor({state:'attached'});
   assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
  });
+ await check('alternate perspectives always return to tactical without changing selection',async()=>{
+  await page.locator('#pausePlay').click();
+  const before=await page.evaluate(()=>{
+   selectedPlanet=planets.find(p=>p.owner!=='player')||planets[0];
+   return {system:systemNumber,target:selectedPlanet.id,elapsed,positions:planets.map(p=>[p.id,p.x,p.y]),zoom:cameraZoom};
+  });
+  const tap=async selector=>{const button=page.locator(selector);if(mobile)await button.tap();else await button.click();};
+  const current=()=>page.evaluate(()=>({system:systemNumber,target:selectedPlanet?.id,elapsed,positions:planets.map(p=>[p.id,p.x,p.y]),zoom:cameraZoom}));
+  const enter=async mode=>{
+   await command();
+   await tap('#commandView [data-view="'+mode+'"]');
+   assert.equal(await page.locator('body').getAttribute('data-command-view'),String(mode));
+   assert.equal(await page.locator('#minimalPanel').evaluate(e=>e.hidden),true);
+   await page.locator('#commandReturn').waitFor({state:'visible'});
+   assert.equal(await page.locator('#commandView [data-view="'+mode+'"]').getAttribute('aria-pressed'),'true');
+  };
+  const returned=async()=>{
+   assert.equal(await page.locator('body').getAttribute('data-command-view'),'0');
+   await page.locator('#commandReturn').waitFor({state:'hidden'});
+   await page.locator('#commandWindow').waitFor({state:'hidden'});
+   assert.equal(await page.locator('#commandView [data-view="0"]').getAttribute('aria-pressed'),'true');
+   assert.deepEqual(await current(),before);
+  };
+  await enter(1);await tap('#commandReturn');await returned();
+  await enter(2);await tap('#homeControl');await returned();
+  await enter(2);await tap('#commandReturn');await returned();
+  if(!mobile){await enter(1);await page.keyboard.press('Escape');await returned();}
+  await page.locator('#pausePlay').click();
+ });
  await check('campaign autosave and warm restoration preserve progress',async()=>{
   await reset();await page.locator('#pausePlay').click();
   const expected=await page.evaluate(()=>{
