@@ -1,15 +1,7 @@
 name: Orbit 30-minute release soak
 on:
   push:
-    branches: [draft/step-1-regression-complete]
-    paths:
-      - index.html
-      - surface3d.js
-      - assets/**
-      - scripts/preview-storage.js
-      - scripts/prepare-preview.mjs
-      - tests/soak.cjs
-      - .github/workflows/soak.yml
+    branches: [draft/step-1-regression-complete, 'draft/*-release']
   workflow_dispatch:
   workflow_call:
 permissions:
