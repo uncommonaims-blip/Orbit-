@@ -277,6 +277,28 @@ async function settleRover(){
   await probe.close();
  });
  await check('browser runtime has no unexpected uncaught errors',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);});
+ await check('shared Spacetime gravity lab loads, validates and switches presets',async()=>{
+  const lab=await context.newPage(),labErrors=[];
+  lab.on('pageerror',error=>labErrors.push(error.message));
+  try{
+   await lab.goto(base+'assets/Spacetime_lab.html',{waitUntil:'domcontentloaded',timeout:90000});
+   await lab.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('FPS'),{},{timeout:60000});
+   assert.match(await lab.title(),/v0\.1\.4/);
+   await lab.locator('#density').evaluate(e=>{e.value='250';e.dispatchEvent(new Event('change',{bubbles:true}));});
+   await lab.locator('#res').selectOption('40');
+   await lab.locator('#system').selectOption({label:'Binary stars'});
+   await lab.locator('#validate').click();
+   assert.match(await lab.locator('#validation').innerText(),/Two-body: energy drift/);
+   await lab.locator('#system').selectOption({label:'Inclined orbits'});
+   await lab.locator('#restart').click();
+   await lab.waitForFunction(()=>Number(document.querySelector('#stats')?.textContent.match(/[|] t ([0-9.]+)/)?.[1])>0);
+   await lab.locator('#pause').click();assert.equal(await lab.locator('#pause').innerText(),'Resume');
+   await lab.locator('#pause').click();assert.equal(await lab.locator('#pause').innerText(),'Pause');
+   assert.equal(await lab.getByRole('link',{name:'Return to Orbit'}).getAttribute('href'),'../');
+   assert.deepEqual(labErrors,[]);
+  }finally{await lab.close();}
+ });
+
 })().catch(async e=>{
  console.error(e);process.exitCode=1;
  if(page){await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});
