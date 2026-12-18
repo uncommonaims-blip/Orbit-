@@ -55,6 +55,63 @@ async function settleRover(){
   await page.locator('#integratedMission iframe').waitFor({state:'attached'});
   assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
  });
+ await check('discoverable touch controls and contextual actions',async()=>{
+  const oldViewport=page.viewportSize();
+  const layouts=mobile?[{width:390,height:844},oldViewport]:[oldViewport];
+  for(const viewport of layouts){
+   await page.setViewportSize(viewport);
+   const visible=['#homeControl','#pausePlay','#timeSpeedToggle','#chrono','#orbitViews','#orbitExplore','#orbitTools','#orbitResources','#orbitRadar','#orbitHelp'];
+   for(const id of visible){
+    const b=page.locator(id);await b.waitFor({state:'visible'});const box=await b.boundingBox();
+    assert.ok(box.height>=43,id+' has a touch-sized target');
+    assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1,id+' stays inside viewport');
+   }
+   await page.locator('#orbitHelp').click();
+   await page.getByRole('button',{name:'Interactive tutorial'}).waitFor({state:'visible'});
+   await page.locator('#orbitViews').click();
+   await page.locator('#commandView [data-view="1"]').waitFor({state:'visible'});
+   await page.locator('#orbitResources').click();
+   await page.locator('#orbitPageSystems .playability-caption').waitFor({state:'visible'});
+   await page.locator('#orbitTools').click();
+   await page.locator('#minimalPanel [data-weapon="rocket"]').click();
+   assert.equal(await page.locator('#minimalPanel').evaluate(e=>e.hidden),true);
+   assert.match(await page.locator('#orbitTools').innerText(),/Rocket/);
+   await page.evaluate(()=>{selectedPlanet=planets.find(p=>p.owner==='player');showEquipment();});
+   await page.waitForFunction(()=>document.querySelector('#orbitSelection').textContent.includes(selectedPlanet.name));
+   assert.match(await page.locator('#orbitHint').innerText(),/Hold your blue planet/);
+   assert.match(await page.locator('#orbitExplore').getAttribute('aria-label'),/Explore .+ with R-77/);
+  }
+  await page.setViewportSize(oldViewport);
+ });
+ await check('alternate perspectives always return to tactical without changing selection',async()=>{
+  await page.locator('#pausePlay').click();
+  const before=await page.evaluate(()=>{
+   selectedPlanet=planets.find(p=>p.owner!=='player')||planets[0];
+   return {system:systemNumber,target:selectedPlanet.id,elapsed,positions:planets.map(p=>[p.id,p.x,p.y]),zoom:cameraZoom};
+  });
+  const tap=async selector=>{const button=page.locator(selector);if(mobile)await button.tap();else await button.click();};
+  const current=()=>page.evaluate(()=>({system:systemNumber,target:selectedPlanet?.id,elapsed,positions:planets.map(p=>[p.id,p.x,p.y]),zoom:cameraZoom}));
+  const enter=async mode=>{
+   await command();
+   await tap('#commandView [data-view="'+mode+'"]');
+   assert.equal(await page.locator('body').getAttribute('data-command-view'),String(mode));
+   assert.equal(await page.locator('#minimalPanel').evaluate(e=>e.hidden),true);
+   await page.locator('#commandReturn').waitFor({state:'visible'});
+   assert.equal(await page.locator('#commandView [data-view="'+mode+'"]').getAttribute('aria-pressed'),'true');
+  };
+  const returned=async()=>{
+   assert.equal(await page.locator('body').getAttribute('data-command-view'),'0');
+   await page.locator('#commandReturn').waitFor({state:'hidden'});
+   await page.locator('#commandWindow').waitFor({state:'hidden'});
+   assert.equal(await page.locator('#commandView [data-view="0"]').getAttribute('aria-pressed'),'true');
+   assert.deepEqual(await current(),before);
+  };
+  await enter(1);await tap('#commandReturn');await returned();
+  await enter(2);await tap('#homeControl');await returned();
+  await enter(2);await tap('#commandReturn');await returned();
+  if(!mobile){await enter(1);await page.keyboard.press('Escape');await returned();}
+  await page.locator('#pausePlay').click();
+ });
  await check('campaign autosave and warm restoration preserve progress',async()=>{
   await reset();await page.locator('#pausePlay').click();
   const expected=await page.evaluate(()=>{
@@ -169,7 +226,7 @@ async function settleRover(){
   await reset();const f=await settleRover();
   assert.equal((await f.evaluate(()=>__roverTest.state())).wheels,6);
   // Use the public deployment UI with an actual selected world.
-  await page.evaluate(()=>{selectedPlanet=planets[0];});await command();await page.locator('#osvLink').click();
+  await page.evaluate(()=>{selectedPlanet=planets[0];});await page.locator('#orbitExplore').click();
   await page.waitForFunction(()=>!document.querySelector('#integratedMission').hidden);
   await f.waitForFunction(()=>__roverTest.state().active&&__roverTest.state().exploration&&__roverTest.state().missionKey);
   assert.equal(await page.evaluate(()=>gamePaused),true);
@@ -248,6 +305,28 @@ async function settleRover(){
   await probe.close();
  });
  await check('browser runtime has no unexpected uncaught errors',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);});
+ await check('shared Spacetime gravity lab loads, validates and switches presets',async()=>{
+  const lab=await context.newPage(),labErrors=[];
+  lab.on('pageerror',error=>labErrors.push(error.message));
+  try{
+   await lab.goto(base+'assets/Spacetime_lab.html',{waitUntil:'domcontentloaded',timeout:90000});
+   await lab.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('FPS'),{},{timeout:60000});
+   assert.match(await lab.title(),/v0\.1\.4/);
+   await lab.locator('#density').evaluate(e=>{e.value='250';e.dispatchEvent(new Event('change',{bubbles:true}));});
+   await lab.locator('#res').selectOption('40');
+   await lab.locator('#system').selectOption({label:'Binary stars'});
+   await lab.locator('#validate').click();
+   assert.match(await lab.locator('#validation').innerText(),/Two-body: energy drift/);
+   await lab.locator('#system').selectOption({label:'Inclined orbits'});
+   await lab.locator('#restart').click();
+   await lab.waitForFunction(()=>Number(document.querySelector('#stats')?.textContent.match(/[|] t ([0-9.]+)/)?.[1])>0);
+   await lab.locator('#pause').click();assert.equal(await lab.locator('#pause').innerText(),'Resume');
+   await lab.locator('#pause').click();assert.equal(await lab.locator('#pause').innerText(),'Pause');
+   assert.equal(await lab.getByRole('link',{name:'Return to Orbit'}).getAttribute('href'),'../');
+   assert.deepEqual(labErrors,[]);
+  }finally{await lab.close();}
+ });
+
 })().catch(async e=>{
  console.error(e);process.exitCode=1;
  if(page){await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});
