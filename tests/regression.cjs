@@ -55,6 +55,34 @@ async function settleRover(){
   await page.locator('#integratedMission iframe').waitFor({state:'attached'});
   assert.equal(await page.locator('#integratedMission').evaluate(e=>e.hidden),true);
  });
+ await check('discoverable touch controls and contextual actions',async()=>{
+  const oldViewport=page.viewportSize();
+  const layouts=mobile?[{width:390,height:844},oldViewport]:[oldViewport];
+  for(const viewport of layouts){
+   await page.setViewportSize(viewport);
+   const visible=['#homeControl','#pausePlay','#timeSpeedToggle','#chrono','#orbitViews','#orbitExplore','#orbitTools','#orbitResources','#orbitRadar','#orbitHelp'];
+   for(const id of visible){
+    const b=page.locator(id);await b.waitFor({state:'visible'});const box=await b.boundingBox();
+    assert.ok(box.height>=43,id+' has a touch-sized target');
+    assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1,id+' stays inside viewport');
+   }
+   await page.locator('#orbitHelp').click();
+   await page.getByRole('button',{name:'Interactive tutorial'}).waitFor({state:'visible'});
+   await page.locator('#orbitViews').click();
+   await page.locator('#commandView [data-view="1"]').waitFor({state:'visible'});
+   await page.locator('#orbitResources').click();
+   await page.locator('#orbitPageSystems .playability-caption').waitFor({state:'visible'});
+   await page.locator('#orbitTools').click();
+   await page.locator('#minimalPanel [data-weapon="rocket"]').click();
+   assert.equal(await page.locator('#minimalPanel').evaluate(e=>e.hidden),true);
+   assert.match(await page.locator('#orbitTools').innerText(),/Rocket/);
+   await page.evaluate(()=>{selectedPlanet=planets.find(p=>p.owner==='player');showEquipment();});
+   await page.waitForFunction(()=>document.querySelector('#orbitSelection').textContent.includes(selectedPlanet.name));
+   assert.match(await page.locator('#orbitHint').innerText(),/Hold your blue planet/);
+   assert.match(await page.locator('#orbitExplore').getAttribute('aria-label'),/Explore .+ with R-77/);
+  }
+  await page.setViewportSize(oldViewport);
+ });
  await check('alternate perspectives always return to tactical without changing selection',async()=>{
   await page.locator('#pausePlay').click();
   const before=await page.evaluate(()=>{
@@ -198,7 +226,7 @@ async function settleRover(){
   await reset();const f=await settleRover();
   assert.equal((await f.evaluate(()=>__roverTest.state())).wheels,6);
   // Use the public deployment UI with an actual selected world.
-  await page.evaluate(()=>{selectedPlanet=planets[0];});await command();await page.locator('#osvLink').click();
+  await page.evaluate(()=>{selectedPlanet=planets[0];});await page.locator('#orbitExplore').click();
   await page.waitForFunction(()=>!document.querySelector('#integratedMission').hidden);
   await f.waitForFunction(()=>__roverTest.state().active&&__roverTest.state().exploration&&__roverTest.state().missionKey);
   assert.equal(await page.evaluate(()=>gamePaused),true);
